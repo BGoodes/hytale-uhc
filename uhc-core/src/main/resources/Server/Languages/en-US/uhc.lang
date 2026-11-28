@@ -70,6 +70,15 @@ page.team.join = Join
 page.team.leave = Leave
 page.team.full = Full
 
+# === scenario page ===
+
+page.scenario.title = Scenarios
+page.scenario.filter.all = All
+page.scenario.filter.enabled = Enabled ({count})
+page.scenario.empty = No scenario
+page.scenario.back = Back
+page.scenario.incompatible = Incompatible with {scenario}
+
 # === options ===
 
 option.TeamSize = Team size

@@ -1,6 +1,7 @@
 package fr.bgoodes.uhc.page.host;
 
 import com.hypixel.hytale.protocol.packets.interface_.CustomUIEventBindingType;
+import com.hypixel.hytale.server.core.Message;
 import com.hypixel.hytale.server.core.ui.builder.EventData;
 import com.hypixel.hytale.server.core.ui.builder.UICommandBuilder;
 import com.hypixel.hytale.server.core.ui.builder.UIEventBuilder;
@@ -12,7 +13,6 @@ import fr.bgoodes.uhc.service.config.impl.option.BooleanOption;
 import fr.bgoodes.uhc.service.config.impl.option.FloatOption;
 import fr.bgoodes.uhc.service.config.impl.option.IntOption;
 import fr.bgoodes.uhc.service.config.model.Option;
-import fr.bgoodes.uhc.util.UHCMessageUtil;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -22,6 +22,7 @@ final class OptionRows {
 
     static int append(
             Option<?> option,
+            Message label,
             String list, int index,
             UICommandBuilder ui,
             UIEventBuilder events
@@ -52,7 +53,7 @@ final class OptionRows {
             }
 
             case KitOption kitOption -> {
-                return InventoryRows.append(kitOption, list, index, ui, events);
+                return InventoryRows.append(kitOption, label, list, index, ui, events);
             }
             
             default -> {
@@ -60,7 +61,7 @@ final class OptionRows {
             }
         }
 
-        ui.set(row + " #Label.TextSpans", UHCMessageUtil.tr("uhc.option." + option.getKey()));
+        ui.set(row + " #Label.TextSpans", label);
 
         if (option instanceof BooleanOption) {
             events.addEventBinding(CustomUIEventBindingType.ValueChanged, input, data, false);

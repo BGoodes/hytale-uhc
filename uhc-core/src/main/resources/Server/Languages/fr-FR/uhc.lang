@@ -70,6 +70,15 @@ page.team.join = Rejoindre
 page.team.leave = Quitter
 page.team.full = Pleine
 
+# === scenario page ===
+
+page.scenario.title = Scénarios
+page.scenario.filter.all = Tous
+page.scenario.filter.enabled = Activés ({count})
+page.scenario.empty = Aucun scénario
+page.scenario.back = Retour
+page.scenario.incompatible = Incompatible avec {scenario}
+
 # === options ===
 
 option.TeamSize = Taille des équipes

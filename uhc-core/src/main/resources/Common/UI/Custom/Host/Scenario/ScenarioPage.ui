@@ -1,0 +1,91 @@
+$C = "../../Common.ui";
+$Category = "../CategoryButton.ui";
+
+$C.@PageOverlay {}
+
+$C.@DecoratedContainer {
+  Anchor: (Width: 1100, Height: 720);
+
+  #Title {
+    Group {
+      LayoutMode: Center;
+      Anchor: (Full: 0);
+
+      $C.@Title #PageTitle {}
+    }
+  }
+
+  #Content {
+    LayoutMode: Top;
+
+    Group #GridView {
+      FlexWeight: 1;
+      LayoutMode: Top;
+
+      Group {
+        LayoutMode: Left;
+        Anchor: (Height: 32, Bottom: 12);
+        Padding: (Horizontal: 16);
+
+        TextButton #FilterAll {
+          Anchor: (Width: 180, Right: 8);
+          Padding: (Horizontal: 10);
+          Style: $Category.@LabelStyle;
+        }
+
+        TextButton #FilterEnabled {
+          Anchor: (Width: 180);
+          Padding: (Horizontal: 10);
+          Style: $Category.@LabelStyle;
+        }
+      }
+
+      Label #Empty {
+        Anchor: (Height: 40);
+        Style: (...$C.@DefaultLabelStyle, HorizontalAlignment: Center, VerticalAlignment: Center);
+        Visible: false;
+      }
+
+      Group {
+        FlexWeight: 1;
+        LayoutMode: TopScrolling;
+        ScrollbarStyle: $C.@DefaultScrollbarStyle;
+        Padding: (Horizontal: 10);
+
+        Group #ScenarioGrid {
+          LayoutMode: LeftWrap;
+        }
+      }
+    }
+
+    Group #OptionsView {
+      FlexWeight: 1;
+      LayoutMode: Top;
+      Padding: (Horizontal: 15);
+      Visible: false;
+
+      Group {
+        LayoutMode: Left;
+        Anchor: (Height: 32, Bottom: 12);
+
+        $C.@SmallSecondaryTextButton #BackToGrid {
+          @Anchor = (Width: 140, Right: 16);
+        }
+
+        Label #ScenarioTitle {
+          FlexWeight: 1;
+          Style: (RenderUppercase: true, RenderBold: true, FontSize: 20, TextColor: $C.@ColorDefault, VerticalAlignment: Center);
+          MaskTexturePath: $C.@TextHighlightGradientMask;
+        }
+      }
+
+      Group #OptionList {
+        FlexWeight: 1;
+        LayoutMode: TopScrolling;
+        ScrollbarStyle: $C.@DefaultScrollbarStyle;
+      }
+    }
+  }
+}
+
+$C.@BackButton {}

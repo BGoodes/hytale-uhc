@@ -9,6 +9,7 @@ import com.hypixel.hytale.server.core.entity.entities.Player;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
+import fr.bgoodes.uhc.page.host.ScenarioPage;
 import fr.bgoodes.uhc.page.team.TeamPage;
 import fr.bgoodes.uhc.util.UHCMessageUtil;
 import fr.bgoodes.uhc.util.UHCTeamUtil;
@@ -60,6 +61,8 @@ public class UHCCommand extends AbstractCommandCollection {
 
         public TestCommand(String name, String description) {
             super(name, description);
+
+            this.requirePermission("uhc.host.config");
         }
 
         @Override
@@ -70,7 +73,11 @@ public class UHCCommand extends AbstractCommandCollection {
                 @NotNull PlayerRef playerRef,
                 @NotNull World world)
         {
+            Player player = store.getComponent(ref, Player.getComponentType());
 
+            if (player != null) {
+                player.getPageManager().openCustomPage(ref, store, new ScenarioPage(playerRef));
+            }
         }
     }
 }
