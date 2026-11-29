@@ -1,6 +1,7 @@
 package fr.bgoodes.uhc.util;
 
 import com.hypixel.hytale.component.Ref;
+import com.hypixel.hytale.math.util.ChunkUtil;
 import com.hypixel.hytale.math.util.MathUtil;
 import com.hypixel.hytale.math.vector.Transform;
 import com.hypixel.hytale.server.core.asset.type.fluid.Fluid;
@@ -34,6 +35,18 @@ public class UHCTeleportUtil {
 
         return world.getChunkStore().getChunkSectionReferenceAtBlockAsync(x, y, z).thenApplyAsync(
                 _ -> WorldUtil.getFluidIdAtPosition(world.getChunkStore(), x, y, z) != Fluid.EMPTY_ID, world);
+    }
+
+    public static @NotNull CompletableFuture<Transform> findFluidSurface(@NotNull World world, @NotNull Transform location) {
+        int x = MathUtil.floor(location.getPosition().x());
+        int y = MathUtil.floor(location.getPosition().y());
+        int z = MathUtil.floor(location.getPosition().z());
+
+        return world.getChunkStore().getChunkSectionReferenceAtBlockAsync(x, y, z).thenApplyAsync(_ -> {
+            int level = WorldUtil.getWaterLevel(world.getChunkStore(), x, z, y, ChunkUtil.HEIGHT_MINUS_1);
+
+            return new Transform(location.getPosition().x(), Math.max(y, level + 1), location.getPosition().z());
+        }, world);
     }
 
     public static void teleport(@NotNull PlayerRef playerRef, @NotNull World world, @NotNull Transform destination) {

@@ -1,0 +1,75 @@
+$C = "../../Common.ui";
+
+@NameStyle = (FontSize: 14, RenderUppercase: true, HorizontalAlignment: Center, VerticalAlignment: Center, Wrap: true, WrapMaxLines: 2);
+
+@OffStyle = (
+  Default: (
+    LabelStyle: (...@NameStyle, TextColor: $C.@ColorDefaultLabel),
+    Background: #000000(0.35)
+  ),
+  Hovered: (
+    LabelStyle: (...@NameStyle, TextColor: #ffffff),
+    Background: #4274a5(0.7)
+  ),
+  Disabled: (
+    LabelStyle: (...@NameStyle, TextColor: $C.@ColorDisabled),
+    Background: #000000(0.15)
+  ),
+  Sounds: $C.@ButtonSounds
+);
+
+@OnStyle = (
+  Default: (
+    LabelStyle: (...@NameStyle, TextColor: #ffffff, RenderBold: true),
+    Background: #2e7d32(0.6)
+  ),
+  Hovered: (
+    LabelStyle: (...@NameStyle, TextColor: #ffffff, RenderBold: true),
+    Background: #4caf50(0.9)
+  ),
+  Disabled: (
+    LabelStyle: (...@NameStyle, TextColor: $C.@ColorDisabled, RenderBold: true),
+    Background: #2e7d32(0.25)
+  ),
+  Sounds: $C.@ButtonSounds
+);
+
+@OptionsOffStyle = (
+  Default: (Background: #000000(0.35)),
+  Hovered: (Background: #4274a5(0.7)),
+  Sounds: $C.@ButtonSounds
+);
+
+@OptionsOnStyle = (
+  Default: (Background: #2e7d32(0.6)),
+  Hovered: (Background: #4caf50(0.9)),
+  Sounds: $C.@ButtonSounds
+);
+
+@OptionsLockedStyle = (
+  Default: (Background: #000000(0.15)),
+  Hovered: (Background: #4274a5(0.7)),
+  Sounds: $C.@ButtonSounds
+);
+
+Group {
+  LayoutMode: Left;
+  Anchor: (Width: 190, Height: 56, Horizontal: 6, Bottom: 12);
+
+  TextButton #Toggle {
+    FlexWeight: 1;
+    Padding: (Horizontal: 8);
+    Style: @OffStyle;
+    TextTooltipStyle: $C.@DefaultTextTooltipStyle;
+  }
+
+  Button #Options {
+    Anchor: (Width: 36);
+    LayoutMode: CenterMiddle;
+    Style: @OptionsOffStyle;
+
+    AssetImage #OptionsIcon {
+      Anchor: (Width: 24, Height: 24);
+    }
+  }
+}

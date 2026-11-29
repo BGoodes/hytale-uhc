@@ -1,0 +1,7 @@
+name = CutClean
+description = Resources drop ready to use.
+
+option.SmeltOres = Smelt ores
+option.SmeltSand = Smelt sand
+option.CookFood = Cook food
+option.TanHides = Tan hides

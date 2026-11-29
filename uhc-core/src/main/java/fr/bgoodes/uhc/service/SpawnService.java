@@ -8,7 +8,6 @@ import com.hypixel.hytale.server.core.universe.world.World;
 import fr.bgoodes.uhc.UHC;
 import fr.bgoodes.uhc.event.participant.ParticipantSpawnEvent;
 import fr.bgoodes.uhc.service.team.Team;
-import fr.bgoodes.uhc.util.UHCLobbyUtil;
 import fr.bgoodes.uhc.util.UHCTeleportUtil;
 import org.jetbrains.annotations.NotNull;
 
@@ -21,12 +20,17 @@ import java.util.concurrent.ThreadLocalRandom;
 
 public class SpawnService {
 
-    public @NotNull CompletableFuture<Transform> findLocation(@NotNull World world, @NotNull PlayerRef playerRef, int radius) {
-        if (radius <= 0) {
-            return CompletableFuture.completedFuture(new Transform(UHCLobbyUtil.LOBBY_SPAWN));
-        }
+    private static final int RETRY_MIN_RADIUS = 10;
 
-        return findLocation(world, playerRef, radius, UHC.get().getServerConfig().getSpawnMaxAttempts());
+    public int getRadius() {
+        double borderRadius = UHC.get().getWorldBorderService().getRadius();
+        return (int) Math.min(UHC.get().getGameConfig().spawnRadius.get(), borderRadius);
+    }
+
+    public @NotNull CompletableFuture<Transform> findLocation(@NotNull World world, @NotNull PlayerRef playerRef, int radius) {
+        int attempts = radius < RETRY_MIN_RADIUS ? 1 : UHC.get().getServerConfig().getSpawnMaxAttempts();
+
+        return findLocation(world, playerRef, radius, attempts);
     }
 
     public void spawn(@NotNull PlayerRef playerRef, @NotNull World world, @NotNull Transform location) {
@@ -68,8 +72,8 @@ public class SpawnService {
     }
 
     private CompletableFuture<Transform> findLocation(World world, PlayerRef playerRef, int radius, int attempts) {
-        double x = ThreadLocalRandom.current().nextInt(-radius, radius) + 0.5;
-        double z = ThreadLocalRandom.current().nextInt(-radius, radius) + 0.5;
+        double x = randomCoordinate(radius);
+        double z = randomCoordinate(radius);
 
         return UHCTeleportUtil.findSurface(world, playerRef, x, z).thenCompose(location ->
                 UHCTeleportUtil.hasFluid(world, location).thenCompose(hasFluid -> {
@@ -78,11 +82,14 @@ public class SpawnService {
                     }
 
                     if (attempts <= 1) {
-                        UHC.LOGGER.atWarning().log("No dry spawn point found for %s", playerRef.getUsername());
-                        return CompletableFuture.completedFuture(location);
+                        return UHCTeleportUtil.findFluidSurface(world, location);
                     }
 
                     return findLocation(world, playerRef, radius, attempts - 1);
                 }));
+    }
+
+    private static double randomCoordinate(int radius) {
+        return ThreadLocalRandom.current().nextInt(-radius, Math.max(1, radius)) + 0.5;
     }
 }

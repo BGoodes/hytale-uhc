@@ -17,6 +17,11 @@ public class CutClean extends UHCScenario {
     }
 
     @Override
+    protected void start() {
+        getEntityStoreRegistry().registerSystem(new CutCleanSystem(this));
+    }
+
+    @Override
     public @NotNull CutCleanConfig getConfig() {
         return config;
     }

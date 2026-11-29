@@ -2,6 +2,15 @@ rootProject.name = "UHC"
 
 include("uhc-core")
 
-
+// scenarios
 include("cutclean")
 project(":cutclean").projectDir = file("scenarios/cutclean")
+
+include("timebomb")
+project(":timebomb").projectDir = file("scenarios/timebomb")
+
+include("flowerpower")
+project(":flowerpower").projectDir = file("scenarios/flowerpower")
+
+include("hasteyboys")
+project(":hasteyboys").projectDir = file("scenarios/hasteyboys")

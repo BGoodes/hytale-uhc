@@ -7,6 +7,12 @@
     "DisplaySpawn": false,
     "DisplayPlayers": true,
     "CanTrackPlayersInCompass": false,
-    "CanTogglePlayersInMap": false
+    "CanTogglePlayersInMap": false,
+    "UserMapMarkers": {
+      "MaxSharedMarkersPerPlayer": 0
+    }
+  },
+  "Plugin": {
+    "WorldEvents": {}
   }
 }

@@ -1,13 +1,19 @@
 # === command ===
 
-command.host.claim.success = Vous êtes désormais l'hôte de la partie, faites .
+command.host.claim.success = Vous êtes désormais l'hôte de la partie.
 command.host.claim.failure = Il y a déjà un host dans la partie.
 command.host.start.failure = La partie est déjà lancée.
+command.host.revive.success = Vous avez ressuscité {player}.
+command.host.revive.failure = {player} ne peut pas être ressuscité.
+command.host.kit.all = Inventaire de départ donné à {count} joueur(s).
+command.host.kit.player = Inventaire de départ donné à {player}.
+command.host.kit.failure = {player} n'est pas dans la partie.
 command.team.closed = Le choix des équipes n'est pas disponible.
 
 # === connection ===
 
 connection.denied.host = Cette partie n'a pas encore d'host.
+connection.host.missing = Cette partie n'a pas encore d'host. Faites /uhc host claim pour le devenir.
 
 # === game ===
 
@@ -34,6 +40,8 @@ game.death.player = {player} est mort.
 game.death.killed = {player} a été tué par {killer}.
 game.death.disconnected = {player} est mort (déconnexion).
 
+game.revive = {player} a été ressuscité.
+
 # === hud ===
 
 hud.countdown.invincibility = Fin invincibilité : {time}
@@ -47,6 +55,9 @@ hud.lobby.team = Équipe {team} ({count}/{size})
 
 page.host.title = Configuration de la partie
 page.host.edit = Modifier
+
+page.host.tab.game = Partie
+page.host.tab.scenarios = Scénarios
 
 page.host.category.teams = Équipes
 page.host.category.time = Temps
@@ -70,6 +81,15 @@ page.team.join = Rejoindre
 page.team.leave = Quitter
 page.team.full = Pleine
 
+# === scenario page ===
+
+page.scenario.title = Scénarios
+page.scenario.filter.all = Tous
+page.scenario.filter.enabled = Activés ({count})
+page.scenario.empty = Aucun scénario
+page.scenario.back = Retour
+page.scenario.incompatible = Incompatible avec {scenario}
+
 # === options ===
 
 option.TeamSize = Taille des équipes
@@ -77,7 +97,7 @@ option.TeamCount = Nombre d'équipes
 option.TeamChoice = Équipes choisies par les joueurs
 option.TeammatesOnMap = Affichage alliés sur carte
 option.TeamSpawnTogether = Spawn par équipe
-option.SpawnCenter = Spawn au 0 0
+option.SpawnRadius = Rayon de spawn
 option.InvincibilityTime = Invincibilité [s]
 option.PvpTime = Activation PvP [s]
 option.BorderStartRadius = Rayon départ bordure

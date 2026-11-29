@@ -6,6 +6,7 @@ import com.hypixel.hytale.protocol.GameMode;
 import com.hypixel.hytale.protocol.packets.interface_.CustomUIEventBindingType;
 import com.hypixel.hytale.protocol.packets.interface_.Page;
 import com.hypixel.hytale.protocol.packets.window.WindowType;
+import com.hypixel.hytale.server.core.Message;
 import com.hypixel.hytale.server.core.HytaleServer;
 import com.hypixel.hytale.server.core.entity.entities.Player;
 import com.hypixel.hytale.server.core.entity.entities.player.windows.Window;
@@ -33,11 +34,11 @@ final class InventoryRows {
 
     private InventoryRows() {}
 
-    static int append(KitOption option, String list, int index, UICommandBuilder ui, UIEventBuilder events) {
+    static int append(KitOption option, Message label, String list, int index, UICommandBuilder ui, UIEventBuilder events) {
         String row = list + "[" + index + "]";
 
         ui.append(list, "Host/EditRow.ui");
-        ui.set(row + " #Label.TextSpans", UHCMessageUtil.tr("uhc.option." + option.getKey()));
+        ui.set(row + " #Label.TextSpans", label);
         ui.set(row + " #EditButton.TextSpans", UHCMessageUtil.tr("uhc.page.host.edit"));
 
         events.addEventBinding(CustomUIEventBindingType.Activating, row + " #EditButton",

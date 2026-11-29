@@ -12,6 +12,7 @@ import fr.bgoodes.uhc.event.ClockEvent;
 import fr.bgoodes.uhc.event.participant.ParticipantDeathEvent;
 import fr.bgoodes.uhc.service.PlayerService;
 import fr.bgoodes.uhc.util.UHCMessageUtil;
+import fr.bgoodes.uhc.util.UHCPlayerUtil;
 import org.joml.Vector3d;
 
 import java.awt.Color;
@@ -55,7 +56,9 @@ public class DisconnectTimeoutListener {
             String username = nameplate != null ? nameplate.getText() : uuid.toString();
             Vector3d position = transform != null ? transform.getPosition() : new Vector3d();
 
-            ParticipantDeathEvent event = new ParticipantDeathEvent(uuid, username, null, world, position, null, null);
+            ParticipantDeathEvent event = new ParticipantDeathEvent(
+                    uuid, username, null, world, position, null, null, UHCPlayerUtil.getStoredInventory(holder)
+            );
 
             event.setMessage(Message.join(
                     UHCMessageUtil.tag("×", UHCMessageUtil.ERROR_COLOR),

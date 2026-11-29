@@ -3,11 +3,17 @@
 command.host.claim.success = You are now the host of the game.
 command.host.claim.failure = This game already has a host.
 command.host.start.failure = The game has already started.
+command.host.revive.success = You revived {player}.
+command.host.revive.failure = {player} cannot be revived.
+command.host.kit.all = Starting inventory given to {count} player(s).
+command.host.kit.player = Starting inventory given to {player}.
+command.host.kit.failure = {player} is not in the game.
 command.team.closed = Team selection is not available.
 
 # === connection ===
 
 connection.denied.host = This game does not have a host yet.
+connection.host.missing = This game has no host yet. Use /uhc host claim to become the host.
 
 # === game ===
 
@@ -34,6 +40,8 @@ game.death.player = {player} died.
 game.death.killed = {player} was killed by {killer}.
 game.death.disconnected = {player} died (disconnected).
 
+game.revive = {player} has been revived.
+
 # === hud ===
 
 hud.countdown.invincibility = Invincibility ends: {time}
@@ -47,6 +55,9 @@ hud.lobby.team = Team {team} ({count}/{size})
 
 page.host.title = Game configuration
 page.host.edit = Edit
+
+page.host.tab.game = Game
+page.host.tab.scenarios = Scenarios
 
 page.host.category.teams = Teams
 page.host.category.time = Time
@@ -70,6 +81,15 @@ page.team.join = Join
 page.team.leave = Leave
 page.team.full = Full
 
+# === scenario page ===
+
+page.scenario.title = Scenarios
+page.scenario.filter.all = All
+page.scenario.filter.enabled = Enabled ({count})
+page.scenario.empty = No scenario
+page.scenario.back = Back
+page.scenario.incompatible = Incompatible with {scenario}
+
 # === options ===
 
 option.TeamSize = Team size
@@ -77,7 +97,7 @@ option.TeamCount = Number of teams
 option.TeamChoice = Players choose team
 option.TeammatesOnMap = Teammates on map
 option.TeamSpawnTogether = Spawn by team
-option.SpawnCenter = Spawn at 0 0
+option.SpawnRadius = Spawn radius
 option.InvincibilityTime = Invincibility [s]
 option.PvpTime = PvP start [s]
 option.BorderStartRadius = Border start radius

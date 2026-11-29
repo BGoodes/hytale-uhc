@@ -1,0 +1,5 @@
+name = TimeBomb
+description = A chest appears when a player dies and explodes after a countdown.
+
+option.Duration = Countdown (seconds)
+option.ExplosionRadius = Explosion radius

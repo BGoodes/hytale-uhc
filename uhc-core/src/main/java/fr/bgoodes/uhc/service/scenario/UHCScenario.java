@@ -36,7 +36,11 @@ public abstract class UHCScenario extends JavaPlugin {
     }
 
     public final @NotNull Message getDisplayName() {
-        return UHCMessageUtil.tr("uhc.scenario.%s.name".formatted(id));
+        return UHCMessageUtil.tr("scenario.%s.name".formatted(id));
+    }
+
+    public final @NotNull Message getDescription() {
+        return UHCMessageUtil.tr("scenario.%s.description".formatted(id));
     }
 
     public abstract @NotNull ScenarioConfig getConfig();
