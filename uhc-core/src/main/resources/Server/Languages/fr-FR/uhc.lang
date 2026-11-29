@@ -3,6 +3,11 @@
 command.host.claim.success = Vous êtes désormais l'hôte de la partie, faites .
 command.host.claim.failure = Il y a déjà un host dans la partie.
 command.host.start.failure = La partie est déjà lancée.
+command.host.revive.success = Vous avez ressuscité {player}.
+command.host.revive.failure = {player} ne peut pas être ressuscité.
+command.host.kit.all = Inventaire de départ donné à {count} joueur(s).
+command.host.kit.player = Inventaire de départ donné à {player}.
+command.host.kit.failure = {player} n'est pas dans la partie.
 command.team.closed = Le choix des équipes n'est pas disponible.
 
 # === connection ===
@@ -33,6 +38,8 @@ game.border.reached = La bordure a atteint {radius} blocs.
 game.death.player = {player} est mort.
 game.death.killed = {player} a été tué par {killer}.
 game.death.disconnected = {player} est mort (déconnexion).
+
+game.revive = {player} a été ressuscité.
 
 # === hud ===
 

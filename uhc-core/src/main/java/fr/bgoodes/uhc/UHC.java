@@ -12,6 +12,7 @@ import fr.bgoodes.uhc.listener.game.BorderClockListener;
 import fr.bgoodes.uhc.listener.game.DisconnectTimeoutListener;
 import fr.bgoodes.uhc.listener.game.GameListener;
 import fr.bgoodes.uhc.listener.game.ParticipantListener;
+import fr.bgoodes.uhc.listener.game.ReviveListener;
 import fr.bgoodes.uhc.listener.game.TeamListener;
 import fr.bgoodes.uhc.listener.game.TeamPageListener;
 import fr.bgoodes.uhc.listener.hytale.ChatListener;
@@ -113,6 +114,7 @@ public class UHC extends JavaPlugin {
         new BorderClockListener().register(getEventRegistry());
         new HudListener().register(getEventRegistry());
         new ParticipantListener().register(getEventRegistry());
+        new ReviveListener().register(getEventRegistry());
         new TeamListener().register(getEventRegistry());
         new TeamPageListener().register(getEventRegistry());
         new TeamOptionListener().register(getEventRegistry());

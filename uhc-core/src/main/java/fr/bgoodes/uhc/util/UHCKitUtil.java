@@ -6,6 +6,7 @@ import com.hypixel.hytale.server.core.inventory.InventoryComponent;
 import com.hypixel.hytale.server.core.inventory.InventoryUtils;
 import com.hypixel.hytale.server.core.inventory.ItemStack;
 import com.hypixel.hytale.server.core.inventory.container.ItemContainer;
+import com.hypixel.hytale.server.core.inventory.container.SimpleItemContainer;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import fr.bgoodes.uhc.service.config.impl.game.KitSlot;
@@ -45,8 +46,11 @@ public class UHCKitUtil {
         for (KitSlot slot : kit) {
             ItemContainer container = InventoryUtils.getSectionById(ref, slot.section(), store);
 
-            if (container != null && slot.slot() < container.getCapacity()) {
+            if (container != null && slot.slot() < container.getCapacity() && ItemStack.isEmpty(container.getItemStack((short) slot.slot()))) {
                 container.setItemStackForSlot((short) slot.slot(), slot.item());
+            } else {
+                ItemContainer inventory = InventoryComponent.getCombined(store, ref, InventoryComponent.HOTBAR_FIRST);
+                SimpleItemContainer.addOrDropItemStack(store, ref, inventory, slot.item());
             }
         }
     }

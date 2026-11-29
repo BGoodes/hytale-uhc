@@ -3,6 +3,11 @@
 command.host.claim.success = You are now the host of the game.
 command.host.claim.failure = This game already has a host.
 command.host.start.failure = The game has already started.
+command.host.revive.success = You revived {player}.
+command.host.revive.failure = {player} cannot be revived.
+command.host.kit.all = Starting inventory given to {count} player(s).
+command.host.kit.player = Starting inventory given to {player}.
+command.host.kit.failure = {player} is not in the game.
 command.team.closed = Team selection is not available.
 
 # === connection ===
@@ -33,6 +38,8 @@ game.border.reached = The border has reached {radius} blocks.
 game.death.player = {player} died.
 game.death.killed = {player} was killed by {killer}.
 game.death.disconnected = {player} died (disconnected).
+
+game.revive = {player} has been revived.
 
 # === hud ===
 
