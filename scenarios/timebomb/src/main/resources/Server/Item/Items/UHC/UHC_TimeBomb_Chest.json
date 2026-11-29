@@ -1,0 +1,94 @@
+{
+  "TranslationProperties": {
+    "Name": "server.items.Furniture_Crude_Chest_Small.name"
+  },
+  "PlayerAnimationsId": "Block",
+  "Icon": "Icons/ItemsGenerated/Furniture_Crude_Chest_Small.png",
+  "BlockType": {
+    "BlockParticleSetId": "Wood",
+    "BlockSoundSetId": "Wood",
+    "PhysicalMaterialId": "Wood",
+    "CustomModel": "Blocks/Decorative_Sets/Crude/Chest_Small.blockymodel",
+    "CustomModelTexture": [
+      {
+        "Texture": "Blocks/Decorative_Sets/Crude/Chest_Small_Texture.png",
+        "Weight": 1
+      }
+    ],
+    "DrawType": "Model",
+    "Material": "Solid",
+    "Opacity": "Transparent",
+    "ParticleColor": "#63412c",
+    "VariantRotation": "NESW",
+    "State": {
+      "Definitions": {
+        "CloseWindow": {
+          "InteractionSoundEventId": "SFX_Chest_Wooden_Close",
+          "CustomModelAnimation": "Blocks/Animations/Chest/Chest_Close.blockyanim"
+        },
+        "OpenWindow": {
+          "InteractionSoundEventId": "SFX_Chest_Wooden_Open",
+          "CustomModelAnimation": "Blocks/Animations/Chest/Chest_Open.blockyanim"
+        }
+      }
+    },
+    "BlockEntity": {
+      "Components": {
+        "ItemContainerBlock": {
+          "Capacity": 36
+        }
+      }
+    },
+    "InteractionHint": "server.interactionHints.openDoor",
+    "Interactions": {
+      "Use": "Open_Container"
+    },
+    "ExplosionConfig": {
+      "SoundEventId": "SFX_Explosion_Boomshroom_Barrel",
+      "Particles": [
+        {
+          "SystemId": "Explosion_Big"
+        }
+      ],
+      "DamageEntities": true,
+      "DamageBlocks": true,
+      "BlockDropChance": 0.0,
+      "EntityDamage": 100.0,
+      "Knockback": {
+        "Type": "Point",
+        "VelocityConfig": {
+          "AirResistance": 0.97,
+          "AirResistanceMax": 0.96,
+          "GroundResistance": 0.94,
+          "GroundResistanceMax": 0.3,
+          "Threshold": 3.0
+        },
+        "Force": 15,
+        "VelocityY": 10,
+        "VelocityType": "Set"
+      },
+      "ItemTool": {
+        "Specs": [
+          { "GatherType": "SoftBlocks", "Power": 100, "Quality": 100 },
+          { "GatherType": "Soils", "Power": 100, "Quality": 100 },
+          { "GatherType": "Woods", "Power": 100, "Quality": 100 },
+          { "GatherType": "SoftWoods", "Power": 100, "Quality": 100 },
+          { "GatherType": "Rocks", "Power": 100, "Quality": 100 },
+          { "GatherType": "VolcanicRocks", "Power": 100, "Quality": 100 },
+          { "GatherType": "Benches", "Power": 100, "Quality": 100 },
+          { "GatherType": "Metals", "Power": 100, "Quality": 100 },
+          { "GatherType": "GoblinMetal", "Power": 100, "Quality": 100 },
+          { "GatherType": "OreCopper", "Power": 100, "Quality": 100 },
+          { "GatherType": "OreIron", "Power": 100, "Quality": 100 },
+          { "GatherType": "OreSilver", "Power": 100, "Quality": 100 },
+          { "GatherType": "OreGold", "Power": 100, "Quality": 100 },
+          { "GatherType": "OreThorium", "Power": 100, "Quality": 100 },
+          { "GatherType": "OreCobalt", "Power": 100, "Quality": 100 },
+          { "GatherType": "OreAdamantite", "Power": 100, "Quality": 100 },
+          { "GatherType": "OreMithril", "Power": 100, "Quality": 100 }
+        ]
+      }
+    }
+  },
+  "MaxStack": 1
+}
