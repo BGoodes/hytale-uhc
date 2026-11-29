@@ -67,9 +67,7 @@ public class ReviveListener {
             return;
         }
 
-        int radius = Math.max(1, (int) UHC.get().getWorldBorderService().getRadius());
-
-        spawnService.spawnRandom(playerRef, world, radius).whenComplete((_, error) -> {
+        spawnService.spawnRandom(playerRef, world, spawnService.getRadius()).whenComplete((_, error) -> {
             if (error != null) {
                 UHC.LOGGER.atSevere().withCause(error).log("Failed to spawn revived participant %s", playerRef.getUsername());
             }

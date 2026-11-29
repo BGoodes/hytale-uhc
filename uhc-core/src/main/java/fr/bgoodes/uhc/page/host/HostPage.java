@@ -186,7 +186,7 @@ public class HostPage extends InteractiveCustomUIPage<HostPage.Data> {
                 )),
 
                 new Category(UHCMessageUtil.tr("uhc.page.host.category.other"), List.of(
-                        config.spawnCenter, config.disconnectTimeout
+                        config.spawnRadius, config.disconnectTimeout
                 ))
         );
     }

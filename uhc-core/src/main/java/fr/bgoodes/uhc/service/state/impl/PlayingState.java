@@ -11,6 +11,7 @@ import fr.bgoodes.uhc.event.game.BorderShrinkEvent;
 import fr.bgoodes.uhc.event.game.GameStartedEvent;
 import fr.bgoodes.uhc.event.game.InvincibilityEndedEvent;
 import fr.bgoodes.uhc.event.game.PvpEnabledEvent;
+import fr.bgoodes.uhc.service.SpawnService;
 import fr.bgoodes.uhc.service.config.impl.game.BorderPhase;
 import fr.bgoodes.uhc.service.config.impl.game.GameConfig;
 import fr.bgoodes.uhc.service.flag.FlagService;
@@ -47,7 +48,7 @@ public class PlayingState implements IGameState {
 
         World world = UHC.get().getWorldService().getGameWorld();
 
-        spawnParticipants(world).whenCompleteAsync((_, error) -> {
+        UHCLobbyUtil.hideWalls(world).thenCompose(_ -> spawnParticipants(world)).whenCompleteAsync((_, error) -> {
             if (error != null) {
                 UHC.LOGGER.atSevere().withCause(error).log("Failed to spawn participants");
             }
@@ -114,10 +115,10 @@ public class PlayingState implements IGameState {
     }
 
     protected @NotNull CompletableFuture<Void> spawnParticipants(@NotNull World world) {
-        GameConfig config = UHC.get().getGameConfig();
-        int radius = config.spawnCenter.get() ? 0 : config.borderStartRadius.get();
+        SpawnService spawnService = UHC.get().getSpawnService();
+        boolean together = UHC.get().getGameConfig().teamSpawnTogether.get();
 
-        return UHC.get().getSpawnService().spawnTeams(world, UHC.get().getTeamService().getTeams(), radius, config.teamSpawnTogether.get());
+        return spawnService.spawnTeams(world, UHC.get().getTeamService().getTeams(), spawnService.getRadius(), together);
     }
 
     protected void onSpawned(@NotNull World world) {

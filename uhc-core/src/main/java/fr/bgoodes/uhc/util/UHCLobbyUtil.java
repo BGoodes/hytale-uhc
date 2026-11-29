@@ -44,6 +44,12 @@ public class UHCLobbyUtil {
                 });
     }
 
+    public static @NotNull CompletableFuture<Void> hideWalls(@NotNull World world) {
+        int barrierId = BlockType.getAssetMap().getIndex(FLOOR_BLOCK);
+
+        return CompletableFuture.runAsync(() -> fill(world, barrierId, barrierId), world);
+    }
+
     public static void remove(@NotNull World world) {
         world.execute(() -> fill(world, BlockType.EMPTY_ID, BlockType.EMPTY_ID));
     }
