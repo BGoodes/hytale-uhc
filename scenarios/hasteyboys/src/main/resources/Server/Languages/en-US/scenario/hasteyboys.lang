@@ -1,0 +1,4 @@
+name = Hastey Boys
+description = Blocks break faster.
+
+option.DamageMultiplier = Block damage multiplier
