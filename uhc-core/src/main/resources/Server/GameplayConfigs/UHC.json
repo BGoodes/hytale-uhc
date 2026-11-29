@@ -11,5 +11,8 @@
     "UserMapMarkers": {
       "MaxSharedMarkersPerPlayer": 0
     }
+  },
+  "Plugin": {
+    "WorldEvents": {}
   }
 }
