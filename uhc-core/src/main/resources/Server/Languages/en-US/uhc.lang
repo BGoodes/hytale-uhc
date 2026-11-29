@@ -13,6 +13,7 @@ command.team.closed = Team selection is not available.
 # === connection ===
 
 connection.denied.host = This game does not have a host yet.
+connection.host.missing = This game has no host yet. Use /uhc host claim to become the host.
 
 # === game ===
 

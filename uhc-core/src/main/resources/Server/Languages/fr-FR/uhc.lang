@@ -1,6 +1,6 @@
 # === command ===
 
-command.host.claim.success = Vous êtes désormais l'hôte de la partie, faites .
+command.host.claim.success = Vous êtes désormais l'hôte de la partie.
 command.host.claim.failure = Il y a déjà un host dans la partie.
 command.host.start.failure = La partie est déjà lancée.
 command.host.revive.success = Vous avez ressuscité {player}.
@@ -13,6 +13,7 @@ command.team.closed = Le choix des équipes n'est pas disponible.
 # === connection ===
 
 connection.denied.host = Cette partie n'a pas encore d'host.
+connection.host.missing = Cette partie n'a pas encore d'host. Faites /uhc host claim pour le devenir.
 
 # === game ===
 

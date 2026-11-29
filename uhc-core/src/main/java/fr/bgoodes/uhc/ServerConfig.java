@@ -64,8 +64,12 @@ public class ServerConfig {
                 "hytale.system.command.kick",
                 "hytale.command.kill.*",
                 "hytale.accesscontrolmodule.command.*",
+                "hytale.universe.command.world",
+                "hytale.universe.command.world.settings",
                 "hytale.universe.command.world.settings.pregenerate.*",
                 "hytale.universe.command.world.perf.*",
+                "hytale.system.command.server",
+                "hytale.system.command.server.stats.*",
                 "hytale.system.command.stop"
         );
 

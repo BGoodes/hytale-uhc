@@ -42,6 +42,7 @@ public class WorldListener {
         MutableDeathConfig deathConfig = new MutableDeathConfig();
         deathConfig.setGameModeTypeOnDeath(UHCPlayerUtil.SPECTATOR_GAME_MODE_TYPE_ID);
         deathConfig.setItemsLossMode(DeathConfig.ItemsLossMode.NONE);
+        deathConfig.setItemsDurabilityLossPercentage(0);
         worldConfig.setDeathConfigOverride(deathConfig);
 
         if (radius > 0) {
