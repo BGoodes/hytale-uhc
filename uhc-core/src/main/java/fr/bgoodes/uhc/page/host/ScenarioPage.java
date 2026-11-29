@@ -30,6 +30,7 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.Comparator;
 import java.util.List;
+import java.util.Locale;
 import java.util.Objects;
 
 public class ScenarioPage extends InteractiveCustomUIPage<ScenarioPage.Data> {
@@ -52,6 +53,7 @@ public class ScenarioPage extends InteractiveCustomUIPage<ScenarioPage.Data> {
     private static final String REFUSED_SOUND = "SFX_Bow_No_Ammo";
 
     private boolean enabledOnly = false;
+    private String search = "";
     private @Nullable UHCScenario selected;
 
     public ScenarioPage(@NotNull PlayerRef playerRef) {
@@ -75,6 +77,8 @@ public class ScenarioPage extends InteractiveCustomUIPage<ScenarioPage.Data> {
                 new EventData().append("Action", "Filter").append("Id", "All"));
         events.addEventBinding(CustomUIEventBindingType.Activating, "#FilterEnabled",
                 new EventData().append("Action", "Filter").append("Id", "Enabled"));
+        events.addEventBinding(CustomUIEventBindingType.ValueChanged, "#SearchInput",
+                new EventData().append("Action", "Search").append("@Text", "#SearchInput.Value"), false);
         events.addEventBinding(CustomUIEventBindingType.Activating, "#BackToGrid",
                 new EventData().append("Action", "Back"));
 
@@ -91,9 +95,13 @@ public class ScenarioPage extends InteractiveCustomUIPage<ScenarioPage.Data> {
         UICommandBuilder ui = new UICommandBuilder();
         UIEventBuilder events = new UIEventBuilder();
 
-        switch (Objects.requireNonNullElse(data.action, "")) {
+        switch (data.action) {
             case "Filter" -> {
                 enabledOnly = "Enabled".equals(data.id);
+                buildGrid(ui, events);
+            }
+            case "Search" -> {
+                search = data.text != null ? data.text.toLowerCase(Locale.ROOT).replace(" ", "") : "";
                 buildGrid(ui, events);
             }
             case "Toggle" -> {
@@ -106,7 +114,7 @@ public class ScenarioPage extends InteractiveCustomUIPage<ScenarioPage.Data> {
                 buildGrid(ui, events);
             }
             case "Option" -> changeOption(data, ui, events);
-            default -> {}
+            case null, default -> {}
         }
 
         sendUpdate(ui, events, false);
@@ -114,12 +122,11 @@ public class ScenarioPage extends InteractiveCustomUIPage<ScenarioPage.Data> {
 
     private void buildGrid(UICommandBuilder ui, UIEventBuilder events) {
         ScenarioService scenarioService = UHC.get().getScenarioService();
-        List<UHCScenario> scenarios = scenarioService.getScenarios().stream()
+        List<UHCScenario> shown = scenarioService.getScenarios().stream()
+                .filter(scenario -> !enabledOnly || scenario.isEnabled())
+                .filter(scenario -> scenario.getId().toLowerCase(Locale.ROOT).contains(search))
                 .sorted(Comparator.comparing(UHCScenario::getId))
                 .toList();
-        List<UHCScenario> shown = enabledOnly
-                ? scenarios.stream().filter(UHCScenario::isEnabled).toList()
-                : scenarios;
 
         ui.set("#GridView.Visible", true);
         ui.set("#OptionsView.Visible", false);
@@ -147,11 +154,7 @@ public class ScenarioPage extends InteractiveCustomUIPage<ScenarioPage.Data> {
             ui.set(card + " #Toggle.Style", scenario.isEnabled() ? CARD_ON_STYLE : CARD_OFF_STYLE);
             ui.set(card + " #Toggle.Disabled", locked);
             ui.set(card + " #Options.Visible", hasOptions);
-
-            if (locked) {
-                ui.set(card + " #Toggle.TooltipTextSpans", UHCMessageUtil.tr("uhc.page.scenario.incompatible")
-                        .param("scenario", conflict.getDisplayName()));
-            }
+            ui.set(card + " #Toggle.TooltipTextSpans", tooltip(scenario, locked ? conflict : null));
 
             events.addEventBinding(CustomUIEventBindingType.Activating, card + " #Toggle",
                     new EventData().append("Action", "Toggle").append("Id", scenario.getId()), false);
@@ -248,13 +251,22 @@ public class ScenarioPage extends InteractiveCustomUIPage<ScenarioPage.Data> {
         }
     }
 
+    private static Message tooltip(UHCScenario scenario, @Nullable UHCScenario conflict) {
+        if (conflict == null) {
+            return scenario.getDescription();
+        }
+
+        return Message.join(scenario.getDescription(), Message.raw("\n\n"),
+                UHCMessageUtil.tr("uhc.page.scenario.incompatible").param("scenario", conflict.getDisplayName()));
+    }
+
     private static List<Option<?>> options(UHCScenario scenario) {
         ScenarioConfig config = scenario.getConfig();
         return config.getOptions().stream().filter(option -> option != config.enabled).toList();
     }
 
     private static Message label(UHCScenario scenario, Option<?> option) {
-        return UHCMessageUtil.tr("uhc.scenario.%s.option.%s".formatted(scenario.getId(), option.getKey()));
+        return UHCMessageUtil.tr("scenario.%s.option.%s".formatted(scenario.getId(), option.getKey()));
     }
 
     public static class Data {

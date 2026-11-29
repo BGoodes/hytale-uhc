@@ -43,6 +43,15 @@ $C.@DecoratedContainer {
           Padding: (Horizontal: 10);
           Style: $Category.@LabelStyle;
         }
+
+        Group {
+          FlexWeight: 1;
+        }
+
+        $C.@TextField #SearchInput {
+          Anchor: (Width: 240, Height: 32);
+          PlaceholderText: %server.customUI.searchPlaceholder;
+        }
       }
 
       Label #Empty {
