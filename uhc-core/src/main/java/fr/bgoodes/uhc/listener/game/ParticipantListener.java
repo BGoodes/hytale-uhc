@@ -17,15 +17,21 @@ import fr.bgoodes.uhc.util.UHCMessageUtil;
 import fr.bgoodes.uhc.util.UHCPlayerUtil;
 import fr.bgoodes.uhc.util.UHCSoundUtil;
 
-import java.util.Arrays;
 import java.util.List;
 import java.util.UUID;
 
 public class ParticipantListener {
 
     public void register(EventRegistry eventRegistry) {
+        eventRegistry.register(EventPriority.FIRST, ParticipantDeathEvent.class, this::addDeathItems);
         eventRegistry.register(EventPriority.LATE, ParticipantDeathEvent.class, this::onDeath);
         eventRegistry.register(EventPriority.LATE, ParticipantEliminatedEvent.class, this::onEliminated);
+    }
+
+    private void addDeathItems(ParticipantDeathEvent event) {
+        for (KitSlot slot : UHC.get().getGameConfig().deathItems.get()) {
+            event.getItems().add(slot.item());
+        }
     }
 
     private void onDeath(ParticipantDeathEvent event) {
@@ -37,12 +43,12 @@ public class ParticipantListener {
         PlayerRef playerRef = event.getPlayerRef();
 
         if (playerRef != null) {
-            UHCPlayerUtil.dropInventory(playerRef, event.getPosition());
+            UHCPlayerUtil.clearInventory(playerRef);
         } else {
-            UHCPlayerUtil.dropStoredInventory(uuid, event.getWorld());
+            UHCPlayerUtil.clearStoredInventory(uuid);
         }
 
-        UHCPlayerUtil.dropItems(event.getWorld(), Arrays.stream(UHC.get().getGameConfig().deathItems.get()).map(KitSlot::item).toList(), event.getPosition());
+        UHCPlayerUtil.dropItems(event.getWorld(), List.copyOf(event.getItems()), event.getPosition());
 
         PlayerRef killer = event.getKiller();
 

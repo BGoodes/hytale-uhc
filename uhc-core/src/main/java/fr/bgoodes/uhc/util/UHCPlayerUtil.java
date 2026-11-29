@@ -1,6 +1,7 @@
 package fr.bgoodes.uhc.util;
 
 import com.hypixel.hytale.component.AddReason;
+import com.hypixel.hytale.component.ComponentAccessor;
 import com.hypixel.hytale.component.Holder;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
@@ -12,8 +13,6 @@ import com.hypixel.hytale.server.core.entity.entities.Player;
 import com.hypixel.hytale.server.core.inventory.InventoryComponent;
 import com.hypixel.hytale.server.core.inventory.InventoryUtils;
 import com.hypixel.hytale.server.core.inventory.ItemStack;
-import com.hypixel.hytale.server.core.modules.entity.component.HeadRotation;
-import com.hypixel.hytale.server.core.modules.entity.component.TransformComponent;
 import com.hypixel.hytale.server.core.modules.entity.gamemode.GameModeTypes;
 import com.hypixel.hytale.server.core.modules.entity.item.ItemComponent;
 import com.hypixel.hytale.server.core.modules.entitystats.EntityStatMap;
@@ -104,46 +103,48 @@ public class UHCPlayerUtil {
         UHCTeleportUtil.teleport(playerRef, UHC.get().getWorldService().getGameWorld(), UHCLobbyUtil.LOBBY_SPAWN);
     }
 
-    public static void dropInventory(@NotNull PlayerRef playerRef, @NotNull Vector3d position) {
-        Ref<EntityStore> ref = playerRef.getReference();
+    public static @NotNull List<ItemStack> getInventory(
+            @NotNull Ref<EntityStore> ref,
+            @NotNull ComponentAccessor<EntityStore> accessor
+    ) {
+        List<ItemStack> items = new ArrayList<>();
+        InventoryComponent.getCombined(accessor, ref, InventoryComponent.EVERYTHING)
+                .forEach((_, item) -> items.add(item));
 
-        if (ref == null || !ref.isValid()) {
-            return;
-        }
-
-        Store<EntityStore> store = ref.getStore();
-
-        store.getExternalData().getWorld().execute(() -> {
-            if (!ref.isValid()) {
-                return;
-            }
-
-            HeadRotation headRotation = store.getComponent(ref, HeadRotation.getComponentType());
-            Rotation3f rotation = headRotation != null ? headRotation.getRotation() : new Rotation3f();
-
-            spawnDrops(store, InventoryUtils.dropAllItemStacks(ref, store), position, rotation);
-        });
+        return items;
     }
 
-    public static void dropStoredInventory(@NotNull UUID uuid, @NotNull World world) {
-        Universe.get().getPlayerStorage().update(uuid, holder -> {
-            TransformComponent transform = holder.getComponent(TransformComponent.getComponentType());
+    public static @NotNull List<ItemStack> getStoredInventory(@NotNull Holder<EntityStore> holder) {
+        List<ItemStack> items = new ArrayList<>();
 
-            if (transform == null) {
-                return;
+        for (var inventoryType : InventoryComponent.EVERYTHING) {
+            InventoryComponent inventory = holder.getComponent(inventoryType);
+
+            if (inventory != null) {
+                inventory.getInventory().forEach((_, item) -> items.add(item));
             }
+        }
 
-            List<ItemStack> items = new ArrayList<>();
+        return items;
+    }
 
+    public static void clearInventory(@NotNull PlayerRef playerRef) {
+        Ref<EntityStore> ref = playerRef.getReference();
+
+        if (ref != null && ref.isValid()) {
+            InventoryUtils.clear(ref, ref.getStore());
+        }
+    }
+
+    public static void clearStoredInventory(@NotNull UUID uuid) {
+        Universe.get().getPlayerStorage().update(uuid, holder -> {
             for (var inventoryType : InventoryComponent.EVERYTHING) {
                 InventoryComponent inventory = holder.getComponent(inventoryType);
 
                 if (inventory != null) {
-                    items.addAll(inventory.getInventory().dropAllItemStacks());
+                    inventory.getInventory().clear();
                 }
             }
-
-            dropItems(world, items, new Vector3d(transform.getPosition()));
         });
     }
 
@@ -159,21 +160,12 @@ public class UHCPlayerUtil {
         CompletableFuture.allOf(
                 world.getChunkStore().getChunkSectionReferenceAtBlockAsync(x, y, z),
                 world.getChunkStore().getChunkSectionReferenceAtBlockAsync(x, y - ChunkUtil.SIZE, z)
-        ).thenRunAsync(() -> spawnDrops(world.getEntityStore().getStore(), items, position, new Rotation3f()), world);
+        ).thenRunAsync(() -> spawnDrops(world.getEntityStore().getStore(), items, position), world);
     }
 
-    private static void spawnDrops(
-            Store<EntityStore> store,
-            List<ItemStack> items,
-            Vector3d position,
-            Rotation3f rotation
-    ) {
-        if (items.isEmpty()) {
-            return;
-        }
-
+    private static void spawnDrops(Store<EntityStore> store, List<ItemStack> items, Vector3d position) {
         Holder<EntityStore>[] drops = ItemComponent.generateItemDrops(
-                store, items, new Vector3d(position).add(0, 1, 0), rotation
+                store, items, new Vector3d(position).add(0, 1, 0), new Rotation3f()
         );
 
         store.addEntities(drops, AddReason.SPAWN);
