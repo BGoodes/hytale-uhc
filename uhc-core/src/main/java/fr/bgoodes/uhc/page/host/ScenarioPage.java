@@ -69,6 +69,8 @@ public class ScenarioPage extends InteractiveCustomUIPage<ScenarioPage.Data> {
         ui.set("#PageTitle.TextSpans", UHCMessageUtil.tr("uhc.page.scenario.title"));
         ui.set("#BackToGrid.TextSpans", UHCMessageUtil.tr("uhc.page.scenario.back"));
 
+        HostTab.append(HostTab.SCENARIOS, ui, events);
+
         events.addEventBinding(CustomUIEventBindingType.Activating, "#FilterAll",
                 new EventData().append("Action", "Filter").append("Id", "All"));
         events.addEventBinding(CustomUIEventBindingType.Activating, "#FilterEnabled",
@@ -81,6 +83,11 @@ public class ScenarioPage extends InteractiveCustomUIPage<ScenarioPage.Data> {
 
     @Override
     public void handleDataEvent(@NotNull Ref<EntityStore> ref, @NotNull Store<EntityStore> store, @NotNull Data data) {
+        if ("Tab".equals(data.action) && data.id != null) {
+            HostTab.valueOf(data.id).open(playerRef, ref, store);
+            return;
+        }
+
         UICommandBuilder ui = new UICommandBuilder();
         UIEventBuilder events = new UIEventBuilder();
 

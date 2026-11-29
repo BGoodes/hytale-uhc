@@ -18,6 +18,11 @@ $C.@DecoratedContainer {
   #Content {
     LayoutMode: Top;
 
+    Group #TabButtons {
+      LayoutMode: Left;
+      Anchor: (Height: 32, Bottom: 14);
+    }
+
     Group #GridView {
       FlexWeight: 1;
       LayoutMode: Top;

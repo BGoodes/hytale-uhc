@@ -15,30 +15,40 @@ $C.@DecoratedContainer {
   }
 
   #Content {
-    LayoutMode: Left;
+    LayoutMode: Top;
 
-    Group #CategoryList {
-      Anchor: (Width: 200);
-      LayoutMode: TopScrolling;
-      ScrollbarStyle: $C.@DefaultScrollbarStyle;
-      Padding: (Right: 10);
+    Group #TabButtons {
+      LayoutMode: Left;
+      Anchor: (Height: 32, Bottom: 14);
     }
 
     Group {
       FlexWeight: 1;
-      LayoutMode: Top;
-      Padding: (Left: 15, Right: 5);
+      LayoutMode: Left;
 
-      Label #CategoryTitle {
-        Anchor: (Height: 28, Bottom: 12);
-        Style: (RenderUppercase: true, RenderBold: true, FontSize: 20, TextColor: $C.@ColorDefault);
-        MaskTexturePath: $C.@TextHighlightGradientMask;
-      }
-
-      Group #OptionList {
-        FlexWeight: 1;
+      Group #CategoryList {
+        Anchor: (Width: 200);
         LayoutMode: TopScrolling;
         ScrollbarStyle: $C.@DefaultScrollbarStyle;
+        Padding: (Right: 10);
+      }
+
+      Group {
+        FlexWeight: 1;
+        LayoutMode: Top;
+        Padding: (Left: 15, Right: 5);
+
+        Label #CategoryTitle {
+          Anchor: (Height: 28, Bottom: 12);
+          Style: (RenderUppercase: true, RenderBold: true, FontSize: 20, TextColor: $C.@ColorDefault);
+          MaskTexturePath: $C.@TextHighlightGradientMask;
+        }
+
+        Group #OptionList {
+          FlexWeight: 1;
+          LayoutMode: TopScrolling;
+          ScrollbarStyle: $C.@DefaultScrollbarStyle;
+        }
       }
     }
   }

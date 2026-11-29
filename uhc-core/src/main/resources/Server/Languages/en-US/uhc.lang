@@ -48,6 +48,9 @@ hud.lobby.team = Team {team} ({count}/{size})
 page.host.title = Game configuration
 page.host.edit = Edit
 
+page.host.tab.game = Game
+page.host.tab.scenarios = Scenarios
+
 page.host.category.teams = Teams
 page.host.category.time = Time
 page.host.category.border = Border

@@ -59,6 +59,8 @@ public class HostPage extends InteractiveCustomUIPage<HostPage.Data> {
         ui.append(DOCUMENT);
         ui.set("#PageTitle.TextSpans", UHCMessageUtil.tr("uhc.page.host.title"));
 
+        HostTab.append(HostTab.GAME, ui, events);
+
         for (int i = 0; i < categories.size(); i++) {
             String button = "#CategoryList[" + i + "]";
 
@@ -75,6 +77,11 @@ public class HostPage extends InteractiveCustomUIPage<HostPage.Data> {
 
     @Override
     public void handleDataEvent(@NotNull Ref<EntityStore> ref, @NotNull Store<EntityStore> store, @NotNull Data data) {
+        if ("Tab".equals(data.action) && data.id != null) {
+            HostTab.valueOf(data.id).open(playerRef, ref, store);
+            return;
+        }
+
         UICommandBuilder ui = new UICommandBuilder();
         UIEventBuilder events = new UIEventBuilder();
 
