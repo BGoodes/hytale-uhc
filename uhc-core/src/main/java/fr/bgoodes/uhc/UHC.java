@@ -79,6 +79,7 @@ public class UHC extends JavaPlugin {
         services.register(WorldBorderService.class, new WorldBorderService());
         services.register(HudService.class, new HudService());
         services.register(SpawnService.class, new SpawnService());
+
         // game config
         getConfigService().registerConfig(GameConfig.CONFIG_ID, gameConfig);
 

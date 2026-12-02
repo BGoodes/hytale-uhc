@@ -1,0 +1,4 @@
+name = Quick Benches
+description = Furnaces, tanneries and campfires work faster.
+
+option.SpeedMultiplier = Speed multiplier

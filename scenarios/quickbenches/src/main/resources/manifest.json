@@ -1,0 +1,19 @@
+{
+  "Group": "fr.bgoodes",
+  "Name": "UHC-QuickBenches",
+  "Version": "${version}",
+  "Description": "QuickBenches scenario for UHC",
+  "Authors": [
+    {
+      "Name": "Moullec Julien",
+      "Email": "contact@julien-moullec.fr"
+    }
+  ],
+  "ServerVersion": ">=${hytaleVersion}",
+  "Dependencies": {
+    "fr.bgoodes:UHC": "*"
+  },
+  "DisabledByDefault": false,
+  "IncludesAssetPack": true,
+  "Main": "fr.bgoodes.uhc.scenario.quickbenches.QuickBenches"
+}

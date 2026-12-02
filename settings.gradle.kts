@@ -14,3 +14,6 @@ project(":flowerpower").projectDir = file("scenarios/flowerpower")
 
 include("hasteyboys")
 project(":hasteyboys").projectDir = file("scenarios/hasteyboys")
+
+include("quickbenches")
+project(":quickbenches").projectDir = file("scenarios/quickbenches")
