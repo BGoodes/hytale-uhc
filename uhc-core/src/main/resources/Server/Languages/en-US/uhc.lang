@@ -8,6 +8,14 @@ command.host.revive.failure = {player} cannot be revived.
 command.host.kit.all = Starting inventory given to {count} player(s).
 command.host.kit.player = Starting inventory given to {player}.
 command.host.kit.failure = {player} is not in the game.
+command.host.cohost.add.success = {player} is now a co-host.
+command.host.cohost.add.failure = {player} is already the host or a co-host.
+command.host.cohost.remove.success = {player} is no longer a co-host.
+command.host.cohost.remove.failure = {player} is not a co-host.
+command.host.cohost.added = You are now a co-host of the game.
+command.host.cohost.removed = You are no longer a co-host of the game.
+command.host.cohost.list = Co-hosts ({count}): {players}
+command.host.cohost.list.empty = There are no co-hosts.
 command.team.closed = Team selection is not available.
 
 # === connection ===

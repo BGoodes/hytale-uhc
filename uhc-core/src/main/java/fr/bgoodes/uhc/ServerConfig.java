@@ -14,6 +14,9 @@ public class ServerConfig {
             .append(new KeyedCodec<>("Host", Host.CODEC),
                     (config, value) -> config.host = value,
                     (config) -> config.host).add()
+            .append(new KeyedCodec<>("CoHost", CoHost.CODEC),
+                    (config, value) -> config.coHost = value,
+                    (config) -> config.coHost).add()
             .append(new KeyedCodec<>("Spectator", Spectator.CODEC),
                     (config, value) -> config.spectator = value,
                     (config) -> config.spectator).add()
@@ -26,12 +29,17 @@ public class ServerConfig {
             .build();
 
     private Host host = new Host();
+    private CoHost coHost = new CoHost();
     private Spectator spectator = new Spectator();
     private int spawnMaxAttempts = 20;
     private int pregenerateRadius = 0;
 
     public Host getHost() {
         return host;
+    }
+
+    public CoHost getCoHost() {
+        return coHost;
     }
 
     public Spectator getSpectator() {
@@ -71,6 +79,23 @@ public class ServerConfig {
                 "hytale.system.command.server",
                 "hytale.system.command.server.stats.*",
                 "hytale.system.command.stop"
+        );
+
+        public Set<String> getPermissions() {
+            return permissions;
+        }
+    }
+
+    public static class CoHost {
+
+        public static final BuilderCodec<CoHost> CODEC = BuilderCodec.builder(CoHost.class, CoHost::new)
+                .append(new KeyedCodec<>("Permissions", new SetCodec<>(Codec.STRING, HashSet::new, true)),
+                        (coHost, value) -> coHost.permissions = value,
+                        (coHost) -> coHost.permissions).add()
+                .build();
+
+        private Set<String> permissions = Set.of(
+                "uhc.host.config"
         );
 
         public Set<String> getPermissions() {
