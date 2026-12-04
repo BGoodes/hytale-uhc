@@ -26,10 +26,7 @@ import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
 import java.util.Objects;
-import java.util.Set;
-import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
-import java.util.stream.Collectors;
 
 public class HostCommand extends AbstractCommandCollection {
 
@@ -39,7 +36,6 @@ public class HostCommand extends AbstractCommandCollection {
         this.requireNoPermission();
 
         this.addSubCommand(new ClaimCommand("claim", "Claim the UHC as host"));
-        this.addSubCommand(new CoHostCommand("cohost", "Manage the co-hosts"));
         this.addSubCommand(new ConfigCommand("config", "Configure the UHC"));
         this.addSubCommand(new StartCommand("start", "Start the UHC"));
         this.addSubCommand(new ReviveCommand("revive", "Revive a dead player"));
@@ -203,113 +199,5 @@ public class HostCommand extends AbstractCommandCollection {
                     .param("player", target.getUsername())
                     .color(UHCMessageUtil.SUCCESS_COLOR));
         }
-    }
-
-    private static class CoHostCommand extends AbstractCommandCollection {
-
-        public CoHostCommand(String name, String description) {
-            super(name, description);
-
-            this.requirePermission("uhc.host.cohost");
-
-            this.addSubCommand(new CoHostAddCommand("add", "Add a co-host"));
-            this.addSubCommand(new CoHostRemoveCommand("remove", "Remove a co-host"));
-            this.addSubCommand(new CoHostListCommand("list", "List the co-hosts"));
-        }
-    }
-
-    private static class CoHostAddCommand extends CommandBase {
-
-        private final RequiredArg<PlayerRef> playerArg = withRequiredArg("player", "Player to add as co-host", ArgTypes.PLAYER_REF);
-
-        public CoHostAddCommand(String name, String description) {
-            super(name, description);
-
-            this.requirePermission("uhc.host.cohost");
-        }
-
-        @Override
-        protected void executeSync(@NotNull CommandContext context) {
-            PlayerRef target = playerArg.get(context);
-
-            if (!UHC.get().getPermissionService().addCoHost(target.getUuid())) {
-                UHCMessageUtil.reply(context, UHCMessageUtil.tr("uhc.command.host.cohost.add.failure")
-                        .param("player", target.getUsername())
-                        .color(UHCMessageUtil.ERROR_COLOR));
-                return;
-            }
-
-            UHCMessageUtil.reply(context, UHCMessageUtil.tr("uhc.command.host.cohost.add.success")
-                    .param("player", target.getUsername())
-                    .color(UHCMessageUtil.SUCCESS_COLOR));
-            UHCMessageUtil.send(target, UHCMessageUtil.tr("uhc.command.host.cohost.added").color(UHCMessageUtil.SUCCESS_COLOR));
-        }
-    }
-
-    private static class CoHostRemoveCommand extends CommandBase {
-
-        private final RequiredArg<UUID> playerArg = withRequiredArg("player", "Co-host to remove", ArgTypes.PLAYER_UUID);
-
-        public CoHostRemoveCommand(String name, String description) {
-            super(name, description);
-
-            this.requirePermission("uhc.host.cohost");
-        }
-
-        @Override
-        protected void executeSync(@NotNull CommandContext context) {
-            UUID uuid = playerArg.get(context);
-            String username = getUsername(uuid);
-
-            if (!UHC.get().getPermissionService().removeCoHost(uuid)) {
-                UHCMessageUtil.reply(context, UHCMessageUtil.tr("uhc.command.host.cohost.remove.failure")
-                        .param("player", username)
-                        .color(UHCMessageUtil.ERROR_COLOR));
-                return;
-            }
-
-            UHCMessageUtil.reply(context, UHCMessageUtil.tr("uhc.command.host.cohost.remove.success")
-                    .param("player", username)
-                    .color(UHCMessageUtil.SUCCESS_COLOR));
-
-            PlayerRef target = Universe.get().getPlayer(uuid);
-
-            if (target != null) {
-                UHCMessageUtil.send(target, UHCMessageUtil.tr("uhc.command.host.cohost.removed").color(UHCMessageUtil.ERROR_COLOR));
-            }
-        }
-    }
-
-    private static class CoHostListCommand extends CommandBase {
-
-        public CoHostListCommand(String name, String description) {
-            super(name, description);
-
-            this.requirePermission("uhc.host.cohost");
-        }
-
-        @Override
-        protected void executeSync(@NotNull CommandContext context) {
-            Set<UUID> coHosts = UHC.get().getPermissionService().getCoHosts();
-
-            if (coHosts.isEmpty()) {
-                UHCMessageUtil.reply(context, UHCMessageUtil.tr("uhc.command.host.cohost.list.empty"));
-                return;
-            }
-
-            String players = coHosts.stream()
-                    .map(HostCommand::getUsername)
-                    .sorted(String.CASE_INSENSITIVE_ORDER)
-                    .collect(Collectors.joining(", "));
-
-            UHCMessageUtil.reply(context, UHCMessageUtil.tr("uhc.command.host.cohost.list")
-                    .param("count", coHosts.size())
-                    .param("players", players));
-        }
-    }
-
-    private static String getUsername(UUID uuid) {
-        PlayerRef playerRef = Universe.get().getPlayer(uuid);
-        return playerRef != null ? playerRef.getUsername() : uuid.toString();
     }
 }

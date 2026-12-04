@@ -5,19 +5,21 @@ import fr.bgoodes.uhc.ServerConfig;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.HashSet;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 
 public class PermissionService {
 
     private @Nullable UUID host;
-    private final Set<UUID> coHosts = new HashSet<>();
+    private final Map<UUID, String> coHosts = new HashMap<>();
 
     public static final String HOST_GROUP = "uhc:Host";
     public static final String CO_HOST_GROUP = "uhc:CoHost";
     public static final String SPECTATOR_GROUP = "uhc:Spectator";
     public static final String HOST_PERMISSION = "uhc.game.host";
+    public static final String CO_HOST_PERMISSION = "uhc.host.cohost";
 
     public synchronized void initialize(@NotNull ServerConfig serverConfig) {
         createGroup(HOST_GROUP, serverConfig.getHost().getPermissions());
@@ -52,25 +54,30 @@ public class PermissionService {
         }
     }
 
+    public boolean canManageCoHosts(@NotNull UUID uuid) {
+        return PermissionsModule.get().hasPermission(uuid, CO_HOST_PERMISSION);
+    }
+
     public synchronized boolean isCoHost(@NotNull UUID uuid) {
-        return coHosts.contains(uuid);
+        return coHosts.containsKey(uuid);
     }
 
-    public synchronized @NotNull Set<UUID> getCoHosts() {
-        return Set.copyOf(coHosts);
+    public synchronized @NotNull Map<UUID, String> getCoHosts() {
+        return Map.copyOf(coHosts);
     }
 
-    public synchronized boolean addCoHost(@NotNull UUID uuid) {
-        if (uuid.equals(host) || !coHosts.add(uuid)) {
+    public synchronized boolean addCoHost(@NotNull UUID uuid, @NotNull String username) {
+        if (uuid.equals(host) || coHosts.containsKey(uuid)) {
             return false;
         }
 
+        coHosts.put(uuid, username);
         PermissionsModule.get().addUserToGroup(uuid, CO_HOST_GROUP);
         return true;
     }
 
     public synchronized boolean removeCoHost(@NotNull UUID uuid) {
-        if (!coHosts.remove(uuid)) {
+        if (coHosts.remove(uuid) == null) {
             return false;
         }
 
@@ -91,7 +98,7 @@ public class PermissionService {
             removeFromGroup(uuid, HOST_GROUP);
         }
 
-        if (!coHosts.contains(uuid)) {
+        if (!coHosts.containsKey(uuid)) {
             removeFromGroup(uuid, CO_HOST_GROUP);
         }
 

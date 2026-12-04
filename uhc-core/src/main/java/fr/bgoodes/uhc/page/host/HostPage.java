@@ -62,7 +62,7 @@ public class HostPage extends InteractiveCustomUIPage<HostPage.Data> {
         ui.append(DOCUMENT);
         ui.set("#PageTitle.TextSpans", UHCMessageUtil.tr("uhc.page.host.title"));
 
-        HostTab.append(HostTab.GAME, ui, events);
+        HostTab.append(HostTab.GAME, playerRef, ui, events);
 
         for (int i = 0; i < categories.size(); i++) {
             String button = "#CategoryList[" + i + "]";

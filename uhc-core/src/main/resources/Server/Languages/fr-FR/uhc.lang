@@ -8,14 +8,6 @@ command.host.revive.failure = {player} ne peut pas être ressuscité.
 command.host.kit.all = Inventaire de départ donné à {count} joueur(s).
 command.host.kit.player = Inventaire de départ donné à {player}.
 command.host.kit.failure = {player} n'est pas dans la partie.
-command.host.cohost.add.success = {player} est désormais adjoint.
-command.host.cohost.add.failure = {player} est déjà l'host ou un adjoint.
-command.host.cohost.remove.success = {player} n'est plus adjoint.
-command.host.cohost.remove.failure = {player} n'est pas adjoint.
-command.host.cohost.added = Vous êtes désormais adjoint de l'host.
-command.host.cohost.removed = Vous n'êtes plus adjoint de l'host.
-command.host.cohost.list = Adjoints ({count}) : {players}
-command.host.cohost.list.empty = Il n'y a aucun adjoint.
 command.team.closed = Le choix des équipes n'est pas disponible.
 
 # === connection ===
@@ -66,6 +58,7 @@ page.host.edit = Modifier
 
 page.host.tab.game = Partie
 page.host.tab.scenarios = Scénarios
+page.host.tab.cohosts = Adjoints
 
 page.host.category.teams = Équipes
 page.host.category.time = Temps
@@ -81,6 +74,14 @@ page.host.phase.radius = Rayon
 page.host.phase.speed = Vitesse [b/s]
 page.host.phase.remove = Retirer
 page.host.phase.add = Ajouter une phase
+
+# === co-host page ===
+
+page.cohost.title = Adjoints
+page.cohost.empty = Aucun joueur
+page.cohost.offline = {player} (hors ligne)
+page.cohost.added = Vous êtes désormais adjoint de l'host.
+page.cohost.removed = Vous n'êtes plus adjoint de l'host.
 
 # === team page ===
 

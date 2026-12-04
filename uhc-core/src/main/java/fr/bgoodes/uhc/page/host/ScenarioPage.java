@@ -74,7 +74,7 @@ public class ScenarioPage extends InteractiveCustomUIPage<ScenarioPage.Data> {
         ui.set("#PageTitle.TextSpans", UHCMessageUtil.tr("uhc.page.scenario.title"));
         ui.set("#BackToGrid.TextSpans", UHCMessageUtil.tr("uhc.page.scenario.back"));
 
-        HostTab.append(HostTab.SCENARIOS, ui, events);
+        HostTab.append(HostTab.SCENARIOS, playerRef, ui, events);
 
         events.addEventBinding(CustomUIEventBindingType.Activating, "#FilterAll",
                 new EventData().append("Action", "Filter").append("Id", "All"));
