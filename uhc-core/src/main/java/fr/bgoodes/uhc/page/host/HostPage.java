@@ -127,7 +127,7 @@ public class HostPage extends InteractiveCustomUIPage<HostPage.Data> {
 
         for (Option<?> option : category.options()) {
             rows.put(option, row);
-            row += OptionRows.append(option, UHCMessageUtil.tr("uhc.option." + option.getKey()), "#OptionList", row, ui, events);
+            row += OptionRows.append(option, "uhc.option." + option.getKey(), "#OptionList", row, ui, events);
         }
     }
 

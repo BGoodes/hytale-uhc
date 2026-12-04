@@ -10,9 +10,11 @@ import fr.bgoodes.uhc.event.option.OptionChangeEvent;
 import fr.bgoodes.uhc.service.config.impl.game.BorderPhasesOption;
 import fr.bgoodes.uhc.service.config.impl.game.KitOption;
 import fr.bgoodes.uhc.service.config.impl.option.BooleanOption;
+import fr.bgoodes.uhc.service.config.impl.option.EnumOption;
 import fr.bgoodes.uhc.service.config.impl.option.FloatOption;
 import fr.bgoodes.uhc.service.config.impl.option.IntOption;
 import fr.bgoodes.uhc.service.config.model.Option;
+import fr.bgoodes.uhc.util.UHCMessageUtil;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -22,11 +24,12 @@ final class OptionRows {
 
     static int append(
             Option<?> option,
-            Message label,
+            String labelKey,
             String list, int index,
             UICommandBuilder ui,
             UIEventBuilder events
     ) {
+        Message label = UHCMessageUtil.tr(labelKey);
         String row = list + "[" + index + "]";
         String input = row + " #Input";
         EventData data = new EventData().append("Action", "Option").append("Id", option.getKey());
@@ -46,6 +49,10 @@ final class OptionRows {
                 ui.append(list, "Host/CheckboxRow.ui");
                 ui.set(input + ".Value", booleanOption.get());
                 data.append("@Bool", input + ".Value");
+            }
+
+            case EnumOption<?> enumOption -> {
+                return EnumRows.append(enumOption, labelKey, list, index, ui, events);
             }
 
             case BorderPhasesOption phasesOption -> {
@@ -80,6 +87,7 @@ final class OptionRows {
             case IntOption intOption -> ui.set(input, String.valueOf(intOption.get()));
             case FloatOption floatOption -> ui.set(input, String.valueOf(floatOption.get()));
             case BooleanOption booleanOption -> ui.set(input, booleanOption.get());
+            case EnumOption<?> enumOption -> EnumRows.update(enumOption, list, index, ui);
             case KitOption _ -> {}
             default -> {
                 return false;
@@ -102,6 +110,7 @@ final class OptionRows {
                 case IntOption intOption when text != null -> new OptionChangeEvent(source, intOption, Integer.parseInt(text.trim()));
                 case FloatOption floatOption when text != null -> new OptionChangeEvent(source, floatOption, Float.parseFloat(text.trim().replace(',', '.')));
                 case BooleanOption booleanOption when bool != null -> new OptionChangeEvent(source, booleanOption, bool);
+                case EnumOption<?> enumOption when text != null -> EnumRows.request(enumOption, text, source);
                 case BorderPhasesOption phasesOption when phase != null && field != null -> PhaseRows.request(phasesOption, phase, field, text, source);
                 default -> null;
             };

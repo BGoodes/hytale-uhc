@@ -245,7 +245,7 @@ public class ScenarioPage extends InteractiveCustomUIPage<ScenarioPage.Data> {
 
         for (Option<?> option : options(selected)) {
             rows.put(option, row);
-            row += OptionRows.append(option, label(selected, option), "#OptionList", row, ui, events);
+            row += OptionRows.append(option, labelKey(selected, option), "#OptionList", row, ui, events);
         }
     }
 
@@ -298,8 +298,8 @@ public class ScenarioPage extends InteractiveCustomUIPage<ScenarioPage.Data> {
         return config.getOptions().stream().filter(option -> option != config.enabled).toList();
     }
 
-    private static Message label(UHCScenario scenario, Option<?> option) {
-        return UHCMessageUtil.tr("scenario.%s.option.%s".formatted(scenario.getId(), option.getKey()));
+    private static String labelKey(UHCScenario scenario, Option<?> option) {
+        return "scenario.%s.option.%s".formatted(scenario.getId(), option.getKey());
     }
 
     public static class Data {
