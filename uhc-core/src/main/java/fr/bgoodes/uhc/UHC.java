@@ -21,6 +21,7 @@ import fr.bgoodes.uhc.listener.hytale.HudListener;
 import fr.bgoodes.uhc.listener.hytale.MapListener;
 import fr.bgoodes.uhc.listener.hytale.WorldListener;
 import fr.bgoodes.uhc.listener.option.BorderOptionListener;
+import fr.bgoodes.uhc.listener.option.HostPageListener;
 import fr.bgoodes.uhc.listener.option.OptionListener;
 import fr.bgoodes.uhc.listener.option.TeamOptionListener;
 import fr.bgoodes.uhc.listener.option.ScenarioOptionListener;
@@ -122,6 +123,7 @@ public class UHC extends JavaPlugin {
         new DisconnectTimeoutListener().register(getEventRegistry());
         new VoiceOptionListener().register(getEventRegistry());
         new ScenarioOptionListener().register(getEventRegistry());
+        new HostPageListener().register(getEventRegistry());
 
         LOGGER.atInfo().log("UHC Core plugin setup.");
     }

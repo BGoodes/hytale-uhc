@@ -73,6 +73,22 @@ final class OptionRows {
         return 1;
     }
 
+    static boolean update(Option<?> option, String list, int index, UICommandBuilder ui) {
+        String input = list + "[" + index + "] #Input.Value";
+
+        switch (option) {
+            case IntOption intOption -> ui.set(input, String.valueOf(intOption.get()));
+            case FloatOption floatOption -> ui.set(input, String.valueOf(floatOption.get()));
+            case BooleanOption booleanOption -> ui.set(input, booleanOption.get());
+            case KitOption _ -> {}
+            default -> {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
     public static @Nullable OptionChangeEvent request(
             @NotNull Option<?> option,
             @Nullable String text,
