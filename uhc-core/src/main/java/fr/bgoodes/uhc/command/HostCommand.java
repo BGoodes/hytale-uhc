@@ -3,6 +3,7 @@ package fr.bgoodes.uhc.command;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.server.core.HytaleServer;
+import com.hypixel.hytale.server.core.Message;
 import com.hypixel.hytale.server.core.command.system.CommandContext;
 import com.hypixel.hytale.server.core.command.system.arguments.system.RequiredArg;
 import com.hypixel.hytale.server.core.command.system.arguments.types.ArgTypes;
@@ -22,8 +23,10 @@ import fr.bgoodes.uhc.service.PermissionService;
 import fr.bgoodes.uhc.service.state.impl.StartingState;
 import fr.bgoodes.uhc.util.UHCKitUtil;
 import fr.bgoodes.uhc.util.UHCMessageUtil;
+import fr.bgoodes.uhc.util.UHCSoundUtil;
 import org.jetbrains.annotations.NotNull;
 
+import java.awt.Color;
 import java.util.List;
 import java.util.Objects;
 import java.util.concurrent.CompletableFuture;
@@ -40,6 +43,8 @@ public class HostCommand extends AbstractCommandCollection {
         this.addSubCommand(new StartCommand("start", "Start the UHC"));
         this.addSubCommand(new ReviveCommand("revive", "Revive a dead player"));
         this.addSubCommand(new KitCommand("kit", "Give the starting inventory to every player"));
+        this.addSubCommand(new BroadcastCommand("info", "Send an information to every player", "uhc.broadcast.info", Color.GREEN, Color.WHITE));
+        this.addSubCommand(new BroadcastCommand("warn", "Send a warning to every player", "uhc.broadcast.warn", Color.ORANGE, Color.YELLOW));
     }
 
     private static class ClaimCommand extends AbstractPlayerCommand {
@@ -198,6 +203,37 @@ public class HostCommand extends AbstractCommandCollection {
             UHCMessageUtil.reply(context, UHCMessageUtil.tr("uhc.command.host.kit.player")
                     .param("player", target.getUsername())
                     .color(UHCMessageUtil.SUCCESS_COLOR));
+        }
+    }
+
+    private static class BroadcastCommand extends CommandBase {
+
+        private static final String SOUND = "SFX_Sleep_Notification";
+
+        private final RequiredArg<String> messageArg = withRequiredArg("message", "Message to send", ArgTypes.GREEDY_STRING);
+
+        private final String labelKey;
+        private final Color labelColor;
+        private final Color textColor;
+
+        public BroadcastCommand(String name, String description, String labelKey, Color labelColor, Color textColor) {
+            super(name, description);
+
+            this.labelKey = labelKey;
+            this.labelColor = labelColor;
+            this.textColor = textColor;
+
+            this.requirePermission("uhc.host.broadcast");
+        }
+
+        @Override
+        protected void executeSync(@NotNull CommandContext context) {
+            UHCMessageUtil.broadcast(Message.join(
+                    UHCMessageUtil.tag(UHCMessageUtil.tr(labelKey), labelColor),
+                    Message.raw(messageArg.get(context)).color(textColor)
+            ), false);
+
+            UHCSoundUtil.broadcast(SOUND);
         }
     }
 }

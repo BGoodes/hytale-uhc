@@ -95,7 +95,8 @@ public class ServerConfig {
                 .build();
 
         private Set<String> permissions = Set.of(
-                "uhc.host.config"
+                "uhc.host.config",
+                "uhc.host.broadcast"
         );
 
         public Set<String> getPermissions() {

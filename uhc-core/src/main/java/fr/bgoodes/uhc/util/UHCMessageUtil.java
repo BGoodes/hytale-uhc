@@ -51,9 +51,13 @@ public class UHCMessageUtil {
     }
 
     public static @NotNull Message tag(@NotNull String symbol, @NotNull Color color) {
+        return tag(Message.raw(symbol), color);
+    }
+
+    public static @NotNull Message tag(@NotNull Message label, @NotNull Color color) {
         return Message.join(
                 Message.raw("[").color(Color.DARK_GRAY),
-                Message.raw(symbol).color(color).bold(true),
+                label.color(color).bold(true),
                 Message.raw("] ").color(Color.DARK_GRAY)
         );
     }

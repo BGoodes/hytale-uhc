@@ -47,6 +47,11 @@ game.chat.disabled = Le chat est désactivé par l'host.
 
 game.revive = {player} a été ressuscité.
 
+# === broadcast ===
+
+broadcast.info = Info
+broadcast.warn = Attention
+
 # === hud ===
 
 hud.countdown.invincibility = Fin invincibilité : {time}

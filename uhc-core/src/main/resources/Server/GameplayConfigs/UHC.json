@@ -12,6 +12,9 @@
       "MaxSharedMarkersPerPlayer": 0
     }
   },
+  "World": {
+    "BlockedRootInteractionTags": ["Type=Bed"]
+  },
   "Plugin": {
     "WorldEvents": {}
   }
