@@ -27,7 +27,9 @@ import fr.bgoodes.uhc.util.UHCSoundUtil;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 
 public class HostPage extends InteractiveCustomUIPage<HostPage.Data> {
@@ -42,6 +44,7 @@ public class HostPage extends InteractiveCustomUIPage<HostPage.Data> {
 
     private record Category(Message name, List<Option<?>> options) {}
     private final List<Category> categories;
+    private final Map<Option<?>, Integer> rows = new HashMap<>();
     private int selectedCategory = 0;
 
     public HostPage(@NotNull PlayerRef playerRef) {
@@ -59,7 +62,7 @@ public class HostPage extends InteractiveCustomUIPage<HostPage.Data> {
         ui.append(DOCUMENT);
         ui.set("#PageTitle.TextSpans", UHCMessageUtil.tr("uhc.page.host.title"));
 
-        HostTab.append(HostTab.GAME, ui, events);
+        HostTab.append(HostTab.GAME, playerRef, ui, events);
 
         for (int i = 0; i < categories.size(); i++) {
             String button = "#CategoryList[" + i + "]";
@@ -96,16 +99,35 @@ public class HostPage extends InteractiveCustomUIPage<HostPage.Data> {
         sendUpdate(ui, events, false);
     }
 
+    public void refresh(@NotNull Option<?> option) {
+        Integer row = rows.get(option);
+
+        if (row == null) {
+            return;
+        }
+
+        UICommandBuilder ui = new UICommandBuilder();
+        UIEventBuilder events = new UIEventBuilder();
+
+        if (!OptionRows.update(option, "#OptionList", row, ui)) {
+            buildOptions(ui, events);
+        }
+
+        sendUpdate(ui, events, false);
+    }
+
     private void buildOptions(UICommandBuilder ui, UIEventBuilder events) {
         Category category = categories.get(selectedCategory);
 
         ui.set("#CategoryTitle.TextSpans", category.name());
         ui.clear("#OptionList");
+        rows.clear();
 
         int row = 0;
 
         for (Option<?> option : category.options()) {
-            row += OptionRows.append(option, UHCMessageUtil.tr("uhc.option." + option.getKey()), "#OptionList", row, ui, events);
+            rows.put(option, row);
+            row += OptionRows.append(option, "uhc.option." + option.getKey(), "#OptionList", row, ui, events);
         }
     }
 
@@ -186,7 +208,7 @@ public class HostPage extends InteractiveCustomUIPage<HostPage.Data> {
                 )),
 
                 new Category(UHCMessageUtil.tr("uhc.page.host.category.other"), List.of(
-                        config.spawnRadius, config.disconnectTimeout
+                        config.spawnRadius, config.disconnectTimeout, config.scenariosVisible, config.chat
                 ))
         );
     }

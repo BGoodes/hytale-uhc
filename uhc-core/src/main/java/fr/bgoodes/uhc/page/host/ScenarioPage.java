@@ -29,8 +29,10 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Comparator;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.Objects;
 
 public class ScenarioPage extends InteractiveCustomUIPage<ScenarioPage.Data> {
@@ -55,6 +57,7 @@ public class ScenarioPage extends InteractiveCustomUIPage<ScenarioPage.Data> {
     private boolean enabledOnly = false;
     private String search = "";
     private @Nullable UHCScenario selected;
+    private final Map<Option<?>, Integer> rows = new HashMap<>();
 
     public ScenarioPage(@NotNull PlayerRef playerRef) {
         super(playerRef, CustomPageLifetime.CanDismiss, Data.CODEC);
@@ -71,7 +74,7 @@ public class ScenarioPage extends InteractiveCustomUIPage<ScenarioPage.Data> {
         ui.set("#PageTitle.TextSpans", UHCMessageUtil.tr("uhc.page.scenario.title"));
         ui.set("#BackToGrid.TextSpans", UHCMessageUtil.tr("uhc.page.scenario.back"));
 
-        HostTab.append(HostTab.SCENARIOS, ui, events);
+        HostTab.append(HostTab.SCENARIOS, playerRef, ui, events);
 
         events.addEventBinding(CustomUIEventBindingType.Activating, "#FilterAll",
                 new EventData().append("Action", "Filter").append("Id", "All"));
@@ -115,6 +118,34 @@ public class ScenarioPage extends InteractiveCustomUIPage<ScenarioPage.Data> {
             }
             case "Option" -> changeOption(data, ui, events);
             case null, default -> {}
+        }
+
+        sendUpdate(ui, events, false);
+    }
+
+    public void refresh(@NotNull Option<?> option) {
+        UICommandBuilder ui = new UICommandBuilder();
+        UIEventBuilder events = new UIEventBuilder();
+
+        if (selected == null) {
+            boolean toggle = UHC.get().getScenarioService().getScenarios().stream()
+                    .anyMatch(scenario -> scenario.getConfig().enabled == option);
+
+            if (!toggle) {
+                return;
+            }
+
+            buildGrid(ui, events);
+        } else {
+            Integer row = rows.get(option);
+
+            if (row == null) {
+                return;
+            }
+
+            if (!OptionRows.update(option, "#OptionList", row, ui)) {
+                buildOptions(ui, events);
+            }
         }
 
         sendUpdate(ui, events, false);
@@ -208,11 +239,13 @@ public class ScenarioPage extends InteractiveCustomUIPage<ScenarioPage.Data> {
         }
 
         ui.clear("#OptionList");
+        rows.clear();
 
         int row = 0;
 
         for (Option<?> option : options(selected)) {
-            row += OptionRows.append(option, label(selected, option), "#OptionList", row, ui, events);
+            rows.put(option, row);
+            row += OptionRows.append(option, labelKey(selected, option), "#OptionList", row, ui, events);
         }
     }
 
@@ -265,8 +298,8 @@ public class ScenarioPage extends InteractiveCustomUIPage<ScenarioPage.Data> {
         return config.getOptions().stream().filter(option -> option != config.enabled).toList();
     }
 
-    private static Message label(UHCScenario scenario, Option<?> option) {
-        return UHCMessageUtil.tr("scenario.%s.option.%s".formatted(scenario.getId(), option.getKey()));
+    private static String labelKey(UHCScenario scenario, Option<?> option) {
+        return "scenario.%s.option.%s".formatted(scenario.getId(), option.getKey());
     }
 
     public static class Data {

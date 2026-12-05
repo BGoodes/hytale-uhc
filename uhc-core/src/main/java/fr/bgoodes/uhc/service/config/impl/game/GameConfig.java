@@ -29,6 +29,8 @@ public class GameConfig extends UHCConfig {
     public final BorderPhasesOption borderPhases = add(new BorderPhasesOption("BorderPhases", new BorderPhase(2400, 100, 1)));
 
     public final IntOption disconnectTimeout = add(new IntOption("DisconnectTimeout", 300, 0, 3600));
+    public final BooleanOption scenariosVisible = add(new BooleanOption("ScenariosVisible", true));
+    public final BooleanOption chat = add(new BooleanOption("Chat", true));
 
     public final BooleanOption proximityChat = add(new BooleanOption("ProximityChat", false));
     public final IntOption proximityChatDistance = add(new IntOption("ProximityChatDistance", 50, 5, 200));

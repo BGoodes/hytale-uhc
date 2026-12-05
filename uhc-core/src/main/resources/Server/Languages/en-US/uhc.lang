@@ -9,6 +9,9 @@ command.host.kit.all = Starting inventory given to {count} player(s).
 command.host.kit.player = Starting inventory given to {player}.
 command.host.kit.failure = {player} is not in the game.
 command.team.closed = Team selection is not available.
+command.scenarios.hidden = The scenario list is hidden by the host.
+command.scenarios.header = Enabled scenarios:
+command.scenarios.empty = No scenario enabled.
 
 # === connection ===
 
@@ -40,7 +43,14 @@ game.death.player = {player} died.
 game.death.killed = {player} was killed by {killer}.
 game.death.disconnected = {player} died (disconnected).
 
+game.chat.disabled = Chat is disabled by the host.
+
 game.revive = {player} has been revived.
+
+# === broadcast ===
+
+broadcast.info = Info
+broadcast.warn = Warning
 
 # === hud ===
 
@@ -58,6 +68,7 @@ page.host.edit = Edit
 
 page.host.tab.game = Game
 page.host.tab.scenarios = Scenarios
+page.host.tab.cohosts = Co-hosts
 
 page.host.category.teams = Teams
 page.host.category.time = Time
@@ -73,6 +84,14 @@ page.host.phase.radius = Radius
 page.host.phase.speed = Speed [b/s]
 page.host.phase.remove = Remove
 page.host.phase.add = Add a phase
+
+# === co-host page ===
+
+page.cohost.title = Co-hosts
+page.cohost.empty = No player
+page.cohost.offline = {player} (offline)
+page.cohost.added = You are now a co-host of the game.
+page.cohost.removed = You are no longer a co-host of the game.
 
 # === team page ===
 
@@ -103,6 +122,8 @@ option.PvpTime = PvP start [s]
 option.BorderStartRadius = Border start radius
 option.BorderDamage = Border damage
 option.DisconnectTimeout = Offline elimination delay [s]
+option.ScenariosVisible = Scenarios visible to players
+option.Chat = Text chat
 option.ProximityChat = Proximity chat
 option.ProximityChatDistance = Proximity chat distance [b]
 option.StartInventory = Starting inventory

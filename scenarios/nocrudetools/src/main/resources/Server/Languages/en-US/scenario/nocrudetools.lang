@@ -1,0 +1,10 @@
+name = No Crude Tools
+description = Crude pickaxes and hatchets are crafted as a better tier.
+
+option.Tier = Tier
+option.Tier.COPPER = Copper
+option.Tier.IRON = Iron
+option.Tier.THORIUM = Thorium
+option.Tier.COBALT = Cobalt
+option.Tier.ADAMANTITE = Adamantite
+option.Tier.MITHRIL = Mithril

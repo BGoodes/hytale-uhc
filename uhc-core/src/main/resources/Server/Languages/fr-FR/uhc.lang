@@ -9,6 +9,9 @@ command.host.kit.all = Inventaire de départ donné à {count} joueur(s).
 command.host.kit.player = Inventaire de départ donné à {player}.
 command.host.kit.failure = {player} n'est pas dans la partie.
 command.team.closed = Le choix des équipes n'est pas disponible.
+command.scenarios.hidden = La liste des scénarios est masquée par l'host.
+command.scenarios.header = Scénarios activés :
+command.scenarios.empty = Aucun scénario activé.
 
 # === connection ===
 
@@ -40,7 +43,14 @@ game.death.player = {player} est mort.
 game.death.killed = {player} a été tué par {killer}.
 game.death.disconnected = {player} est mort (déconnexion).
 
+game.chat.disabled = Le chat est désactivé par l'host.
+
 game.revive = {player} a été ressuscité.
+
+# === broadcast ===
+
+broadcast.info = Info
+broadcast.warn = Attention
 
 # === hud ===
 
@@ -58,6 +68,7 @@ page.host.edit = Modifier
 
 page.host.tab.game = Partie
 page.host.tab.scenarios = Scénarios
+page.host.tab.cohosts = Adjoints
 
 page.host.category.teams = Équipes
 page.host.category.time = Temps
@@ -73,6 +84,14 @@ page.host.phase.radius = Rayon
 page.host.phase.speed = Vitesse [b/s]
 page.host.phase.remove = Retirer
 page.host.phase.add = Ajouter une phase
+
+# === co-host page ===
+
+page.cohost.title = Adjoints
+page.cohost.empty = Aucun joueur
+page.cohost.offline = {player} (hors ligne)
+page.cohost.added = Vous êtes désormais adjoint de l'host.
+page.cohost.removed = Vous n'êtes plus adjoint de l'host.
 
 # === team page ===
 
@@ -103,6 +122,8 @@ option.PvpTime = Activation PvP [s]
 option.BorderStartRadius = Rayon départ bordure
 option.BorderDamage = Dégâts bordure
 option.DisconnectTimeout = Élimination déconnexion [s]
+option.ScenariosVisible = Scénarios visibles par les joueurs
+option.Chat = Chat textuel
 option.ProximityChat = Chat de proximité
 option.ProximityChatDistance = Distance chat proximité [b]
 option.StartInventory = Inventaire de départ

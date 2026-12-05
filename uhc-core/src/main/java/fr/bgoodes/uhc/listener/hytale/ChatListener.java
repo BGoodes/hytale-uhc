@@ -6,6 +6,7 @@ import com.hypixel.hytale.server.core.event.events.player.PlayerChatEvent;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import fr.bgoodes.uhc.UHC;
 import fr.bgoodes.uhc.service.team.Team;
+import fr.bgoodes.uhc.util.UHCMessageUtil;
 
 import java.awt.Color;
 
@@ -16,6 +17,14 @@ public class ChatListener {
     }
 
     private PlayerChatEvent onChat(PlayerChatEvent event) {
+        PlayerRef sender = event.getSender();
+
+        if (!UHC.get().getGameConfig().chat.get()) {
+            event.setCancelled(true);
+            UHCMessageUtil.send(sender, UHCMessageUtil.tr("uhc.game.chat.disabled").color(UHCMessageUtil.ERROR_COLOR));
+            return event;
+        }
+
         event.setFormatter(this::format);
         return event;
     }
