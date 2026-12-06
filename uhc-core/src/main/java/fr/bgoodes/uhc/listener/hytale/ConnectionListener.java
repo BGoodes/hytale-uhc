@@ -59,6 +59,10 @@ public class ConnectionListener {
             return;
         }
 
+        if (event.getReadyId() == 0) {
+            UHCMessageUtil.broadcast(connectionMessage("+", UHCMessageUtil.SUCCESS_COLOR, playerRef), false);
+        }
+
         UHC.get().getPlayerService().removeDisconnected(playerRef.getUuid());
 
         if (UHC.get().getPlayerService().isParticipant(playerRef.getUuid())) {
@@ -79,6 +83,8 @@ public class ConnectionListener {
     }
 
     private void onPlayerDisconnect(PlayerDisconnectEvent event) {
+        UHCMessageUtil.broadcast(connectionMessage("-", UHCMessageUtil.ERROR_COLOR, event.getPlayerRef()), false);
+
         UUID uuid = event.getPlayerRef().getUuid();
         if (UHC.get().getPlayerService().isParticipant(uuid)) {
             UHC.get().getPlayerService().setDisconnected(uuid);
@@ -86,24 +92,17 @@ public class ConnectionListener {
     }
 
     private void onAddPlayerToWorld(AddPlayerToWorldEvent event) {
-        PlayerRef playerRef = event.getHolder().getComponent(PlayerRef.getComponentType());
-
-        if (playerRef != null) {
-            event.setJoinMessage(Message.join(
-                    UHCMessageUtil.tag("+", UHCMessageUtil.SUCCESS_COLOR),
-                    Message.raw(playerRef.getUsername()).bold(true)
-            ));
-        }
+        event.setBroadcastJoinMessage(false);
     }
 
     private void onRemovedPlayerFromWorld(RemovedPlayerFromWorldEvent event) {
-        PlayerRef playerRef = event.getHolder().getComponent(PlayerRef.getComponentType());
+        event.setBroadcastLeaveMessage(false);
+    }
 
-        if (playerRef != null) {
-            event.setLeaveMessage(Message.join(
-                    UHCMessageUtil.tag("-", UHCMessageUtil.ERROR_COLOR),
-                    Message.raw(playerRef.getUsername()).bold(true)
-            ));
-        }
+    private static Message connectionMessage(String symbol, Color color, PlayerRef playerRef) {
+        return Message.join(
+                UHCMessageUtil.tag(symbol, color),
+                Message.raw(playerRef.getUsername()).bold(true)
+        );
     }
 }
