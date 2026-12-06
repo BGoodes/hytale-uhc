@@ -21,6 +21,7 @@ connection.host.missing = Cette partie n'a pas encore d'host. Faites /uhc host c
 
 # === game ===
 
+game.starting.chat = La partie commence dans {seconds} secondes !
 game.start.chat = Début de la partie !!!
 game.start.title = UHC
 

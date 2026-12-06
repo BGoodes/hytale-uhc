@@ -21,6 +21,7 @@ connection.host.missing = This game has no host yet. Use /uhc host claim to beco
 
 # === game ===
 
+game.starting.chat = The game starts in {seconds} seconds!
 game.start.chat = The game has started!!!
 game.start.title = UHC
 

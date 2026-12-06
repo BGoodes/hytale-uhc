@@ -10,6 +10,7 @@ import com.hypixel.hytale.math.util.MathUtil;
 import com.hypixel.hytale.math.vector.Rotation3f;
 import com.hypixel.hytale.protocol.GameMode;
 import com.hypixel.hytale.server.core.entity.entities.Player;
+import com.hypixel.hytale.server.core.entity.entities.player.movement.MovementManager;
 import com.hypixel.hytale.server.core.inventory.InventoryComponent;
 import com.hypixel.hytale.server.core.inventory.InventoryUtils;
 import com.hypixel.hytale.server.core.inventory.ItemStack;
@@ -58,6 +59,44 @@ public class UHCPlayerUtil {
 
             if (statMap != null) {
                 statMap.maximizeStatValue(DefaultEntityStatTypes.getHealth());
+            }
+        });
+    }
+
+    public static void freeze(@NotNull PlayerRef playerRef) {
+        Ref<EntityStore> ref = playerRef.getReference();
+
+        if (ref == null || !ref.isValid()) {
+            return;
+        }
+
+        Store<EntityStore> store = ref.getStore();
+
+        store.getExternalData().getWorld().execute(() -> {
+            MovementManager movementManager = ref.isValid() ? store.getComponent(ref, MovementManager.getComponentType()) : null;
+
+            if (movementManager != null) {
+                movementManager.getSettings().baseSpeed = 0;
+                movementManager.getSettings().jumpForce = 0;
+                movementManager.update(playerRef.getPacketHandler());
+            }
+        });
+    }
+
+    public static void unfreeze(@NotNull PlayerRef playerRef) {
+        Ref<EntityStore> ref = playerRef.getReference();
+
+        if (ref == null || !ref.isValid()) {
+            return;
+        }
+
+        Store<EntityStore> store = ref.getStore();
+
+        store.getExternalData().getWorld().execute(() -> {
+            MovementManager movementManager = ref.isValid() ? store.getComponent(ref, MovementManager.getComponentType()) : null;
+
+            if (movementManager != null) {
+                movementManager.resetDefaultsAndUpdate(ref, store);
             }
         });
     }

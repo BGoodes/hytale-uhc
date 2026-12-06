@@ -11,6 +11,7 @@ import fr.bgoodes.uhc.command.UHCCommand;
 import fr.bgoodes.uhc.event.ClockEvent;
 import fr.bgoodes.uhc.listener.game.BorderClockListener;
 import fr.bgoodes.uhc.listener.game.DisconnectTimeoutListener;
+import fr.bgoodes.uhc.listener.game.FreezeListener;
 import fr.bgoodes.uhc.listener.game.GameListener;
 import fr.bgoodes.uhc.listener.game.ParticipantListener;
 import fr.bgoodes.uhc.listener.game.ReviveListener;
@@ -125,6 +126,7 @@ public class UHC extends JavaPlugin {
         new TeamPageListener().register(getEventRegistry());
         new TeamOptionListener().register(getEventRegistry());
         new DisconnectTimeoutListener().register(getEventRegistry());
+        new FreezeListener().register(getEventRegistry());
         new VoiceOptionListener().register(getEventRegistry());
         new ScenarioOptionListener().register(getEventRegistry());
         new HostPageListener().register(getEventRegistry());
