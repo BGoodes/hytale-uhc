@@ -20,7 +20,6 @@ import fr.bgoodes.uhc.service.hud.impl.PlayingHud;
 import fr.bgoodes.uhc.service.hud.model.UHCHud;
 import fr.bgoodes.uhc.service.state.model.IGameState;
 import fr.bgoodes.uhc.util.UHCKitUtil;
-import fr.bgoodes.uhc.util.UHCLobbyUtil;
 import fr.bgoodes.uhc.util.UHCPlayerUtil;
 import fr.bgoodes.uhc.util.UHCTeamUtil;
 import fr.bgoodes.uhc.util.UHCTimeUtil;
@@ -48,7 +47,7 @@ public class PlayingState implements IGameState {
 
         World world = UHC.get().getWorldService().getGameWorld();
 
-        UHCLobbyUtil.hideWalls(world).thenCompose(_ -> spawnParticipants(world)).whenCompleteAsync((_, error) -> {
+        spawnParticipants(world).whenCompleteAsync((_, error) -> {
             if (error != null) {
                 UHC.LOGGER.atSevere().withCause(error).log("Failed to spawn participants");
             }
@@ -124,8 +123,6 @@ public class PlayingState implements IGameState {
     protected void onSpawned(@NotNull World world) {
         WorldTimeResource worldTimeResource = world.getEntityStore().getStore().getResource(WorldTimeResource.getResourceType());
         worldTimeResource.setDayTime(UHCTimeUtil.SUNRISE, world, world.getEntityStore().getStore());
-
-        UHCLobbyUtil.remove(world);
 
         UHC.get().getFlagService().setEnabled(UHCFlag.BUILD, true);
 

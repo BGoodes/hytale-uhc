@@ -40,19 +40,17 @@ public class HudService {
     }
 
     public void refreshAll() {
-        List<UHCHud> active;
-
-        synchronized (this) {
-            active = huds.values().stream()
-                    .flatMap(playerHuds -> playerHuds.values().stream())
-                    .toList();
-        }
-
-        active.forEach(UHCHud::refresh);
+        getActive().forEach(UHCHud::refresh);
     }
 
     public synchronized void forget(@NotNull UUID uuid) {
         huds.remove(uuid);
+    }
+
+    private synchronized List<UHCHud> getActive() {
+        return huds.values().stream()
+                .flatMap(playerHuds -> playerHuds.values().stream())
+                .toList();
     }
 
     private synchronized void put(UUID uuid, UHCHud hud) {

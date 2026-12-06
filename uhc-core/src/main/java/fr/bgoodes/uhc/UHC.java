@@ -2,6 +2,7 @@ package fr.bgoodes.uhc;
 
 import com.hypixel.hytale.event.EventPriority;
 import com.hypixel.hytale.logger.HytaleLogger;
+import com.hypixel.hytale.server.core.HytaleServer;
 import com.hypixel.hytale.server.core.modules.voice.VoiceModule;
 import com.hypixel.hytale.server.core.plugin.JavaPlugin;
 import com.hypixel.hytale.server.core.plugin.JavaPluginInit;
@@ -66,6 +67,9 @@ public class UHC extends JavaPlugin {
         if (!Files.exists(getDataDirectory().resolve("config.json"))) {
             serverConfig.save();
         }
+
+        // change default world name
+        HytaleServer.get().getConfig().getDefaults().setWorld(WorldService.LOBBY_WORLD);
 
         // services
         services.register(ConfigService.class, new ConfigService(getDataDirectory()));

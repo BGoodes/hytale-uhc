@@ -100,7 +100,11 @@ public class UHCPlayerUtil {
         });
 
         UHC.get().getPermissionService().addSpectator(playerRef.getUuid());
-        UHCTeleportUtil.teleport(playerRef, UHC.get().getWorldService().getGameWorld(), UHCLobbyUtil.LOBBY_SPAWN);
+
+        World world = UHC.get().getWorldService().getGameWorld();
+
+        UHCTeleportUtil.findSurface(world, playerRef, 0, 0)
+                .thenAccept(location -> UHCTeleportUtil.teleport(playerRef, world, location));
     }
 
     public static @NotNull List<ItemStack> getInventory(

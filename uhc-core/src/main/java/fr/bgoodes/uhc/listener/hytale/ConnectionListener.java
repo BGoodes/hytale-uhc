@@ -71,7 +71,7 @@ public class ConnectionListener {
         }
 
         UHCPlayerUtil.reset(playerRef);
-        UHCTeleportUtil.teleport(playerRef, UHC.get().getWorldService().getGameWorld(), UHCLobbyUtil.LOBBY_SPAWN);
+        UHCTeleportUtil.teleport(playerRef, UHC.get().getWorldService().getLobby(), UHCLobbyUtil.LOBBY_SPAWN);
 
         if (!UHC.get().getPermissionService().hasHost()) {
             UHCMessageUtil.send(playerRef, UHCMessageUtil.tr("uhc.connection.host.missing"));

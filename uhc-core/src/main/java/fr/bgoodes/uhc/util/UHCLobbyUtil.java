@@ -18,11 +18,11 @@ import java.util.concurrent.CompletableFuture;
 
 public class UHCLobbyUtil {
 
-    public static final Transform LOBBY_SPAWN = new Transform(0, 305, 0);
+    public static final Transform LOBBY_SPAWN = new Transform(0, 105, 0);
 
     private static final int SIZE = 50;
     private static final int WALL_HEIGHT = 5;
-    private static final int FLOOR_Y = 300;
+    private static final int FLOOR_Y = 100;
 
     private static final String FLOOR_BLOCK = "Barrier";
     private static final String WALL_BLOCK = "Rock_Peach_Brick";
@@ -42,16 +42,6 @@ public class UHCLobbyUtil {
                     UHC.LOGGER.atSevere().withCause(error).log("Failed to generate the lobby");
                     return null;
                 });
-    }
-
-    public static @NotNull CompletableFuture<Void> hideWalls(@NotNull World world) {
-        int barrierId = BlockType.getAssetMap().getIndex(FLOOR_BLOCK);
-
-        return CompletableFuture.runAsync(() -> fill(world, barrierId, barrierId), world);
-    }
-
-    public static void remove(@NotNull World world) {
-        world.execute(() -> fill(world, BlockType.EMPTY_ID, BlockType.EMPTY_ID));
     }
 
     private static CompletableFuture<Void> loadSections(World world) {
