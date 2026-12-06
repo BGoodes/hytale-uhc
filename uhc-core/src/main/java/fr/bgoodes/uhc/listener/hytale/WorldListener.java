@@ -1,7 +1,7 @@
 package fr.bgoodes.uhc.listener.hytale;
 
 import com.hypixel.hytale.event.EventRegistry;
-import com.hypixel.hytale.math.shape.Box2D;
+import com.hypixel.hytale.math.shape.Box;
 import com.hypixel.hytale.server.core.HytaleServer;
 import com.hypixel.hytale.server.core.Message;
 import com.hypixel.hytale.server.core.ShutdownReason;
@@ -16,6 +16,7 @@ import com.hypixel.hytale.server.core.universe.world.events.RemoveWorldEvent;
 import fr.bgoodes.uhc.UHC;
 import fr.bgoodes.uhc.util.UHCLobbyUtil;
 import fr.bgoodes.uhc.util.UHCPlayerUtil;
+import fr.bgoodes.uhc.util.UHCTeleportUtil;
 
 public class WorldListener {
 
@@ -46,7 +47,7 @@ public class WorldListener {
         worldConfig.setDeathConfigOverride(deathConfig);
 
         if (radius > 0) {
-            worldConfig.getChunkConfig().setPregenerateRegion(new Box2D(-radius, -radius, radius, radius));
+            worldConfig.getChunkConfig().setPregenerateRegion(new Box(-radius, 0, -radius, radius, UHCTeleportUtil.WORLD_MAX_Y, radius));
         }
 
         worldConfig.markChanged();
