@@ -18,6 +18,7 @@ import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import fr.bgoodes.uhc.UHC;
 import fr.bgoodes.uhc.event.option.OptionChangeEvent;
+import fr.bgoodes.uhc.page.host.row.OptionRows;
 import fr.bgoodes.uhc.service.config.impl.game.BorderPhasesOption;
 import fr.bgoodes.uhc.service.config.model.Option;
 import fr.bgoodes.uhc.service.config.model.ScenarioConfig;

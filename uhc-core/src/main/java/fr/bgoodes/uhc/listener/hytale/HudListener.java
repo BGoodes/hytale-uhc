@@ -34,6 +34,11 @@ public class HudListener {
             return;
         }
 
+        // check if this is a world change or a connexion
+        if (event.getReadyId() > 0) {
+            return;
+        }
+
         UHC.get().getHudService().show(playerRef, new TitleHud(playerRef));
         UHC.get().getHudService().show(playerRef, new StatsHud(playerRef));
         showStateHud(playerRef);
