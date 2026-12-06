@@ -19,7 +19,7 @@ public class TimeBomb extends UHCScenario {
     }
 
     @Override
-    protected void start() {
+    protected void setupScenario() {
         ComponentType<EntityStore, TimeBombComponent> componentType = getEntityStoreRegistry()
                 .registerComponent(TimeBombComponent.class, "UHCTimeBomb", TimeBombComponent.CODEC);
 

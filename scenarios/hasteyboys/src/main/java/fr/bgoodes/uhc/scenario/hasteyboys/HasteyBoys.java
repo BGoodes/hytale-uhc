@@ -17,7 +17,7 @@ public class HasteyBoys extends UHCScenario {
     }
 
     @Override
-    protected void start() {
+    protected void setupScenario() {
         getEntityStoreRegistry().registerSystem(new HasteyBoysSystem(this));
     }
 
