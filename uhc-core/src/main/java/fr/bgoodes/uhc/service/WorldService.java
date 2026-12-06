@@ -4,16 +4,13 @@ import com.hypixel.hytale.server.core.universe.world.World;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.HashMap;
-import java.util.Map;
-
 public class WorldService {
 
     public static final String LOBBY_WORLD = "lobby";
-    public static final String GAME_WORLD = "game";
+    public static final String GAME_WORLD = "uhc-game";
 
-    private final Map<String, World> worlds = new HashMap<>();
     private @Nullable World lobby;
+    private @Nullable World gameWorld;
 
     public synchronized @NotNull World getLobby() {
         if (lobby == null) {
@@ -27,29 +24,23 @@ public class WorldService {
         this.lobby = lobby;
     }
 
-    public synchronized @Nullable World getWorld(@NotNull String id) {
-        return worlds.get(id);
-    }
-
     public synchronized @NotNull World getGameWorld() {
-        World world = worlds.get(GAME_WORLD);
-
-        if (world == null) {
+        if (gameWorld == null) {
             throw new IllegalStateException("Game world does not exist");
         }
 
-        return world;
+        return gameWorld;
     }
 
-    public synchronized void setWorld(@NotNull String id, @NotNull World world) {
-        worlds.put(id, world);
+    public synchronized void setGameWorld(@NotNull World gameWorld) {
+        this.gameWorld = gameWorld;
     }
 
-    public synchronized @Nullable World removeWorld(@NotNull String id) {
-        return worlds.remove(id);
+    public synchronized boolean hasGameWorld() {
+        return gameWorld != null;
     }
 
-    public synchronized boolean isGameWorld(@NotNull World world) {
-        return worlds.containsValue(world);
+    public synchronized boolean isUHCWorld(@NotNull World world) {
+        return world == lobby || world == gameWorld;
     }
 }

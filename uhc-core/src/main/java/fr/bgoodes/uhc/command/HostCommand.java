@@ -20,7 +20,6 @@ import fr.bgoodes.uhc.UHC;
 import fr.bgoodes.uhc.event.participant.ParticipantReviveEvent;
 import fr.bgoodes.uhc.page.host.HostPage;
 import fr.bgoodes.uhc.service.PermissionService;
-import fr.bgoodes.uhc.service.WorldService;
 import fr.bgoodes.uhc.service.state.impl.StartingState;
 import fr.bgoodes.uhc.util.UHCKitUtil;
 import fr.bgoodes.uhc.util.UHCMessageUtil;
@@ -112,7 +111,7 @@ public class HostCommand extends AbstractCommandCollection {
         @Override
         protected @NotNull CompletableFuture<Void> executeAsync(@NotNull CommandContext context) {
 
-            if (UHC.get().getWorldService().getWorld(WorldService.GAME_WORLD) == null) {
+            if (!UHC.get().getWorldService().hasGameWorld()) {
                 UHCMessageUtil.reply(context, UHCMessageUtil.tr("uhc.command.host.start.world").color(UHCMessageUtil.ERROR_COLOR));
             } else if (!started) {
                 started = true;
