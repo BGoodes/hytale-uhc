@@ -11,6 +11,7 @@ import fr.bgoodes.uhc.service.flag.impl.UHCFlag;
 import fr.bgoodes.uhc.service.state.model.IGameState;
 import fr.bgoodes.uhc.util.UHCKitUtil;
 import fr.bgoodes.uhc.util.UHCMessageUtil;
+import fr.bgoodes.uhc.util.UHCModifierUtil;
 import fr.bgoodes.uhc.util.UHCPlayerUtil;
 import fr.bgoodes.uhc.util.UHCSoundUtil;
 import fr.bgoodes.uhc.util.UHCTeamUtil;
@@ -69,12 +70,7 @@ public class StartingState implements IGameState {
     @Override
     public void end() {
         UHC.get().getFlagService().setEnabled(UHCFlag.FREEZE, false);
-
-        for (PlayerRef playerRef : Universe.get().getPlayers()) {
-            if (UHC.get().getPlayerService().isParticipant(playerRef.getUuid())) {
-                UHCPlayerUtil.unfreeze(playerRef);
-            }
-        }
+        Universe.get().getPlayers().forEach(UHCModifierUtil::apply);
     }
 
     protected void prepareGame() {

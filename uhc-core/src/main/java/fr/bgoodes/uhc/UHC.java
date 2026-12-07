@@ -11,7 +11,6 @@ import fr.bgoodes.uhc.command.UHCCommand;
 import fr.bgoodes.uhc.event.ClockEvent;
 import fr.bgoodes.uhc.listener.game.BorderClockListener;
 import fr.bgoodes.uhc.listener.game.DisconnectTimeoutListener;
-import fr.bgoodes.uhc.listener.game.FreezeListener;
 import fr.bgoodes.uhc.listener.game.GameListener;
 import fr.bgoodes.uhc.listener.game.ParticipantListener;
 import fr.bgoodes.uhc.listener.game.ReviveListener;
@@ -22,6 +21,7 @@ import fr.bgoodes.uhc.listener.hytale.ConnectionListener;
 import fr.bgoodes.uhc.listener.hytale.HudListener;
 import fr.bgoodes.uhc.listener.hytale.MapListener;
 import fr.bgoodes.uhc.listener.hytale.WorldListener;
+import fr.bgoodes.uhc.listener.modifier.ModifierListener;
 import fr.bgoodes.uhc.listener.option.BorderOptionListener;
 import fr.bgoodes.uhc.listener.option.HostPageListener;
 import fr.bgoodes.uhc.listener.option.OptionListener;
@@ -33,6 +33,7 @@ import fr.bgoodes.uhc.service.config.ConfigService;
 import fr.bgoodes.uhc.service.config.impl.game.GameConfig;
 import fr.bgoodes.uhc.service.flag.FlagService;
 import fr.bgoodes.uhc.service.hud.HudService;
+import fr.bgoodes.uhc.service.modifier.ModifierService;
 import fr.bgoodes.uhc.service.state.StateService;
 import fr.bgoodes.uhc.service.state.impl.EndingState;
 import fr.bgoodes.uhc.service.state.impl.LobbyState;
@@ -85,6 +86,7 @@ public class UHC extends JavaPlugin {
         services.register(WorldBorderService.class, new WorldBorderService());
         services.register(HudService.class, new HudService());
         services.register(SpawnService.class, new SpawnService());
+        services.register(ModifierService.class, new ModifierService());
 
         // game config
         getConfigService().registerConfig(GameConfig.CONFIG_ID, gameConfig);
@@ -105,6 +107,7 @@ public class UHC extends JavaPlugin {
         getEntityStoreRegistry().registerSystem(new BlockSystems.DamageBlock());
         getEntityStoreRegistry().registerSystem(new BlockSystems.PlaceBlock());
         getEntityStoreRegistry().registerSystem(new DamageSystem());
+        getEntityStoreRegistry().registerSystem(new ModifierDamageSystem());
         getEntityStoreRegistry().registerSystem(new DeathSystem());
         getChunkStoreRegistry().registerSystem(new BenchSystem());
         getChunkStoreRegistry().registerSystem(new HiddenMapMarkerSystem());
@@ -126,7 +129,7 @@ public class UHC extends JavaPlugin {
         new TeamPageListener().register(getEventRegistry());
         new TeamOptionListener().register(getEventRegistry());
         new DisconnectTimeoutListener().register(getEventRegistry());
-        new FreezeListener().register(getEventRegistry());
+        new ModifierListener().register(getEventRegistry());
         new VoiceOptionListener().register(getEventRegistry());
         new ScenarioOptionListener().register(getEventRegistry());
         new HostPageListener().register(getEventRegistry());
@@ -210,5 +213,9 @@ public class UHC extends JavaPlugin {
 
     public @NotNull ScenarioService getScenarioService() {
         return services.get(ScenarioService.class);
+    }
+
+    public @NotNull ModifierService getModifierService() {
+        return services.get(ModifierService.class);
     }
 }
