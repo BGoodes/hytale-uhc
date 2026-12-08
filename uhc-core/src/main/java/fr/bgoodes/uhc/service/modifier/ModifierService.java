@@ -40,6 +40,10 @@ public class ModifierService {
         }
     }
 
+    public synchronized void clear(@NotNull UUID uuid) {
+        modifiers.remove(uuid);
+    }
+
     private Map<String, Float> getSources(UUID uuid, IStat stat) {
         return modifiers.getOrDefault(uuid, Map.of()).getOrDefault(stat, Map.of());
     }

@@ -97,6 +97,8 @@ public class StartingState implements IGameState {
 
     protected void setupParticipants() {
         for (PlayerRef playerRef : Universe.get().getPlayers()) {
+            UHCModifierUtil.clear(playerRef);
+
             if (UHC.get().getTeamService().getPlayerTeam(playerRef.getUuid()) == null) {
                 UHCPlayerUtil.setSpectator(playerRef);
                 continue;

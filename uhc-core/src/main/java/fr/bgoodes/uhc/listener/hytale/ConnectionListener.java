@@ -17,6 +17,7 @@ import fr.bgoodes.uhc.service.PermissionService;
 import fr.bgoodes.uhc.util.UHCTeleportUtil;
 import fr.bgoodes.uhc.util.UHCLobbyUtil;
 import fr.bgoodes.uhc.util.UHCMessageUtil;
+import fr.bgoodes.uhc.util.UHCModifierUtil;
 import fr.bgoodes.uhc.util.UHCPlayerUtil;
 
 import java.awt.*;
@@ -77,6 +78,7 @@ public class ConnectionListener {
         }
 
         UHCPlayerUtil.reset(playerRef);
+        UHCModifierUtil.clear(playerRef);
         UHCTeleportUtil.teleport(playerRef, UHC.get().getWorldService().getLobby(), UHCLobbyUtil.LOBBY_SPAWN);
 
         if (!UHC.get().getPermissionService().hasHost()) {

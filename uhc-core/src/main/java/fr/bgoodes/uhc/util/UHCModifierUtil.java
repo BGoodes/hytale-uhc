@@ -77,6 +77,11 @@ public class UHCModifierUtil {
         });
     }
 
+    public static void clear(@NotNull PlayerRef playerRef) {
+        UHC.get().getModifierService().clear(playerRef.getUuid());
+        apply(playerRef);
+    }
+
     private static void applyMaxHealth(EntityStatMap statMap, float health) {
         if (health == 0) {
             statMap.removeModifier(DefaultEntityStatTypes.getHealth(), MODIFIER_KEY);
