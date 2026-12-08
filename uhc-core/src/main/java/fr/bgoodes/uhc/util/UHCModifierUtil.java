@@ -2,7 +2,11 @@ package fr.bgoodes.uhc.util;
 
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
+import com.hypixel.hytale.server.core.asset.type.entityeffect.config.EntityEffect;
+import com.hypixel.hytale.server.core.entity.effect.EffectControllerComponent;
 import com.hypixel.hytale.server.core.entity.entities.player.movement.MovementManager;
+import com.hypixel.hytale.server.core.entity.nameplate.Nameplate;
+import com.hypixel.hytale.server.core.modules.entity.component.DisplayNameComponent;
 import com.hypixel.hytale.server.core.modules.entity.component.PersistentGameModeType;
 import com.hypixel.hytale.server.core.modules.entitystats.EntityStatMap;
 import com.hypixel.hytale.server.core.modules.entitystats.asset.DefaultEntityStatTypes;
@@ -21,6 +25,7 @@ import java.util.UUID;
 public class UHCModifierUtil {
 
     private static final String MODIFIER_KEY = "uhc:modifier";
+    private static final String INVISIBLE_EFFECT_ID = "UHC_Invisible";
 
     private UHCModifierUtil() {}
 
@@ -38,6 +43,7 @@ public class UHCModifierUtil {
         float health = modifierService.getValue(uuid, UHCStat.MAX_HEALTH);
         float speed = modifierService.getValue(uuid, UHCStat.SPEED);
         float jump = modifierService.getValue(uuid, UHCStat.JUMP);
+        boolean invisible = modifierService.getValue(uuid, UHCStat.INVISIBILITY) > 0;
 
         boolean frozen = UHC.get().getFlagService().isEnabled(UHCFlag.FREEZE) &&
                 UHC.get().getPlayerService().isParticipant(uuid);
@@ -60,6 +66,14 @@ public class UHCModifierUtil {
                 applyMovement(movementManager, frozen ? -1 : speed, frozen ? -1 : jump);
                 movementManager.update(playerRef.getPacketHandler());
             }
+
+            EffectControllerComponent effectController = store.getComponent(ref, EffectControllerComponent.getComponentType());
+
+            if (effectController != null) {
+                applyInvisibility(ref, store, effectController, invisible);
+            }
+
+            applyNameplate(ref, store, playerRef, invisible);
         });
     }
 
@@ -74,6 +88,45 @@ public class UHCModifierUtil {
                 StaticModifier.CalculationType.MULTIPLICATIVE,
                 Math.max(0, 1 + health)
         ));
+    }
+
+    private static void applyInvisibility(
+            Ref<EntityStore> ref,
+            Store<EntityStore> store,
+            EffectControllerComponent effectController,
+            boolean invisible
+    ) {
+        EntityEffect effect = EntityEffect.getAssetMap().getAsset(INVISIBLE_EFFECT_ID);
+        int index = EntityEffect.getAssetMap().getIndex(INVISIBLE_EFFECT_ID);
+
+        if (effect == null || invisible == effectController.hasEffect(index)) {
+            return;
+        }
+
+        if (invisible) {
+            effectController.addEffect(ref, effect, store);
+        } else {
+            effectController.removeEffect(ref, index, store);
+        }
+    }
+
+    private static void applyNameplate(Ref<EntityStore> ref, Store<EntityStore> store, PlayerRef playerRef, boolean invisible) {
+        Nameplate nameplate = store.getComponent(ref, Nameplate.getComponentType());
+
+        if (nameplate == null) {
+            return;
+        }
+
+        if (invisible) {
+            nameplate.setText("");
+            return;
+        }
+
+        DisplayNameComponent displayName = store.getComponent(ref, DisplayNameComponent.getComponentType());
+
+        nameplate.setText(displayName != null && displayName.getDisplayName() != null
+                ? displayName.getDisplayName().getAnsiMessage()
+                : playerRef.getUsername());
     }
 
     private static void applyMovement(MovementManager movementManager, float speed, float jump) {

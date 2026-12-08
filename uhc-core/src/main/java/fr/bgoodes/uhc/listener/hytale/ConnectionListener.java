@@ -37,6 +37,8 @@ public class ConnectionListener {
             return;
         }
 
+        UHC.get().getPlayerService().setUsername(event.getUuid(), event.getUsername());
+
         PermissionService permissionService = UHC.get().getPermissionService();
         permissionService.resetRoles(event.getUuid());
 

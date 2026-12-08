@@ -1,6 +1,7 @@
 package fr.bgoodes.uhc.service;
 
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import java.time.Instant;
 import java.util.HashMap;
@@ -15,6 +16,7 @@ public class PlayerService {
 
     private final Map<UUID, Instant> disconnections = new HashMap<>();
     private final Map<UUID, Integer> kills = new HashMap<>();
+    private final Map<UUID, String> usernames = new HashMap<>();
 
     public synchronized @NotNull Set<UUID> getParticipants() {
         return Set.copyOf(participants);
@@ -43,6 +45,14 @@ public class PlayerService {
 
     public synchronized void removeDisconnected(@NotNull UUID uuid) {
         disconnections.remove(uuid);
+    }
+
+    public synchronized @Nullable String getUsername(@NotNull UUID uuid) {
+        return usernames.get(uuid);
+    }
+
+    public synchronized void setUsername(@NotNull UUID uuid, @NotNull String username) {
+        usernames.put(uuid, username);
     }
 
     public synchronized int getKills(@NotNull UUID uuid) {

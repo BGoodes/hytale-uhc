@@ -5,6 +5,7 @@ import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.server.core.command.system.CommandContext;
 import com.hypixel.hytale.server.core.command.system.basecommands.AbstractCommandCollection;
 import com.hypixel.hytale.server.core.command.system.basecommands.AbstractPlayerCommand;
+import com.hypixel.hytale.server.core.HytaleServer;
 import com.hypixel.hytale.server.core.Message;
 import com.hypixel.hytale.server.core.entity.entities.Player;
 import com.hypixel.hytale.server.core.permissions.PermissionsModule;
@@ -12,6 +13,8 @@ import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import fr.bgoodes.uhc.UHC;
+import fr.bgoodes.uhc.event.modifier.ModifierChangeEvent;
+import fr.bgoodes.uhc.service.modifier.impl.UHCStat;
 import fr.bgoodes.uhc.service.scenario.UHCScenario;
 import fr.bgoodes.uhc.page.team.TeamPage;
 import fr.bgoodes.uhc.util.UHCMessageUtil;
@@ -117,6 +120,8 @@ public class UHCCommand extends AbstractCommandCollection {
 
     private static class TestCommand extends AbstractPlayerCommand {
 
+        private static final String SOURCE = "test";
+
         public TestCommand(String name, String description) {
             super(name, description);
         }
@@ -129,7 +134,13 @@ public class UHCCommand extends AbstractCommandCollection {
                 @NotNull PlayerRef playerRef,
                 @NotNull World world)
         {
+            boolean invisible = UHC.get().getModifierService().getValue(playerRef.getUuid(), UHCStat.INVISIBILITY, SOURCE) > 0;
 
+            HytaleServer.get().getEventBus()
+                    .dispatchFor(ModifierChangeEvent.class)
+                    .dispatch(new ModifierChangeEvent(playerRef.getUuid(), UHCStat.INVISIBILITY, SOURCE, invisible ? 0 : 1));
+
+            UHCMessageUtil.send(playerRef, Message.raw("Invisibility: " + (invisible ? "off" : "on")));
         }
     }
 }

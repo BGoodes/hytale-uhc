@@ -7,5 +7,6 @@ public enum UHCStat implements IStat {
     RESISTANCE,
     MAX_HEALTH,
     SPEED,
-    JUMP
+    JUMP,
+    INVISIBILITY
 }

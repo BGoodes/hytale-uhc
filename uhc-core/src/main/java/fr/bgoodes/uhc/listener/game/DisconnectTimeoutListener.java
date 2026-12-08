@@ -3,7 +3,6 @@ package fr.bgoodes.uhc.listener.game;
 import com.hypixel.hytale.event.EventRegistry;
 import com.hypixel.hytale.server.core.HytaleServer;
 import com.hypixel.hytale.server.core.Message;
-import com.hypixel.hytale.server.core.entity.nameplate.Nameplate;
 import com.hypixel.hytale.server.core.modules.entity.component.TransformComponent;
 import com.hypixel.hytale.server.core.universe.Universe;
 import com.hypixel.hytale.server.core.universe.world.World;
@@ -17,6 +16,7 @@ import org.joml.Vector3d;
 
 import java.awt.Color;
 import java.time.Instant;
+import java.util.Objects;
 import java.util.UUID;
 
 public class DisconnectTimeoutListener {
@@ -50,10 +50,9 @@ public class DisconnectTimeoutListener {
                 return;
             }
 
-            Nameplate nameplate = holder.getComponent(Nameplate.getComponentType());
             TransformComponent transform = holder.getComponent(TransformComponent.getComponentType());
 
-            String username = nameplate != null ? nameplate.getText() : uuid.toString();
+            String username = Objects.requireNonNullElse(UHC.get().getPlayerService().getUsername(uuid), uuid.toString());
             Vector3d position = transform != null ? transform.getPosition() : new Vector3d();
 
             ParticipantDeathEvent event = new ParticipantDeathEvent(
