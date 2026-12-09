@@ -10,14 +10,10 @@ import com.hypixel.hytale.server.core.asset.type.gameplay.MutableDeathConfig;
 import com.hypixel.hytale.server.core.universe.Universe;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.WorldConfig;
-import com.hypixel.hytale.server.core.universe.world.events.AddWorldEvent;
 import com.hypixel.hytale.server.core.universe.world.events.AllWorldsLoadedEvent;
 import com.hypixel.hytale.server.core.universe.world.events.RemoveWorldEvent;
-import com.hypixel.hytale.server.core.universe.world.spawn.GlobalSpawnProvider;
-import com.hypixel.hytale.server.core.universe.world.worldgen.provider.VoidWorldGenProvider;
 import fr.bgoodes.uhc.UHC;
 import fr.bgoodes.uhc.service.WorldService;
-import fr.bgoodes.uhc.util.UHCLobbyUtil;
 import fr.bgoodes.uhc.util.UHCPlayerUtil;
 import fr.bgoodes.uhc.util.UHCTeleportUtil;
 
@@ -26,26 +22,8 @@ public class WorldListener {
     private static final String GAMEPLAY_CONFIG = "UHC";
 
     public void register(EventRegistry eventRegistry) {
-        eventRegistry.registerGlobal(AddWorldEvent.class, this::onAddWorld);
         eventRegistry.registerGlobal(RemoveWorldEvent.class, this::onRemoveWorld);
         eventRegistry.register(AllWorldsLoadedEvent.class, this::onAllWorldsLoaded);
-    }
-
-    private void onAddWorld(AddWorldEvent event) {
-        if (!isLobby(event.getWorld())) {
-            return;
-        }
-
-        WorldConfig worldConfig = event.getWorld().getWorldConfig();
-
-        worldConfig.setDeleteOnUniverseStart(true);
-        worldConfig.setWorldGenProvider(new VoidWorldGenProvider());
-        worldConfig.setSpawnProvider(new GlobalSpawnProvider(UHCLobbyUtil.LOBBY_SPAWN));
-        worldConfig.setGameplayConfig(GAMEPLAY_CONFIG);
-        worldConfig.setSpawningNPC(false);
-        worldConfig.setPvpEnabled(false);
-
-        worldConfig.markChanged();
     }
 
     private void onRemoveWorld(RemoveWorldEvent event) {
@@ -68,7 +46,6 @@ public class WorldListener {
         }
 
         worldService.setLobby(lobby);
-        UHCLobbyUtil.generate(lobby);
 
         String name = WorldService.GAME_WORLD;
 
@@ -100,9 +77,5 @@ public class WorldListener {
         }
 
         return config;
-    }
-
-    private boolean isLobby(World world) {
-        return world.getName().equalsIgnoreCase(WorldService.LOBBY_WORLD);
     }
 }

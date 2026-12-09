@@ -42,6 +42,7 @@ import fr.bgoodes.uhc.service.state.impl.StartingState;
 import fr.bgoodes.uhc.service.scenario.ScenarioService;
 import fr.bgoodes.uhc.service.team.TeamService;
 import fr.bgoodes.uhc.system.*;
+import fr.bgoodes.uhc.util.UHCLobbyUtil;
 import org.jetbrains.annotations.NotNull;
 
 import java.nio.file.Files;
@@ -72,6 +73,7 @@ public class UHC extends JavaPlugin {
 
         // change default world name
         HytaleServer.get().getConfig().getDefaults().setWorld(WorldService.LOBBY_WORLD);
+        UHCLobbyUtil.install(getServerConfig().getLobbyInstance());
 
         // services
         services.register(ConfigService.class, new ConfigService(getDataDirectory()));

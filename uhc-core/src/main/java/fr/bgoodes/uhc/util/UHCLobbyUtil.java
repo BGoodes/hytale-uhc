@@ -1,87 +1,56 @@
 package fr.bgoodes.uhc.util;
 
-import com.hypixel.hytale.math.util.ChunkUtil;
-import com.hypixel.hytale.math.vector.Transform;
-import com.hypixel.hytale.server.core.asset.type.blocktype.config.BlockType;
-import com.hypixel.hytale.server.core.asset.type.blocktype.config.RotationTuple;
-import com.hypixel.hytale.server.core.universe.world.SetBlockSettings;
-import com.hypixel.hytale.server.core.universe.world.World;
-import com.hypixel.hytale.server.core.universe.world.chunk.BlockOperations;
-import com.hypixel.hytale.server.core.universe.world.storage.ChunkStore;
-import com.hypixel.hytale.server.core.util.FillerBlockUtil;
+import com.hypixel.hytale.builtin.instances.InstancesPlugin;
+import com.hypixel.hytale.server.core.universe.Universe;
+import com.hypixel.hytale.server.core.util.io.FileUtil;
 import fr.bgoodes.uhc.UHC;
+import fr.bgoodes.uhc.service.WorldService;
 import org.jetbrains.annotations.NotNull;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.concurrent.CompletableFuture;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
+import java.util.stream.Stream;
 
 public class UHCLobbyUtil {
 
-    public static final Transform LOBBY_SPAWN = new Transform(0, 105, 0);
-
-    private static final int SIZE = 50;
-    private static final int WALL_HEIGHT = 5;
-    private static final int FLOOR_Y = 100;
-
-    private static final String FLOOR_BLOCK = "Barrier";
-    private static final String WALL_BLOCK = "Rock_Peach_Brick";
-
-    private static final int MIN = -SIZE / 2;
-    private static final int MAX = SIZE / 2 - 1;
+    private static final String WORLD_CONFIG = "config.json";
 
     private UHCLobbyUtil() {}
 
-    public static void generate(@NotNull World world) {
-        int floorId = BlockType.getAssetMap().getIndex(FLOOR_BLOCK);
-        int wallId = BlockType.getAssetMap().getIndex(WALL_BLOCK);
-
-        loadSections(world)
-                .thenRunAsync(() -> fill(world, floorId, wallId), world)
-                .exceptionally(error -> {
-                    UHC.LOGGER.atSevere().withCause(error).log("Failed to generate the lobby");
-                    return null;
-                });
-    }
-
-    private static CompletableFuture<Void> loadSections(World world) {
-        List<CompletableFuture<?>> sections = new ArrayList<>();
-
-        for (int cx = ChunkUtil.chunkCoordinate(MIN); cx <= ChunkUtil.chunkCoordinate(MAX); cx++) {
-            for (int cy = ChunkUtil.chunkCoordinate(FLOOR_Y); cy <= ChunkUtil.chunkCoordinate(FLOOR_Y + WALL_HEIGHT); cy++) {
-                for (int cz = ChunkUtil.chunkCoordinate(MIN); cz <= ChunkUtil.chunkCoordinate(MAX); cz++) {
-                    sections.add(world.getChunkStore().getChunkSectionReferenceAsync(cx, cy, cz));
-                }
-            }
-        }
-
-        return CompletableFuture.allOf(sections.toArray(CompletableFuture[]::new));
-    }
-
-    private static void fill(World world, int floorId, int wallId) {
-        for (int x = MIN; x <= MAX; x++) {
-            for (int z = MIN; z <= MAX; z++) {
-                setBlock(world, x, FLOOR_Y, z, floorId);
-
-                if (x == MIN || x == MAX || z == MIN || z == MAX) {
-                    for (int y = FLOOR_Y + 1; y <= FLOOR_Y + WALL_HEIGHT; y++) {
-                        setBlock(world, x, y, z, wallId);
-                    }
-                }
-            }
-        }
-    }
-
-    private static void setBlock(World world, int x, int y, int z, int blockId) {
-        ChunkStore chunkStore = world.getChunkStore();
-        var sectionRef = chunkStore.getChunkSectionReferenceAtBlock(x, y, z);
-        BlockType blockType = BlockType.getAssetMap().getAsset(blockId);
-
-        if (sectionRef == null || !sectionRef.isValid() || blockType == null) {
+    public static void install(@NotNull String instanceName) {
+        if (!InstancesPlugin.doesInstanceAssetExist(instanceName)) {
+            UHC.LOGGER.atSevere().log("Lobby instance %s not found", instanceName);
             return;
         }
 
-        BlockOperations.setBlock(chunkStore, sectionRef, x, y, z, blockId, blockType,
-                RotationTuple.NONE_INDEX, FillerBlockUtil.NO_FILLER, SetBlockSettings.NONE);
+        Path source = InstancesPlugin.getInstanceAssetPath(instanceName);
+        Path target = Universe.get().validateWorldPath(WorldService.LOBBY_WORLD);
+
+        try {
+            if (Files.exists(target)) {
+                FileUtil.deleteDirectory(target);
+            }
+
+            copy(source, target);
+            Files.move(target.resolve(InstancesPlugin.CONFIG_FILENAME), target.resolve(WORLD_CONFIG), StandardCopyOption.REPLACE_EXISTING);
+        } catch (IOException e) {
+            UHC.LOGGER.atSevere().withCause(e).log("Failed to install the lobby instance %s", instanceName);
+        }
+    }
+
+    private static void copy(Path source, Path target) throws IOException {
+        try (Stream<Path> paths = Files.walk(source)) {
+            for (Path path : paths.toList()) {
+                Path destination = target.resolve(source.relativize(path).toString());
+
+                if (Files.isDirectory(path)) {
+                    Files.createDirectories(destination);
+                } else {
+                    Files.copy(path, destination);
+                }
+            }
+        }
     }
 }
