@@ -8,6 +8,7 @@ import com.hypixel.hytale.server.core.event.events.player.PlayerDisconnectEvent;
 import com.hypixel.hytale.server.core.event.events.player.PlayerReadyEvent;
 import com.hypixel.hytale.server.core.event.events.player.PlayerSetupConnectEvent;
 import com.hypixel.hytale.server.core.event.events.player.RemovedPlayerFromWorldEvent;
+import com.hypixel.hytale.server.core.modules.i18n.I18nModule;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.Universe;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
@@ -21,9 +22,12 @@ import fr.bgoodes.uhc.util.UHCModifierUtil;
 import fr.bgoodes.uhc.util.UHCPlayerUtil;
 
 import java.awt.*;
+import java.util.Objects;
 import java.util.UUID;
 
 public class ConnectionListener {
+
+    private static final String DENIED_HOST_KEY = "uhc.connection.denied.host";
 
     public void register(EventRegistry eventRegistry) {
         eventRegistry.register(PlayerSetupConnectEvent.class, this::onPlayerSetupConnect);
@@ -44,7 +48,8 @@ public class ConnectionListener {
         permissionService.resetRoles(event.getUuid());
 
         if (!permissionService.hasHost() && !permissionService.canHost(event.getUuid())) {
-            event.setReason(UHCMessageUtil.tr("uhc.connection.denied.host").color(Color.RED));
+            String reason = I18nModule.get().getMessage(I18nModule.DEFAULT_LANGUAGE, DENIED_HOST_KEY);
+            event.setReason(Message.raw(Objects.requireNonNullElse(reason, DENIED_HOST_KEY)).color(Color.RED));
             event.setCancelled(true);
             return;
         }

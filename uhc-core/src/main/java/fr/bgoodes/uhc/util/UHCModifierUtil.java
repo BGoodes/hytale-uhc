@@ -104,13 +104,13 @@ public class UHCModifierUtil {
         EntityEffect effect = EntityEffect.getAssetMap().getAsset(INVISIBLE_EFFECT_ID);
         int index = EntityEffect.getAssetMap().getIndex(INVISIBLE_EFFECT_ID);
 
-        if (effect == null || invisible == effectController.hasEffect(index)) {
+        if (effect == null) {
             return;
         }
 
         if (invisible) {
             effectController.addEffect(ref, effect, store);
-        } else {
+        } else if (effectController.hasEffect(index)) {
             effectController.removeEffect(ref, index, store);
         }
     }

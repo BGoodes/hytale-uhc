@@ -20,3 +20,6 @@ project(":quickbenches").projectDir = file("scenarios/quickbenches")
 
 include("nocrudetools")
 project(":nocrudetools").projectDir = file("scenarios/nocrudetools")
+
+include("superheroes")
+project(":superheroes").projectDir = file("scenarios/superheroes")
