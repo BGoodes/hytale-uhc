@@ -1,0 +1,15 @@
+name = Superheroes
+description = Each player receives a superpower.
+
+option.Strength = Strength
+option.Resistance = Resistance
+option.Speed = Speed
+option.Jump = Jump
+option.Invisibility = Invisibility
+
+power.Strength = Strength +30%
+power.Resistance = Resistance +25%
+power.Speed = Speed +40%
+power.Jump = Jump +50%
+power.Invisibility = Invisibility
+power.received = Your power: {power}
