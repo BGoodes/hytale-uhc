@@ -1,4 +1,4 @@
-val hytaleVersion = "0.8.0-pre.8"
+val hytaleVersion = "0.8.0"
 
 subprojects {
     apply(plugin = "java")
@@ -10,7 +10,7 @@ subprojects {
         mavenCentral()
         maven {
             name = "hytale"
-            url = uri("https://maven.hytale.com/pre-release")
+            url = uri("https://maven.hytale.com/release")
         }
     }
 

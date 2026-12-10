@@ -20,6 +20,9 @@ public class ServerConfig {
             .append(new KeyedCodec<>("Spectator", Spectator.CODEC),
                     (config, value) -> config.spectator = value,
                     (config) -> config.spectator).add()
+            .append(new KeyedCodec<>("RequireHost", Codec.BOOLEAN),
+                    (config, value) -> config.hostRequired = value,
+                    (config) -> config.hostRequired).add()
             .append(new KeyedCodec<>("LobbyInstance", Codec.STRING),
                     (config, value) -> config.lobbyInstance = value,
                     (config) -> config.lobbyInstance).add()
@@ -34,6 +37,7 @@ public class ServerConfig {
     private Host host = new Host();
     private CoHost coHost = new CoHost();
     private Spectator spectator = new Spectator();
+    private boolean hostRequired = true;
     private String lobbyInstance = "UHC_Lobby";
     private int spawnMaxAttempts = 20;
     private int pregenerateRadius = 0;
@@ -48,6 +52,10 @@ public class ServerConfig {
 
     public Spectator getSpectator() {
         return spectator;
+    }
+
+    public boolean isHostRequired() {
+        return hostRequired;
     }
 
     public String getLobbyInstance() {

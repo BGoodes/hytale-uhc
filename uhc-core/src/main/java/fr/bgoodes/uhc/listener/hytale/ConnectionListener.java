@@ -48,7 +48,9 @@ public class ConnectionListener {
         PermissionService permissionService = UHC.get().getPermissionService();
         permissionService.resetRoles(event.getUuid());
 
-        if (!permissionService.hasHost() && !permissionService.canHost(event.getUuid())) {
+        boolean hostRequired = UHC.get().getServerConfig().isHostRequired();
+
+        if (hostRequired && !permissionService.hasHost() && !permissionService.canHost(event.getUuid())) {
             String reason = I18nModule.get().getMessage(I18nModule.DEFAULT_LANGUAGE, DENIED_HOST_KEY);
             event.setReason(Message.raw(Objects.requireNonNullElse(reason, DENIED_HOST_KEY)).color(Color.RED));
             event.setCancelled(true);
@@ -88,7 +90,9 @@ public class ConnectionListener {
         World lobby = UHC.get().getWorldService().getLobby();
         SpawnUtil.resolveSpawnPoint(lobby, playerRef.getUuid()).thenAccept(spawn -> UHCTeleportUtil.teleport(playerRef, lobby, spawn));
 
-        if (!UHC.get().getPermissionService().hasHost()) {
+        PermissionService permissionService = UHC.get().getPermissionService();
+
+        if (!permissionService.hasHost() && permissionService.canHost(playerRef.getUuid())) {
             UHCMessageUtil.send(playerRef, UHCMessageUtil.tr("uhc.connection.host.missing"));
         }
     }
