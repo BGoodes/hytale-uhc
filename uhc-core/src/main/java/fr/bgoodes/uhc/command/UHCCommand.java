@@ -2,18 +2,18 @@ package fr.bgoodes.uhc.command;
 
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
+import com.hypixel.hytale.server.core.Message;
 import com.hypixel.hytale.server.core.command.system.CommandContext;
 import com.hypixel.hytale.server.core.command.system.basecommands.AbstractCommandCollection;
 import com.hypixel.hytale.server.core.command.system.basecommands.AbstractPlayerCommand;
-import com.hypixel.hytale.server.core.Message;
 import com.hypixel.hytale.server.core.entity.entities.Player;
 import com.hypixel.hytale.server.core.permissions.PermissionsModule;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import fr.bgoodes.uhc.UHC;
-import fr.bgoodes.uhc.service.scenario.UHCScenario;
 import fr.bgoodes.uhc.page.team.TeamPage;
+import fr.bgoodes.uhc.service.scenario.UHCScenario;
 import fr.bgoodes.uhc.util.UHCMessageUtil;
 import fr.bgoodes.uhc.util.UHCTeamUtil;
 import org.jetbrains.annotations.NotNull;
@@ -117,6 +117,8 @@ public class UHCCommand extends AbstractCommandCollection {
 
     private static class TestCommand extends AbstractPlayerCommand {
 
+        private static final String SOURCE = "test";
+
         public TestCommand(String name, String description) {
             super(name, description);
         }
@@ -128,8 +130,6 @@ public class UHCCommand extends AbstractCommandCollection {
                 @NotNull Ref<EntityStore> ref,
                 @NotNull PlayerRef playerRef,
                 @NotNull World world)
-        {
-
-        }
+        {}
     }
 }

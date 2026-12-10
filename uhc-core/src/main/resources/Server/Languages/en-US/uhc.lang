@@ -3,6 +3,7 @@
 command.host.claim.success = You are now the host of the game.
 command.host.claim.failure = This game already has a host.
 command.host.start.failure = The game has already started.
+command.host.start.world = The game world is not ready yet.
 command.host.revive.success = You revived {player}.
 command.host.revive.failure = {player} cannot be revived.
 command.host.kit.all = Starting inventory given to {count} player(s).
@@ -20,6 +21,7 @@ connection.host.missing = This game has no host yet. Use /uhc host claim to beco
 
 # === game ===
 
+game.starting.chat = The game starts in {seconds} seconds!
 game.start.chat = The game has started!!!
 game.start.title = UHC
 

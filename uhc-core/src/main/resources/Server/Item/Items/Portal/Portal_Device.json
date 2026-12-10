@@ -34,9 +34,7 @@
     "BlockSoundSetId": "Stone",
     "PhysicalMaterialId": "Stone",
     "VariantRotation": "NESW",
-    "Flags": {
-      "IsUsable": true
-    },
+    "Flags": {},
     "Gathering": {
       "Breaking": {
         "GatherType": "Benches"

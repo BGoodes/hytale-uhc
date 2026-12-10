@@ -1,4 +1,4 @@
-package fr.bgoodes.uhc.page.host;
+package fr.bgoodes.uhc.page.host.row;
 
 import com.hypixel.hytale.protocol.packets.interface_.CustomUIEventBindingType;
 import com.hypixel.hytale.server.core.Message;
@@ -13,16 +13,17 @@ import fr.bgoodes.uhc.service.config.impl.option.BooleanOption;
 import fr.bgoodes.uhc.service.config.impl.option.EnumOption;
 import fr.bgoodes.uhc.service.config.impl.option.FloatOption;
 import fr.bgoodes.uhc.service.config.impl.option.IntOption;
+import fr.bgoodes.uhc.service.config.impl.option.LongOption;
 import fr.bgoodes.uhc.service.config.model.Option;
 import fr.bgoodes.uhc.util.UHCMessageUtil;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-final class OptionRows {
+public final class OptionRows {
 
     private OptionRows() {}
 
-    static int append(
+    public static int append(
             Option<?> option,
             String labelKey,
             String list, int index,
@@ -38,6 +39,11 @@ final class OptionRows {
             case IntOption intOption -> {
                 ui.append(list, "Host/NumberRow.ui");
                 ui.set(input + ".Value", String.valueOf(intOption.get()));
+                data.append("@Text", input + ".Value");
+            }
+            case LongOption longOption -> {
+                ui.append(list, "Host/NumberRow.ui");
+                ui.set(input + ".Value", String.valueOf(longOption.get()));
                 data.append("@Text", input + ".Value");
             }
             case FloatOption floatOption -> {
@@ -80,11 +86,12 @@ final class OptionRows {
         return 1;
     }
 
-    static boolean update(Option<?> option, String list, int index, UICommandBuilder ui) {
+    public static boolean update(Option<?> option, String list, int index, UICommandBuilder ui) {
         String input = list + "[" + index + "] #Input.Value";
 
         switch (option) {
             case IntOption intOption -> ui.set(input, String.valueOf(intOption.get()));
+            case LongOption longOption -> ui.set(input, String.valueOf(longOption.get()));
             case FloatOption floatOption -> ui.set(input, String.valueOf(floatOption.get()));
             case BooleanOption booleanOption -> ui.set(input, booleanOption.get());
             case EnumOption<?> enumOption -> EnumRows.update(enumOption, list, index, ui);
@@ -108,6 +115,7 @@ final class OptionRows {
         try {
             return switch (option) {
                 case IntOption intOption when text != null -> new OptionChangeEvent(source, intOption, Integer.parseInt(text.trim()));
+                case LongOption longOption when text != null -> new OptionChangeEvent(source, longOption, Long.parseLong(text.trim()));
                 case FloatOption floatOption when text != null -> new OptionChangeEvent(source, floatOption, Float.parseFloat(text.trim().replace(',', '.')));
                 case BooleanOption booleanOption when bool != null -> new OptionChangeEvent(source, booleanOption, bool);
                 case EnumOption<?> enumOption when text != null -> EnumRows.request(enumOption, text, source);

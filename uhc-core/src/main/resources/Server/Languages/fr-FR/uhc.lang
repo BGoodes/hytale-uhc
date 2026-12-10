@@ -3,6 +3,7 @@
 command.host.claim.success = Vous êtes désormais l'hôte de la partie.
 command.host.claim.failure = Il y a déjà un host dans la partie.
 command.host.start.failure = La partie est déjà lancée.
+command.host.start.world = Le monde de jeu n'est pas encore prêt.
 command.host.revive.success = Vous avez ressuscité {player}.
 command.host.revive.failure = {player} ne peut pas être ressuscité.
 command.host.kit.all = Inventaire de départ donné à {count} joueur(s).
@@ -20,6 +21,7 @@ connection.host.missing = Cette partie n'a pas encore d'host. Faites /uhc host c
 
 # === game ===
 
+game.starting.chat = La partie commence dans {seconds} secondes !
 game.start.chat = Début de la partie !!!
 game.start.title = UHC
 

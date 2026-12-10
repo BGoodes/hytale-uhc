@@ -111,7 +111,9 @@ public class HostCommand extends AbstractCommandCollection {
         @Override
         protected @NotNull CompletableFuture<Void> executeAsync(@NotNull CommandContext context) {
 
-            if (!started) {
+            if (!UHC.get().getWorldService().hasGameWorld()) {
+                UHCMessageUtil.reply(context, UHCMessageUtil.tr("uhc.command.host.start.world").color(UHCMessageUtil.ERROR_COLOR));
+            } else if (!started) {
                 started = true;
                 UHC.get().getStateService().changeGameState(StartingState.STATE_ID);
             } else {

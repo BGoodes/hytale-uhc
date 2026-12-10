@@ -1,7 +1,6 @@
 package fr.bgoodes.uhc.util;
 
 import com.hypixel.hytale.component.Ref;
-import com.hypixel.hytale.math.util.ChunkUtil;
 import com.hypixel.hytale.math.util.MathUtil;
 import com.hypixel.hytale.math.vector.Transform;
 import com.hypixel.hytale.server.core.asset.type.fluid.Fluid;
@@ -18,6 +17,8 @@ import org.jetbrains.annotations.NotNull;
 import java.util.concurrent.CompletableFuture;
 
 public class UHCTeleportUtil {
+
+    public static final int WORLD_MAX_Y = 319;
 
     private UHCTeleportUtil() {}
 
@@ -43,7 +44,7 @@ public class UHCTeleportUtil {
         int z = MathUtil.floor(location.getPosition().z());
 
         return world.getChunkStore().getChunkSectionReferenceAtBlockAsync(x, y, z).thenApplyAsync(_ -> {
-            int level = WorldUtil.getWaterLevel(world.getChunkStore(), x, z, y, ChunkUtil.HEIGHT_MINUS_1);
+            int level = WorldUtil.getWaterLevel(world.getChunkStore(), x, z, y, WORLD_MAX_Y);
 
             return new Transform(location.getPosition().x(), Math.max(y, level + 1), location.getPosition().z());
         }, world);

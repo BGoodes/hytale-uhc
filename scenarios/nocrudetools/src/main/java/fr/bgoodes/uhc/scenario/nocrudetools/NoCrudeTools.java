@@ -17,7 +17,7 @@ public class NoCrudeTools extends UHCScenario {
     }
 
     @Override
-    protected void start() {
+    protected void setupScenario() {
         getEntityStoreRegistry().registerSystem(new NoCrudeToolsSystem(this));
     }
 

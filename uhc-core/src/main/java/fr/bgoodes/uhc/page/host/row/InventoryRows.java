@@ -1,4 +1,4 @@
-package fr.bgoodes.uhc.page.host;
+package fr.bgoodes.uhc.page.host.row;
 
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
@@ -18,6 +18,7 @@ import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import fr.bgoodes.uhc.UHC;
 import fr.bgoodes.uhc.event.option.OptionChangeEvent;
+import fr.bgoodes.uhc.page.host.HostPage;
 import fr.bgoodes.uhc.service.flag.impl.UHCFlag;
 import fr.bgoodes.uhc.service.config.impl.game.KitOption;
 import fr.bgoodes.uhc.service.config.impl.game.KitSlot;
@@ -28,7 +29,7 @@ import fr.bgoodes.uhc.util.UHCSoundUtil;
 
 import java.util.function.Supplier;
 
-final class InventoryRows {
+public final class InventoryRows {
 
     private static final String REFUSED_SOUND = "SFX_Bow_No_Ammo";
 
@@ -47,7 +48,7 @@ final class InventoryRows {
         return 1;
     }
 
-    static boolean edit(KitOption option, PlayerRef playerRef, Ref<EntityStore> ref, Store<EntityStore> store) {
+    public static boolean edit(KitOption option, PlayerRef playerRef, Ref<EntityStore> ref, Store<EntityStore> store) {
         Player player = store.getComponent(ref, Player.getComponentType());
         Supplier<? extends Window> crafting = Window.CLIENT_REQUESTABLE_WINDOW_TYPES.get(WindowType.PocketCrafting);
 

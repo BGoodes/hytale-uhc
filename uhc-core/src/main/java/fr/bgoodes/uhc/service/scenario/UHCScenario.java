@@ -25,6 +25,11 @@ public abstract class UHCScenario extends JavaPlugin {
     protected final void setup() {
         UHC.get().getConfigService().registerConfig(CONFIG_PREFIX + id, getConfig());
         UHC.get().getScenarioService().register(this);
+
+        setupScenario();
+    }
+
+    protected void setupScenario() {
     }
 
     public final @NotNull String getId() {

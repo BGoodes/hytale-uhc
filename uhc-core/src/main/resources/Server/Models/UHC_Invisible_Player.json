@@ -1,0 +1,5 @@
+{
+  "Parent": "Player",
+  "Texture": "Characters/UHC_Invisible_Texture.png",
+  "DefaultAttachments": []
+}

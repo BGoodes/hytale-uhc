@@ -8,21 +8,27 @@ import com.hypixel.hytale.server.core.event.events.player.PlayerDisconnectEvent;
 import com.hypixel.hytale.server.core.event.events.player.PlayerReadyEvent;
 import com.hypixel.hytale.server.core.event.events.player.PlayerSetupConnectEvent;
 import com.hypixel.hytale.server.core.event.events.player.RemovedPlayerFromWorldEvent;
+import com.hypixel.hytale.server.core.modules.i18n.I18nModule;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.Universe;
+import com.hypixel.hytale.server.core.universe.world.SpawnUtil;
+import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import fr.bgoodes.uhc.UHC;
 import fr.bgoodes.uhc.service.flag.impl.UHCFlag;
 import fr.bgoodes.uhc.service.PermissionService;
 import fr.bgoodes.uhc.util.UHCTeleportUtil;
-import fr.bgoodes.uhc.util.UHCLobbyUtil;
 import fr.bgoodes.uhc.util.UHCMessageUtil;
+import fr.bgoodes.uhc.util.UHCModifierUtil;
 import fr.bgoodes.uhc.util.UHCPlayerUtil;
 
 import java.awt.*;
+import java.util.Objects;
 import java.util.UUID;
 
 public class ConnectionListener {
+
+    private static final String DENIED_HOST_KEY = "uhc.connection.denied.host";
 
     public void register(EventRegistry eventRegistry) {
         eventRegistry.register(PlayerSetupConnectEvent.class, this::onPlayerSetupConnect);
@@ -37,11 +43,16 @@ public class ConnectionListener {
             return;
         }
 
+        UHC.get().getPlayerService().setUsername(event.getUuid(), event.getUsername());
+
         PermissionService permissionService = UHC.get().getPermissionService();
         permissionService.resetRoles(event.getUuid());
 
-        if (!permissionService.hasHost() && !permissionService.canHost(event.getUuid())) {
-            event.setReason(UHCMessageUtil.tr("uhc.connection.denied.host").color(Color.RED));
+        boolean hostRequired = UHC.get().getServerConfig().isHostRequired();
+
+        if (hostRequired && !permissionService.hasHost() && !permissionService.canHost(event.getUuid())) {
+            String reason = I18nModule.get().getMessage(I18nModule.DEFAULT_LANGUAGE, DENIED_HOST_KEY);
+            event.setReason(Message.raw(Objects.requireNonNullElse(reason, DENIED_HOST_KEY)).color(Color.RED));
             event.setCancelled(true);
             return;
         }
@@ -59,6 +70,10 @@ public class ConnectionListener {
             return;
         }
 
+        if (event.getReadyId() == 0) {
+            UHCMessageUtil.broadcast(connectionMessage("+", UHCMessageUtil.SUCCESS_COLOR, playerRef), false);
+        }
+
         UHC.get().getPlayerService().removeDisconnected(playerRef.getUuid());
 
         if (UHC.get().getPlayerService().isParticipant(playerRef.getUuid())) {
@@ -71,14 +86,20 @@ public class ConnectionListener {
         }
 
         UHCPlayerUtil.reset(playerRef);
-        UHCTeleportUtil.teleport(playerRef, UHC.get().getWorldService().getGameWorld(), UHCLobbyUtil.LOBBY_SPAWN);
+        UHCModifierUtil.clear(playerRef);
+        World lobby = UHC.get().getWorldService().getLobby();
+        SpawnUtil.resolveSpawnPoint(lobby, playerRef.getUuid()).thenAccept(spawn -> UHCTeleportUtil.teleport(playerRef, lobby, spawn));
 
-        if (!UHC.get().getPermissionService().hasHost()) {
+        PermissionService permissionService = UHC.get().getPermissionService();
+
+        if (!permissionService.hasHost() && permissionService.canHost(playerRef.getUuid())) {
             UHCMessageUtil.send(playerRef, UHCMessageUtil.tr("uhc.connection.host.missing"));
         }
     }
 
     private void onPlayerDisconnect(PlayerDisconnectEvent event) {
+        UHCMessageUtil.broadcast(connectionMessage("-", UHCMessageUtil.ERROR_COLOR, event.getPlayerRef()), false);
+
         UUID uuid = event.getPlayerRef().getUuid();
         if (UHC.get().getPlayerService().isParticipant(uuid)) {
             UHC.get().getPlayerService().setDisconnected(uuid);
@@ -86,24 +107,17 @@ public class ConnectionListener {
     }
 
     private void onAddPlayerToWorld(AddPlayerToWorldEvent event) {
-        PlayerRef playerRef = event.getHolder().getComponent(PlayerRef.getComponentType());
-
-        if (playerRef != null) {
-            event.setJoinMessage(Message.join(
-                    UHCMessageUtil.tag("+", UHCMessageUtil.SUCCESS_COLOR),
-                    Message.raw(playerRef.getUsername()).bold(true)
-            ));
-        }
+        event.setBroadcastJoinMessage(false);
     }
 
     private void onRemovedPlayerFromWorld(RemovedPlayerFromWorldEvent event) {
-        PlayerRef playerRef = event.getHolder().getComponent(PlayerRef.getComponentType());
+        event.setBroadcastLeaveMessage(false);
+    }
 
-        if (playerRef != null) {
-            event.setLeaveMessage(Message.join(
-                    UHCMessageUtil.tag("-", UHCMessageUtil.ERROR_COLOR),
-                    Message.raw(playerRef.getUsername()).bold(true)
-            ));
-        }
+    private static Message connectionMessage(String symbol, Color color, PlayerRef playerRef) {
+        return Message.join(
+                UHCMessageUtil.tag(symbol, color),
+                Message.raw(playerRef.getUsername()).bold(true)
+        );
     }
 }

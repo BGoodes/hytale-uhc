@@ -17,7 +17,7 @@ public class QuickBenches extends UHCScenario {
     }
 
     @Override
-    protected void start() {
+    protected void setupScenario() {
         getChunkStoreRegistry().registerSystem(new QuickBenchesSystem(this));
     }
 

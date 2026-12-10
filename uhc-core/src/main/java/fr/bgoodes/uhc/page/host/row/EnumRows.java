@@ -1,4 +1,4 @@
-package fr.bgoodes.uhc.page.host;
+package fr.bgoodes.uhc.page.host.row;
 
 import com.hypixel.hytale.protocol.packets.interface_.CustomUIEventBindingType;
 import com.hypixel.hytale.server.core.ui.DropdownEntryInfo;

@@ -26,6 +26,6 @@ public class MapListener {
         }
 
         UUID viewer = playerRef.getUuid();
-        player.getWorldMapTracker().setPlayerMapFilter(other -> !UHCTeamUtil.isVisibleOnMap(viewer, other.getUuid()));
+        playerRef.getWorldMapTracker().setPlayerMapFilter(other -> !UHCTeamUtil.isVisibleOnMap(viewer, other.getUuid()));
     }
 }
