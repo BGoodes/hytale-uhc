@@ -1,4 +1,4 @@
-val hytaleVersion = "0.8.0"
+val hytaleVersion = "0.8.1"
 
 subprojects {
     apply(plugin = "java")

@@ -66,13 +66,11 @@ public class ConnectionListener {
         Ref<EntityStore> ref = event.getPlayerRef();
         PlayerRef playerRef = ref.getStore().getComponent(ref, PlayerRef.getComponentType());
 
-        if (playerRef == null) {
+        if (playerRef == null || event.getReadyId() != 0) {
             return;
         }
 
-        if (event.getReadyId() == 0) {
-            UHCMessageUtil.broadcast(connectionMessage("+", UHCMessageUtil.SUCCESS_COLOR, playerRef), false);
-        }
+        UHCMessageUtil.broadcast(connectionMessage("+", UHCMessageUtil.SUCCESS_COLOR, playerRef), false);
 
         UHC.get().getPlayerService().removeDisconnected(playerRef.getUuid());
 
