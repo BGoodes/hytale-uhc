@@ -6,6 +6,7 @@ import fr.bgoodes.uhc.UHC;
 import fr.bgoodes.uhc.event.team.TeamChangeEvent;
 import fr.bgoodes.uhc.service.team.Team;
 import fr.bgoodes.uhc.service.team.TeamService;
+import fr.bgoodes.uhc.util.UHCTeamUtil;
 
 import java.util.Objects;
 
@@ -48,5 +49,7 @@ public class TeamListener {
         } else {
             teamService.addPlayer(toId, event.getUuid());
         }
+
+        UHCTeamUtil.checkVictory();
     }
 }

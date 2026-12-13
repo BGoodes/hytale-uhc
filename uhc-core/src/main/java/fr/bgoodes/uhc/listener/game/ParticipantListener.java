@@ -6,16 +6,15 @@ import com.hypixel.hytale.server.core.HytaleServer;
 import com.hypixel.hytale.server.core.Message;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import fr.bgoodes.uhc.UHC;
-import fr.bgoodes.uhc.event.game.GameEndedEvent;
 import fr.bgoodes.uhc.event.participant.ParticipantDeathEvent;
 import fr.bgoodes.uhc.event.participant.ParticipantEliminatedEvent;
 import fr.bgoodes.uhc.event.team.TeamEliminatedEvent;
-import fr.bgoodes.uhc.service.flag.impl.UHCFlag;
 import fr.bgoodes.uhc.service.config.impl.game.KitSlot;
 import fr.bgoodes.uhc.service.team.Team;
 import fr.bgoodes.uhc.util.UHCMessageUtil;
 import fr.bgoodes.uhc.util.UHCPlayerUtil;
 import fr.bgoodes.uhc.util.UHCSoundUtil;
+import fr.bgoodes.uhc.util.UHCTeamUtil;
 
 import java.util.List;
 import java.util.UUID;
@@ -81,22 +80,6 @@ public class ParticipantListener {
                     .dispatch(new TeamEliminatedEvent(team));
         }
 
-        checkVictory();
-    }
-
-    private void checkVictory() {
-        if (UHC.get().getFlagService().isEnabled(UHCFlag.GAME_ENDED)) {
-            return;
-        }
-
-        List<Team> aliveTeams = UHC.get().getTeamService().getAliveTeams();
-
-        if (aliveTeams.size() > 1) {
-            return;
-        }
-
-        HytaleServer.get().getEventBus()
-                .dispatchFor(GameEndedEvent.class)
-                .dispatch(new GameEndedEvent(aliveTeams.isEmpty() ? null : aliveTeams.getFirst()));
+        UHCTeamUtil.checkVictory();
     }
 }
