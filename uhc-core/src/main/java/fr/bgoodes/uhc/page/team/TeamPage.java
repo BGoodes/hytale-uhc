@@ -121,7 +121,6 @@ public class TeamPage extends InteractiveCustomUIPage<TeamPage.Data> {
     private void buildTeams(UICommandBuilder ui, UIEventBuilder events) {
         TeamService teamService = UHC.get().getTeamService();
         Team ownTeam = teamService.getPlayerTeam(playerRef.getUuid());
-        int teamSize = UHC.get().getGameConfig().teamSize.get();
         int index = 0;
 
         ui.clear("#TeamGrid");
@@ -130,6 +129,7 @@ public class TeamPage extends InteractiveCustomUIPage<TeamPage.Data> {
             Color color = team.getColor() != null ? team.getColor() : NO_COLOR;
             String card = "#TeamGrid[" + index++ + "]";
             List<String> members = memberNames(team);
+            int teamSize = team.getMaxSize();
             boolean own = team == ownTeam;
             boolean full = members.size() >= teamSize;
 

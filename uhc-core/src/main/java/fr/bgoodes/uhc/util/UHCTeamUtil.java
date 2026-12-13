@@ -38,7 +38,7 @@ public class UHCTeamUtil {
         int count = Math.min(config.teamCount.get(), colors.length);
 
         for (int i = 0; i < count; i++) {
-            teamService.createTeam(colors[i].getId(), colors[i].getName(), colors[i].getColor());
+            teamService.createTeam(colors[i].getId(), colors[i].getName(), colors[i].getColor(), config.teamSize.get());
         }
     }
 
@@ -75,13 +75,12 @@ public class UHCTeamUtil {
             return;
         }
 
-        teamService.createTeam(teamId, Message.raw(playerRef.getUsername()), null);
+        teamService.createTeam(teamId, Message.raw(playerRef.getUsername()), null, 1);
         teamService.addPlayer(teamId, playerRef.getUuid());
     }
 
     public static void fillTeams() {
         TeamService teamService = UHC.get().getTeamService();
-        int teamSize = UHC.get().getGameConfig().teamSize.get();
 
         List<PlayerRef> players = new ArrayList<>(Universe.get().getPlayers());
         Collections.shuffle(players);
@@ -95,10 +94,11 @@ public class UHCTeamUtil {
             Collections.shuffle(teams);
 
             Team smallest = teams.stream()
+                    .filter(team -> !team.isFull())
                     .min(Comparator.comparingInt(team -> team.getMembers().size()))
                     .orElse(null);
 
-            if (smallest == null || smallest.getMembers().size() >= teamSize) {
+            if (smallest == null) {
                 return;
             }
 

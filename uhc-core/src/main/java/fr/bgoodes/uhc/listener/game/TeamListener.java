@@ -30,7 +30,7 @@ public class TeamListener {
 
         Team to = UHC.get().getTeamService().getTeam(toId);
 
-        if (to == null || to.getMembers().size() >= UHC.get().getGameConfig().teamSize.get()) {
+        if (to == null || to.isFull()) {
             event.setCancelled(true);
         }
     }

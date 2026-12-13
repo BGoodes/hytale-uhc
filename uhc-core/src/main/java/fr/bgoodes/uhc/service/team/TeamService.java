@@ -16,12 +16,16 @@ public class TeamService {
     private final Map<String, Team> teams = new LinkedHashMap<>();
     private final Map<UUID, Team> playerTeams = new HashMap<>();
 
-    public synchronized @NotNull Team createTeam(@NotNull String id, @NotNull Message name, @Nullable Color color) {
+    public synchronized @NotNull Team createTeam(@NotNull String id, @NotNull Message name, @Nullable Color color, int maxSize) {
         if (teams.containsKey(id)) {
             throw new IllegalArgumentException("Team already exists: %s".formatted(id));
         }
 
-        Team team = new Team(id, name, color);
+        if (maxSize < 1) {
+            throw new IllegalArgumentException("Invalid team max size: %d".formatted(maxSize));
+        }
+
+        Team team = new Team(id, name, color, maxSize);
         teams.put(id, team);
 
         return team;
