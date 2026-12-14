@@ -21,6 +21,9 @@ import fr.bgoodes.uhc.util.UHCTimeUtil;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class PlayingState implements IGameState {
 
     public static final String STATE_ID = "playing";
@@ -57,6 +60,20 @@ public class PlayingState implements IGameState {
         return time;
     }
 
+    public @NotNull List<Countdown> getCountdowns() {
+        GameConfig config = UHC.get().getGameConfig();
+        List<Countdown> countdowns = new ArrayList<>();
+
+        countdowns.add(new Countdown(config.invincibilityTime.get(), "uhc.hud.countdown.invincibility"));
+        countdowns.add(new Countdown(config.pvpTime.get(), "uhc.hud.countdown.pvp"));
+
+        for (BorderPhase phase : config.borderPhases.get()) {
+            countdowns.add(new Countdown(phase.time(), "uhc.hud.countdown.border"));
+        }
+
+        return countdowns;
+    }
+
     @Override
     public @Nullable UHCHud createHud(@NotNull PlayerRef playerRef) {
         return new PlayingHud(playerRef, this);
@@ -67,13 +84,14 @@ public class PlayingState implements IGameState {
         worldTimeResource.setDayTime(UHCTimeUtil.SUNRISE, world, world.getEntityStore().getStore());
 
         UHC.get().getFlagService().setEnabled(UHCFlag.BUILD, true);
+        UHC.get().getFlagService().setEnabled(UHCFlag.GAME_STARTED, true);
 
         HytaleServer.get().getEventBus()
                 .dispatchFor(GameStartedEvent.class)
                 .dispatch(new GameStartedEvent());
     }
 
-    private void dispatchTimedEvents() {
+    protected void dispatchTimedEvents() {
         GameConfig config = UHC.get().getGameConfig();
         IEventBus eventBus = HytaleServer.get().getEventBus();
 
@@ -91,4 +109,6 @@ public class PlayingState implements IGameState {
             }
         }
     }
+
+    public record Countdown(int time, @NotNull String key) {}
 }

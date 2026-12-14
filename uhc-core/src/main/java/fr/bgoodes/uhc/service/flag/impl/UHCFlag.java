@@ -8,6 +8,7 @@ public enum UHCFlag implements IFlag {
     BUILD,
     DAMAGE,
     PVP,
+    GAME_STARTED,
     GAME_ENDED,
     FREEZE,
     HUD_STATS

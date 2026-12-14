@@ -25,7 +25,6 @@ public class StartingState implements IGameState {
 
     public static final String STATE_ID = "starting";
 
-    private static final int COUNTDOWN = 20;
     private static final Set<Integer> TITLES = Set.of(15, 10, 5, 4, 3, 2, 1);
 
     private volatile boolean spawned;
@@ -34,7 +33,7 @@ public class StartingState implements IGameState {
     @Override
     public void start() {
         this.spawned = false;
-        this.time = COUNTDOWN;
+        this.time = getCountdown();
 
         prepareGame();
         assignTeams();
@@ -45,7 +44,7 @@ public class StartingState implements IGameState {
                 UHC.LOGGER.atSevere().withCause(error).log("Failed to spawn participants");
             }
 
-            UHCMessageUtil.broadcast(UHCMessageUtil.tr("uhc.game.starting.chat").param("seconds", COUNTDOWN));
+            UHCMessageUtil.broadcast(UHCMessageUtil.tr("uhc.game.starting.chat").param("seconds", getCountdown()));
             this.spawned = true;
         });
     }
@@ -65,6 +64,10 @@ public class StartingState implements IGameState {
         }
 
         time--;
+    }
+
+    protected int getCountdown() {
+        return 20;
     }
 
     @Override
