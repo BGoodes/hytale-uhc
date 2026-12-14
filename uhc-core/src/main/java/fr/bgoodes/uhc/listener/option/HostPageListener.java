@@ -9,7 +9,7 @@ import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.Universe;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import fr.bgoodes.uhc.event.option.OptionChangedEvent;
-import fr.bgoodes.uhc.page.host.HostPage;
+import fr.bgoodes.uhc.page.host.OptionPage;
 import fr.bgoodes.uhc.page.host.ScenarioPage;
 import fr.bgoodes.uhc.service.config.model.Option;
 
@@ -46,7 +46,7 @@ public class HostPageListener {
             }
 
             switch (player.getPageManager().getCustomPage()) {
-                case HostPage page -> page.refresh(option);
+                case OptionPage page -> page.refresh(option);
                 case ScenarioPage page -> page.refresh(option);
                 case null, default -> {}
             }

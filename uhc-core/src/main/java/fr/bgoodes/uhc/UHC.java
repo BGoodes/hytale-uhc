@@ -44,6 +44,7 @@ import fr.bgoodes.uhc.service.team.TeamService;
 import fr.bgoodes.uhc.system.*;
 import fr.bgoodes.uhc.util.UHCLobbyUtil;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import java.nio.file.Files;
 
@@ -57,6 +58,8 @@ public class UHC extends JavaPlugin {
     public static final HytaleLogger LOGGER = HytaleLogger.forEnclosingClass();
 
     private static UHC instance;
+
+    private @Nullable UHCMode mode;
 
     public UHC(JavaPluginInit init) {
         super(init);
@@ -163,6 +166,19 @@ public class UHC extends JavaPlugin {
 
     public @NotNull GameConfig getGameConfig() {
         return gameConfig;
+    }
+
+    public synchronized @Nullable UHCMode getMode() {
+        return mode;
+    }
+
+    public synchronized void setMode(@NotNull UHCMode mode) {
+        if (this.mode != null) {
+            throw new IllegalStateException("Game mode already registered: %s".formatted(this.mode.getId()));
+        }
+
+        this.mode = mode;
+        LOGGER.atInfo().log("Game mode: %s", mode.getId());
     }
 
     // services

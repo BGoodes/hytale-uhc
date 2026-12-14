@@ -11,15 +11,19 @@ import com.hypixel.hytale.server.core.ui.builder.UICommandBuilder;
 import com.hypixel.hytale.server.core.ui.builder.UIEventBuilder;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
+import fr.bgoodes.uhc.UHC;
+import fr.bgoodes.uhc.UHCMode;
 import fr.bgoodes.uhc.service.PermissionService;
 import fr.bgoodes.uhc.util.UHCMessageUtil;
+import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.function.Function;
 
-enum HostTab {
+public enum HostTab {
 
     GAME("uhc.page.host.tab.game", HostPage::new, null),
+    MODE("uhc.page.host.tab.mode", HostTab::createModePage, null),
     SCENARIOS("uhc.page.host.tab.scenarios", ScenarioPage::new, null),
     CO_HOSTS("uhc.page.host.tab.cohosts", CoHostPage::new, PermissionService.CO_HOST_PERMISSION);
 
@@ -35,11 +39,15 @@ enum HostTab {
         this.permission = permission;
     }
 
-    boolean isVisible(PlayerRef playerRef) {
+    public boolean isVisible(@NotNull PlayerRef playerRef) {
+        if (this == MODE && UHC.get().getMode() == null) {
+            return false;
+        }
+
         return permission == null || PermissionsModule.get().hasPermission(playerRef.getUuid(), permission);
     }
 
-    void open(PlayerRef playerRef, Ref<EntityStore> ref, Store<EntityStore> store) {
+    public void open(@NotNull PlayerRef playerRef, @NotNull Ref<EntityStore> ref, @NotNull Store<EntityStore> store) {
         Player player = store.getComponent(ref, Player.getComponentType());
 
         if (player != null && isVisible(playerRef)) {
@@ -47,7 +55,7 @@ enum HostTab {
         }
     }
 
-    static void append(HostTab selected, PlayerRef playerRef, UICommandBuilder ui, UIEventBuilder events) {
+    public static void append(@NotNull HostTab selected, @NotNull PlayerRef playerRef, @NotNull UICommandBuilder ui, @NotNull UIEventBuilder events) {
         int index = 0;
 
         for (HostTab tab : values()) {
@@ -64,5 +72,15 @@ enum HostTab {
             events.addEventBinding(CustomUIEventBindingType.Activating, button,
                     new EventData().append("Action", "Tab").append("Id", tab.name()));
         }
+    }
+
+    private static CustomUIPage createModePage(PlayerRef playerRef) {
+        UHCMode mode = UHC.get().getMode();
+
+        if (mode == null) {
+            throw new IllegalStateException("No game mode registered");
+        }
+
+        return mode.createHostPage(playerRef);
     }
 }

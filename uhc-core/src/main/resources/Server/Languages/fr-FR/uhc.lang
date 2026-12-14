@@ -69,6 +69,7 @@ page.host.title = Configuration de la partie
 page.host.edit = Modifier
 
 page.host.tab.game = Partie
+page.host.tab.mode = Mode de jeu
 page.host.tab.scenarios = Scénarios
 page.host.tab.cohosts = Adjoints
 

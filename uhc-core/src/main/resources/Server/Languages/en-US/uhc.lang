@@ -69,6 +69,7 @@ page.host.title = Game configuration
 page.host.edit = Edit
 
 page.host.tab.game = Game
+page.host.tab.mode = Game Mode
 page.host.tab.scenarios = Scenarios
 page.host.tab.cohosts = Co-hosts
 
