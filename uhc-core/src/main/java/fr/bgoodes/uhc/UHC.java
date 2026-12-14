@@ -108,6 +108,7 @@ public class UHC extends JavaPlugin {
         getEntityStoreRegistry().registerSystem(new BlockSystems.BreakBlock());
         getEntityStoreRegistry().registerSystem(new BlockSystems.DamageBlock());
         getEntityStoreRegistry().registerSystem(new BlockSystems.PlaceBlock());
+        getEntityStoreRegistry().registerSystem(new BlockSystems.HarvestBlock());
         getEntityStoreRegistry().registerSystem(new DamageSystem());
         getEntityStoreRegistry().registerSystem(new ModifierDamageSystem());
         getEntityStoreRegistry().registerSystem(new DeathSystem());
