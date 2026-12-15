@@ -166,18 +166,6 @@ public class UHCTeamUtil {
         }
     }
 
-    public static void removeOfflineMembers() {
-        TeamService teamService = UHC.get().getTeamService();
-
-        for (Team team : teamService.getTeams()) {
-            for (UUID uuid : team.getMembers()) {
-                if (Universe.get().getPlayer(uuid) == null) {
-                    changeTeam(uuid, null);
-                }
-            }
-        }
-    }
-
     public static void removeEmptyTeams() {
         TeamService teamService = UHC.get().getTeamService();
 

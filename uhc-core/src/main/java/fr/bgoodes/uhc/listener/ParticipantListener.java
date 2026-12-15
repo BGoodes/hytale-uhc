@@ -5,10 +5,14 @@ import com.hypixel.hytale.event.EventRegistry;
 import com.hypixel.hytale.math.vector.Transform;
 import com.hypixel.hytale.server.core.HytaleServer;
 import com.hypixel.hytale.server.core.Message;
+import com.hypixel.hytale.server.core.event.events.player.PlayerDisconnectEvent;
+import com.hypixel.hytale.server.core.event.events.player.PlayerSetupConnectEvent;
+import com.hypixel.hytale.server.core.event.events.player.PlayerSetupDisconnectEvent;
 import com.hypixel.hytale.server.core.modules.entity.component.TransformComponent;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.Universe;
 import com.hypixel.hytale.server.core.universe.world.World;
+import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import fr.bgoodes.uhc.UHC;
 import fr.bgoodes.uhc.event.ClockEvent;
 import fr.bgoodes.uhc.event.participant.ParticipantDeathEvent;
@@ -39,6 +43,9 @@ import java.util.UUID;
 public class ParticipantListener {
 
     public void register(EventRegistry eventRegistry) {
+        eventRegistry.register(EventPriority.LAST, PlayerSetupConnectEvent.class, this::applyPlayerSetupConnect);
+        eventRegistry.register(PlayerSetupDisconnectEvent.class, event -> markDisconnected(event.getUuid()));
+        eventRegistry.register(PlayerDisconnectEvent.class, event -> markDisconnected(event.getPlayerRef().getUuid()));
         eventRegistry.register(EventPriority.FIRST, ParticipantDeathEvent.class, this::checkDeath);
         eventRegistry.register(EventPriority.LAST, ParticipantDeathEvent.class, this::applyDeath);
         eventRegistry.register(ParticipantEliminatedEvent.class, this::onParticipantEliminated);
@@ -46,6 +53,21 @@ public class ParticipantListener {
         eventRegistry.register(EventPriority.LAST, ParticipantReviveEvent.class, this::applyRevive);
         eventRegistry.register(EventPriority.LAST, ParticipantSpawnEvent.class, this::applySpawn);
         eventRegistry.register(ClockEvent.class, _ -> onClock());
+    }
+
+    private void applyPlayerSetupConnect(PlayerSetupConnectEvent event) {
+        if (event.isCancelled()) {
+            return;
+        }
+
+        UUID uuid = event.getUuid();
+        PlayerService playerService = UHC.get().getPlayerService();
+
+        if (playerService.isParticipant(uuid)) {
+            playerService.removeDisconnected(uuid);
+        } else {
+            Universe.get().getPlayerStorage().save(uuid, EntityStore.REGISTRY.newHolder(), true);
+        }
     }
 
     private void checkDeath(ParticipantDeathEvent event) {
@@ -157,6 +179,14 @@ public class ParticipantListener {
                 kill(uuid);
             }
         });
+    }
+
+    private static void markDisconnected(UUID uuid) {
+        PlayerService playerService = UHC.get().getPlayerService();
+
+        if (playerService.isParticipant(uuid)) {
+            playerService.setDisconnected(uuid);
+        }
     }
 
     private void spawnRevived(PlayerRef playerRef, @Nullable Transform spawnPoint) {

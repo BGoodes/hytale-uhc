@@ -87,8 +87,6 @@ public class StartingState implements IGameState {
     }
 
     protected void assignTeams() {
-        UHCTeamUtil.removeOfflineMembers();
-
         if (UHCTeamUtil.isSolo()) {
             Universe.get().getPlayers().forEach(UHCTeamUtil::createSoloTeam);
         } else {
