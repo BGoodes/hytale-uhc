@@ -1,15 +1,19 @@
-package fr.bgoodes.uhc.listener.game;
+package fr.bgoodes.uhc.listener;
 
-import com.hypixel.hytale.event.EventPriority;
 import com.hypixel.hytale.component.Ref;
+import com.hypixel.hytale.event.EventPriority;
 import com.hypixel.hytale.event.EventRegistry;
 import com.hypixel.hytale.server.core.HytaleServer;
 import com.hypixel.hytale.server.core.event.events.player.PlayerReadyEvent;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import fr.bgoodes.uhc.UHC;
+import fr.bgoodes.uhc.event.game.GameStateChangedEvent;
+import fr.bgoodes.uhc.event.option.OptionChangedEvent;
 import fr.bgoodes.uhc.event.team.TeamChangeEvent;
 import fr.bgoodes.uhc.event.team.TeamChangedEvent;
+import fr.bgoodes.uhc.page.team.TeamPage;
+import fr.bgoodes.uhc.service.config.impl.game.GameConfig;
 import fr.bgoodes.uhc.service.team.Team;
 import fr.bgoodes.uhc.service.team.TeamService;
 import fr.bgoodes.uhc.util.UHCTeamUtil;
@@ -17,22 +21,28 @@ import fr.bgoodes.uhc.util.UHCTeamUtil;
 import java.util.Objects;
 import java.util.UUID;
 
-public class  TeamListener {
+public class TeamListener {
 
     public void register(EventRegistry eventRegistry) {
         eventRegistry.registerGlobal(PlayerReadyEvent.class, this::onPlayerReady);
         eventRegistry.register(EventPriority.FIRST, TeamChangeEvent.class, this::checkTeamChange);
         eventRegistry.register(EventPriority.LAST, TeamChangeEvent.class, this::applyTeamChange);
         eventRegistry.register(TeamChangedEvent.class, this::onTeamChanged);
+        eventRegistry.register(OptionChangedEvent.class, this::onOptionChanged);
+        eventRegistry.register(GameStateChangedEvent.class, _ -> TeamPage.refreshAll());
     }
 
     private void onPlayerReady(PlayerReadyEvent event) {
         Ref<EntityStore> ref = event.getPlayerRef();
         PlayerRef playerRef = ref.getStore().getComponent(ref, PlayerRef.getComponentType());
 
-        if (playerRef != null) {
-            UHCTeamUtil.updateNameColor(playerRef.getUuid());
+        if (playerRef == null) {
+            return;
         }
+
+        UUID viewer = playerRef.getUuid();
+        UHCTeamUtil.updateNameColor(viewer);
+        playerRef.getWorldMapTracker().setPlayerMapFilter(other -> !UHCTeamUtil.isVisibleOnMap(viewer, other.getUuid()));
     }
 
     private void checkTeamChange(TeamChangeEvent event) {
@@ -79,5 +89,16 @@ public class  TeamListener {
 
     private void onTeamChanged(TeamChangedEvent event) {
         UHCTeamUtil.updateNameColor(event.getUuid());
+        TeamPage.refreshAll();
+    }
+
+    private void onOptionChanged(OptionChangedEvent event) {
+        GameConfig config = UHC.get().getGameConfig();
+
+        if (event.getOption() == config.teamSize || event.getOption() == config.teamCount || event.getOption() == config.teamChoice) {
+            UHCTeamUtil.resetTeams();
+        }
+
+        TeamPage.refreshAll();
     }
 }

@@ -1,11 +1,14 @@
-package fr.bgoodes.uhc.listener.hytale;
+package fr.bgoodes.uhc.listener;
 
 import com.hypixel.hytale.event.EventPriority;
 import com.hypixel.hytale.event.EventRegistry;
 import com.hypixel.hytale.server.core.Message;
 import com.hypixel.hytale.server.core.event.events.player.PlayerChatEvent;
+import com.hypixel.hytale.server.core.modules.voice.VoiceModule;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import fr.bgoodes.uhc.UHC;
+import fr.bgoodes.uhc.event.option.OptionChangedEvent;
+import fr.bgoodes.uhc.service.config.impl.game.GameConfig;
 import fr.bgoodes.uhc.service.team.Team;
 import fr.bgoodes.uhc.util.UHCMessageUtil;
 
@@ -15,6 +18,7 @@ public class ChatListener {
 
     public void register(EventRegistry eventRegistry) {
         eventRegistry.registerAsyncGlobal(EventPriority.FIRST, PlayerChatEvent.class, future -> future.thenApply(this::checkChat));
+        eventRegistry.register(OptionChangedEvent.class, this::onOptionChanged);
     }
 
     private PlayerChatEvent checkChat(PlayerChatEvent event) {
@@ -42,5 +46,15 @@ public class ChatListener {
                 .insert(name)
                 .insert(Message.raw(" » ").color(Color.DARK_GRAY))
                 .insert(content);
+    }
+
+    private void onOptionChanged(OptionChangedEvent event) {
+        GameConfig config = UHC.get().getGameConfig();
+
+        if (event.getOption() == config.proximityChat) {
+            VoiceModule.get().setVoiceEnabled(config.proximityChat.get());
+        } else if (event.getOption() == config.proximityChatDistance) {
+            VoiceModule.get().setMaxHearingDistance(config.proximityChatDistance.get());
+        }
     }
 }

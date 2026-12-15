@@ -1,4 +1,4 @@
-package fr.bgoodes.uhc.listener.option;
+package fr.bgoodes.uhc.listener;
 
 import com.hypixel.hytale.event.EventPriority;
 import com.hypixel.hytale.event.EventRegistry;
@@ -11,7 +11,7 @@ import fr.bgoodes.uhc.service.config.model.Option;
 import fr.bgoodes.uhc.service.scenario.UHCScenario;
 import org.jetbrains.annotations.Nullable;
 
-public class ScenarioOptionListener {
+public class ScenarioListener {
 
     public void register(EventRegistry eventRegistry) {
         eventRegistry.register(EventPriority.FIRST, OptionChangeEvent.class, this::checkOptionChange);

@@ -1,4 +1,4 @@
-package fr.bgoodes.uhc.listener.hytale;
+package fr.bgoodes.uhc.listener;
 
 import com.hypixel.hytale.event.EventPriority;
 import com.hypixel.hytale.event.EventRegistry;
