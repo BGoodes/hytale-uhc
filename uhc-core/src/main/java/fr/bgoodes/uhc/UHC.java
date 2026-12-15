@@ -146,6 +146,7 @@ public class UHC extends JavaPlugin {
     @Override
     protected void start() {
         getPermissionService().initialize(getServerConfig());
+        getScenarioService().disableConflicts();
 
         VoiceModule.get().setVoiceEnabled(gameConfig.proximityChat.get());
         VoiceModule.get().setMaxHearingDistance(gameConfig.proximityChatDistance.get());

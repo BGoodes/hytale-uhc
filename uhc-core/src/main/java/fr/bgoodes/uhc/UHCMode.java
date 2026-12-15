@@ -8,6 +8,8 @@ import com.hypixel.hytale.server.core.universe.PlayerRef;
 import fr.bgoodes.uhc.util.UHCMessageUtil;
 import org.jetbrains.annotations.NotNull;
 
+import java.util.Set;
+
 public abstract class UHCMode extends JavaPlugin {
 
     private final String id;
@@ -24,8 +26,7 @@ public abstract class UHCMode extends JavaPlugin {
         setupMode();
     }
 
-    protected void setupMode() {
-    }
+    protected void setupMode() {}
 
     public final @NotNull String getId() {
         return id;
@@ -33,6 +34,10 @@ public abstract class UHCMode extends JavaPlugin {
 
     public final @NotNull Message getDisplayName() {
         return UHCMessageUtil.tr("%s.name".formatted(id));
+    }
+
+    public @NotNull Set<String> getIncompatibilities() {
+        return Set.of();
     }
 
     public abstract @NotNull CustomUIPage createHostPage(@NotNull PlayerRef playerRef);

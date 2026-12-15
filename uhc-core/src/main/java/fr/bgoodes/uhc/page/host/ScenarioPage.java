@@ -176,7 +176,7 @@ public class ScenarioPage extends InteractiveCustomUIPage<ScenarioPage.Data> {
 
         for (int i = 0; i < shown.size(); i++) {
             UHCScenario scenario = shown.get(i);
-            UHCScenario conflict = scenarioService.findConflict(scenario);
+            Message conflict = scenarioService.findConflict(scenario);
             boolean locked = !scenario.isEnabled() && conflict != null;
             boolean hasOptions = !options(scenario).isEmpty();
             String card = "#ScenarioGrid[" + i + "]";
@@ -285,13 +285,13 @@ public class ScenarioPage extends InteractiveCustomUIPage<ScenarioPage.Data> {
         }
     }
 
-    private static Message tooltip(UHCScenario scenario, @Nullable UHCScenario conflict) {
+    private static Message tooltip(UHCScenario scenario, @Nullable Message conflict) {
         if (conflict == null) {
             return scenario.getDescription();
         }
 
         return Message.join(scenario.getDescription(), Message.raw("\n\n"),
-                UHCMessageUtil.tr("uhc.page.scenario.incompatible").param("scenario", conflict.getDisplayName()));
+                UHCMessageUtil.tr("uhc.page.scenario.incompatible").param("scenario", conflict));
     }
 
     private static List<Option<?>> options(UHCScenario scenario) {

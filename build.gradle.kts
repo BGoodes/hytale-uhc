@@ -1,10 +1,10 @@
-val hytaleVersion = "0.8.1"
+val hytaleVersion = "0.8.2"
 
 subprojects {
     apply(plugin = "java")
 
     group = "fr.bgoodes.uhc"
-    version = "0.6.0"
+    version = "0.7.0"
 
     repositories {
         mavenCentral()

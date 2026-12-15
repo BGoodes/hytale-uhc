@@ -29,8 +29,7 @@ public abstract class UHCScenario extends JavaPlugin {
         setupScenario();
     }
 
-    protected void setupScenario() {
-    }
+    protected void setupScenario() {}
 
     public final @NotNull String getId() {
         return id;
