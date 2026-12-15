@@ -10,7 +10,7 @@ import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.Universe;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import fr.bgoodes.uhc.UHC;
-import fr.bgoodes.uhc.event.game.GameEndedEvent;
+import fr.bgoodes.uhc.event.game.GameEndEvent;
 import fr.bgoodes.uhc.event.team.TeamChangeEvent;
 import fr.bgoodes.uhc.service.PlayerService;
 import fr.bgoodes.uhc.service.config.impl.game.GameConfig;
@@ -82,8 +82,8 @@ public class UHCTeamUtil {
         }
 
         HytaleServer.get().getEventBus()
-                .dispatchFor(GameEndedEvent.class)
-                .dispatch(new GameEndedEvent(aliveTeams.isEmpty() ? null : aliveTeams.getFirst()));
+                .dispatchFor(GameEndEvent.class)
+                .dispatch(new GameEndEvent(aliveTeams.isEmpty() ? null : aliveTeams.getFirst()));
     }
 
     public static boolean isVisibleOnMap(@NotNull UUID viewer, @NotNull UUID other) {

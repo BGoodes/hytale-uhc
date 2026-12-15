@@ -16,38 +16,38 @@ import fr.bgoodes.uhc.util.UHCTitleUtil;
 public class GameListener {
 
     public void register(EventRegistry eventRegistry) {
-        eventRegistry.register(EventPriority.LATE, GameStartedEvent.class, this::onGameStarted);
-        eventRegistry.register(EventPriority.LATE, InvincibilityEndedEvent.class, this::onInvincibilityEnded);
-        eventRegistry.register(EventPriority.LATE, PvpEnabledEvent.class, this::onPvpEnabled);
-        eventRegistry.register(EventPriority.LATE, BorderShrinkEvent.class, this::onBorderShrink);
-        eventRegistry.register(EventPriority.LATE, BorderShrunkEvent.class, this::onBorderShrunk);
-        eventRegistry.register(EventPriority.LATE, GameEndedEvent.class, this::onGameEnded);
+        eventRegistry.register(EventPriority.LAST, GameStartedEvent.class, this::applyGameStarted);
+        eventRegistry.register(EventPriority.LAST, InvincibilityEndEvent.class, this::applyInvincibilityEnd);
+        eventRegistry.register(EventPriority.LAST, PvpEnableEvent.class, this::applyPvpEnable);
+        eventRegistry.register(EventPriority.LAST, BorderShrinkEvent.class, this::applyBorderShrink);
+        eventRegistry.register(EventPriority.LAST, BorderShrunkEvent.class, this::applyBorderShrunk);
+        eventRegistry.register(EventPriority.LAST, GameEndEvent.class, this::applyGameEnd);
     }
 
-    private void onGameStarted(GameStartedEvent event) {
+    private void applyGameStarted(GameStartedEvent event) {
         announce(event);
     }
 
-    private void onInvincibilityEnded(InvincibilityEndedEvent event) {
+    private void applyInvincibilityEnd(InvincibilityEndEvent event) {
         UHC.get().getFlagService().setEnabled(UHCFlag.DAMAGE, true);
         announce(event);
     }
 
-    private void onPvpEnabled(PvpEnabledEvent event) {
+    private void applyPvpEnable(PvpEnableEvent event) {
         UHC.get().getFlagService().setEnabled(UHCFlag.PVP, true);
         announce(event);
     }
 
-    private void onBorderShrink(BorderShrinkEvent event) {
+    private void applyBorderShrink(BorderShrinkEvent event) {
         UHC.get().getWorldBorderService().shrinkTo(event.getTargetRadius(), event.getSpeed());
         announce(event);
     }
 
-    private void onBorderShrunk(BorderShrunkEvent event) {
+    private void applyBorderShrunk(BorderShrunkEvent event) {
         announce(event);
     }
 
-    private void onGameEnded(GameEndedEvent event) {
+    private void applyGameEnd(GameEndEvent event) {
         if (event.isCancelled()) {
             return;
         }

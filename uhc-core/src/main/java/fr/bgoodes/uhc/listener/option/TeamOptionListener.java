@@ -9,10 +9,10 @@ import fr.bgoodes.uhc.util.UHCTeamUtil;
 public class TeamOptionListener {
 
     public void register(EventRegistry eventRegistry) {
-        eventRegistry.register(OptionChangedEvent.class, this::onChanged);
+        eventRegistry.register(OptionChangedEvent.class, this::onOptionChanged);
     }
 
-    private void onChanged(OptionChangedEvent event) {
+    private void onOptionChanged(OptionChangedEvent event) {
         GameConfig config = UHC.get().getGameConfig();
 
         if (event.getOption() == config.teamSize || event.getOption() == config.teamCount || event.getOption() == config.teamChoice) {

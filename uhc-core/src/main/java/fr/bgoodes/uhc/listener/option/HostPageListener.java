@@ -2,7 +2,6 @@ package fr.bgoodes.uhc.listener.option;
 
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
-import com.hypixel.hytale.event.EventPriority;
 import com.hypixel.hytale.event.EventRegistry;
 import com.hypixel.hytale.server.core.entity.entities.Player;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
@@ -16,10 +15,10 @@ import fr.bgoodes.uhc.service.config.model.Option;
 public class HostPageListener {
 
     public void register(EventRegistry eventRegistry) {
-        eventRegistry.register(EventPriority.LAST, OptionChangedEvent.class, this::onChanged);
+        eventRegistry.register(OptionChangedEvent.class, this::onOptionChanged);
     }
 
-    private void onChanged(OptionChangedEvent event) {
+    private void onOptionChanged(OptionChangedEvent event) {
         PlayerRef source = event.getSource();
 
         for (PlayerRef playerRef : Universe.get().getPlayers()) {

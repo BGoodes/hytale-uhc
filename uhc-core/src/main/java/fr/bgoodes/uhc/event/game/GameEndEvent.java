@@ -10,13 +10,13 @@ import org.jetbrains.annotations.Nullable;
 
 import java.awt.Color;
 
-public class GameEndedEvent extends AnnouncementEvent implements ICancellable {
+public class GameEndEvent extends AnnouncementEvent implements ICancellable {
 
     private final @Nullable Team winner;
 
     private boolean cancelled;
 
-    public GameEndedEvent(@Nullable Team winner) {
+    public GameEndEvent(@Nullable Team winner) {
         super(
                 defaultMessage(winner),
                 new Title(UHCMessageUtil.tr("uhc.game.end.title"), defaultMessage(winner), 6)

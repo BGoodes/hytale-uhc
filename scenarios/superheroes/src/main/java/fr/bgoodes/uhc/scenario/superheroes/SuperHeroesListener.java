@@ -1,6 +1,5 @@
 package fr.bgoodes.uhc.scenario.superheroes;
 
-import com.hypixel.hytale.event.EventPriority;
 import com.hypixel.hytale.event.EventRegistry;
 import com.hypixel.hytale.server.core.HytaleServer;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
@@ -25,7 +24,7 @@ class SuperHeroesListener {
     }
 
     void register(EventRegistry eventRegistry) {
-        eventRegistry.register(EventPriority.LAST, GameStartedEvent.class, _ -> onGameStarted());
+        eventRegistry.register(GameStartedEvent.class, _ -> onGameStarted());
     }
 
     private void onGameStarted() {

@@ -10,10 +10,10 @@ import fr.bgoodes.uhc.service.config.impl.game.GameConfig;
 public class BorderOptionListener {
 
     public void register(EventRegistry eventRegistry) {
-        eventRegistry.register(EventPriority.LATE, OptionChangeEvent.class, this::onChange);
+        eventRegistry.register(EventPriority.FIRST, OptionChangeEvent.class, this::checkOptionChange);
     }
 
-    private void onChange(OptionChangeEvent event) {
+    private void checkOptionChange(OptionChangeEvent event) {
         if (event.isCancelled()) {
             return;
         }

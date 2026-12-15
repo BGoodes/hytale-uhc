@@ -8,6 +8,7 @@ import com.hypixel.hytale.server.core.universe.PlayerRef;
 import fr.bgoodes.uhc.UHC;
 import fr.bgoodes.uhc.event.participant.ParticipantDeathEvent;
 import fr.bgoodes.uhc.event.participant.ParticipantEliminatedEvent;
+import fr.bgoodes.uhc.event.participant.ParticipantSpawnEvent;
 import fr.bgoodes.uhc.event.team.TeamEliminatedEvent;
 import fr.bgoodes.uhc.service.config.impl.game.KitSlot;
 import fr.bgoodes.uhc.service.team.Team;
@@ -15,6 +16,7 @@ import fr.bgoodes.uhc.util.UHCMessageUtil;
 import fr.bgoodes.uhc.util.UHCPlayerUtil;
 import fr.bgoodes.uhc.util.UHCSoundUtil;
 import fr.bgoodes.uhc.util.UHCTeamUtil;
+import fr.bgoodes.uhc.util.UHCTeleportUtil;
 
 import java.util.List;
 import java.util.UUID;
@@ -22,18 +24,19 @@ import java.util.UUID;
 public class ParticipantListener {
 
     public void register(EventRegistry eventRegistry) {
-        eventRegistry.register(EventPriority.FIRST, ParticipantDeathEvent.class, this::addDeathItems);
-        eventRegistry.register(EventPriority.LATE, ParticipantDeathEvent.class, this::onDeath);
-        eventRegistry.register(EventPriority.LATE, ParticipantEliminatedEvent.class, this::onEliminated);
+        eventRegistry.register(EventPriority.FIRST, ParticipantDeathEvent.class, this::checkDeath);
+        eventRegistry.register(EventPriority.LAST, ParticipantDeathEvent.class, this::applyDeath);
+        eventRegistry.register(ParticipantEliminatedEvent.class, this::onParticipantEliminated);
+        eventRegistry.register(EventPriority.LAST, ParticipantSpawnEvent.class, this::applySpawn);
     }
 
-    private void addDeathItems(ParticipantDeathEvent event) {
+    private void checkDeath(ParticipantDeathEvent event) {
         for (KitSlot slot : UHC.get().getGameConfig().deathItems.get()) {
             event.getItems().add(slot.item());
         }
     }
 
-    private void onDeath(ParticipantDeathEvent event) {
+    private void applyDeath(ParticipantDeathEvent event) {
         if (event.isCancelled()) {
             return;
         }
@@ -69,7 +72,11 @@ public class ParticipantListener {
         }
     }
 
-    private void onEliminated(ParticipantEliminatedEvent event) {
+    private void applySpawn(ParticipantSpawnEvent event) {
+        UHCTeleportUtil.teleport(event.getPlayerRef(), event.getWorld(), event.getSpawnPoint());
+    }
+
+    private void onParticipantEliminated(ParticipantEliminatedEvent event) {
         UHC.get().getPermissionService().addSpectator(event.getUuid());
 
         Team team = UHC.get().getTeamService().getPlayerTeam(event.getUuid());

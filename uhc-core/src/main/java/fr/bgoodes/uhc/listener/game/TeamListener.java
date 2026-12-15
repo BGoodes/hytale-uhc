@@ -17,16 +17,25 @@ import fr.bgoodes.uhc.util.UHCTeamUtil;
 import java.util.Objects;
 import java.util.UUID;
 
-public class TeamListener {
+public class  TeamListener {
 
     public void register(EventRegistry eventRegistry) {
-        eventRegistry.register(EventPriority.EARLY, TeamChangeEvent.class, this::onCheck);
-        eventRegistry.register(EventPriority.LATE, TeamChangeEvent.class, this::onApply);
-        eventRegistry.register(TeamChangedEvent.class, this::onChanged);
         eventRegistry.registerGlobal(PlayerReadyEvent.class, this::onPlayerReady);
+        eventRegistry.register(EventPriority.FIRST, TeamChangeEvent.class, this::checkTeamChange);
+        eventRegistry.register(EventPriority.LAST, TeamChangeEvent.class, this::applyTeamChange);
+        eventRegistry.register(TeamChangedEvent.class, this::onTeamChanged);
     }
 
-    private void onCheck(TeamChangeEvent event) {
+    private void onPlayerReady(PlayerReadyEvent event) {
+        Ref<EntityStore> ref = event.getPlayerRef();
+        PlayerRef playerRef = ref.getStore().getComponent(ref, PlayerRef.getComponentType());
+
+        if (playerRef != null) {
+            UHCTeamUtil.updateNameColor(playerRef.getUuid());
+        }
+    }
+
+    private void checkTeamChange(TeamChangeEvent event) {
         String toId = event.getToId();
 
         if (Objects.equals(toId, event.getFromId())) {
@@ -45,7 +54,7 @@ public class TeamListener {
         }
     }
 
-    private void onApply(TeamChangeEvent event) {
+    private void applyTeamChange(TeamChangeEvent event) {
         if (event.isCancelled()) {
             return;
         }
@@ -68,16 +77,7 @@ public class TeamListener {
         UHCTeamUtil.checkVictory();
     }
 
-    private void onChanged(TeamChangedEvent event) {
+    private void onTeamChanged(TeamChangedEvent event) {
         UHCTeamUtil.updateNameColor(event.getUuid());
-    }
-
-    private void onPlayerReady(PlayerReadyEvent event) {
-        Ref<EntityStore> ref = event.getPlayerRef();
-        PlayerRef playerRef = ref.getStore().getComponent(ref, PlayerRef.getComponentType());
-
-        if (playerRef != null) {
-            UHCTeamUtil.updateNameColor(playerRef.getUuid());
-        }
     }
 }

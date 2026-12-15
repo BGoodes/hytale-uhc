@@ -1,7 +1,6 @@
 package fr.bgoodes.uhc.listener.hytale;
 
 import com.hypixel.hytale.component.Ref;
-import com.hypixel.hytale.event.EventPriority;
 import com.hypixel.hytale.event.EventRegistry;
 import com.hypixel.hytale.server.core.event.events.player.PlayerDisconnectEvent;
 import com.hypixel.hytale.server.core.event.events.player.PlayerReadyEvent;
@@ -22,8 +21,8 @@ public class HudListener {
     public void register(EventRegistry eventRegistry) {
         eventRegistry.registerGlobal(PlayerReadyEvent.class, this::onPlayerReady);
         eventRegistry.register(PlayerDisconnectEvent.class, this::onPlayerDisconnect);
-        eventRegistry.register(EventPriority.LATE, GameStateChangedEvent.class, this::onGameStateChanged);
-        eventRegistry.register(EventPriority.LATE, ClockEvent.class, _ -> UHC.get().getHudService().refreshAll());
+        eventRegistry.register(GameStateChangedEvent.class, this::onGameStateChanged);
+        eventRegistry.register(ClockEvent.class, _ -> UHC.get().getHudService().refreshAll());
     }
 
     private void onPlayerReady(PlayerReadyEvent event) {

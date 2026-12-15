@@ -17,21 +17,24 @@ import fr.bgoodes.uhc.util.UHCModifierUtil;
 public class ModifierListener {
 
     public void register(EventRegistry eventRegistry) {
-        eventRegistry.register(EventPriority.LATE, ModifierChangeEvent.class, this::onApply);
-        eventRegistry.register(ModifierChangedEvent.class, this::onChanged);
+        eventRegistry.register(EventPriority.FIRST, ModifierChangeEvent.class, this::checkModifierChange);
+        eventRegistry.register(EventPriority.LAST, ModifierChangeEvent.class, this::applyModifierChange);
+        eventRegistry.register(ModifierChangedEvent.class, this::onModifierChanged);
         eventRegistry.registerGlobal(PlayerReadyEvent.class, this::onPlayerReady);
     }
 
-    private void onApply(ModifierChangeEvent event) {
+    private void checkModifierChange(ModifierChangeEvent event) {
+        if (UHC.get().getModifierService().getValue(event.getPlayer(), event.getStat(), event.getSource()) == event.getValue()) {
+            event.setCancelled(true);
+        }
+    }
+
+    private void applyModifierChange(ModifierChangeEvent event) {
         if (event.isCancelled()) {
             return;
         }
 
         ModifierService modifierService = UHC.get().getModifierService();
-
-        if (modifierService.getValue(event.getPlayer(), event.getStat(), event.getSource()) == event.getValue()) {
-            return;
-        }
 
         if (event.getValue() == 0) {
             modifierService.removeValue(event.getPlayer(), event.getStat(), event.getSource());
@@ -44,7 +47,7 @@ public class ModifierListener {
                 .dispatch(new ModifierChangedEvent(event.getPlayer(), event.getStat()));
     }
 
-    private void onChanged(ModifierChangedEvent event) {
+    private void onModifierChanged(ModifierChangedEvent event) {
         PlayerRef playerRef = Universe.get().getPlayer(event.getPlayer());
 
         if (playerRef != null) {

@@ -34,11 +34,9 @@ public class SpawnService {
     }
 
     public void spawn(@NotNull PlayerRef playerRef, @NotNull World world, @NotNull Transform location) {
-        ParticipantSpawnEvent event = HytaleServer.get().getEventBus()
+        HytaleServer.get().getEventBus()
                 .dispatchFor(ParticipantSpawnEvent.class)
-                .dispatch(new ParticipantSpawnEvent(playerRef, location));
-
-        UHCTeleportUtil.teleport(playerRef, world, event.getSpawnPoint());
+                .dispatch(new ParticipantSpawnEvent(playerRef, world, location));
     }
 
     public @NotNull CompletableFuture<Void> spawnRandom(@NotNull PlayerRef playerRef, @NotNull World world, int radius) {

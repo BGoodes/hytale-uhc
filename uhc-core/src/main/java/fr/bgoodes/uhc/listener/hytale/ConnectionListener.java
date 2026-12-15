@@ -1,6 +1,7 @@
 package fr.bgoodes.uhc.listener.hytale;
 
 import com.hypixel.hytale.component.Ref;
+import com.hypixel.hytale.event.EventPriority;
 import com.hypixel.hytale.event.EventRegistry;
 import com.hypixel.hytale.server.core.Message;
 import com.hypixel.hytale.server.core.event.events.player.AddPlayerToWorldEvent;
@@ -31,14 +32,14 @@ public class ConnectionListener {
     private static final String DENIED_HOST_KEY = "uhc.connection.denied.host";
 
     public void register(EventRegistry eventRegistry) {
-        eventRegistry.register(PlayerSetupConnectEvent.class, this::onPlayerSetupConnect);
+        eventRegistry.register(EventPriority.FIRST, PlayerSetupConnectEvent.class, this::checkPlayerSetupConnect);
+        eventRegistry.registerGlobal(EventPriority.FIRST, AddPlayerToWorldEvent.class, this::checkAddPlayerToWorld);
         eventRegistry.registerGlobal(PlayerReadyEvent.class, this::onPlayerReady);
+        eventRegistry.registerGlobal(EventPriority.FIRST, RemovedPlayerFromWorldEvent.class, this::checkRemovedPlayerFromWorld);
         eventRegistry.register(PlayerDisconnectEvent.class, this::onPlayerDisconnect);
-        eventRegistry.registerGlobal(AddPlayerToWorldEvent.class, this::onAddPlayerToWorld);
-        eventRegistry.registerGlobal(RemovedPlayerFromWorldEvent.class, this::onRemovedPlayerFromWorld);
     }
 
-    private void onPlayerSetupConnect(PlayerSetupConnectEvent event) {
+    private void checkPlayerSetupConnect(PlayerSetupConnectEvent event) {
         if (event.isCancelled()) {
             return;
         }
@@ -60,6 +61,10 @@ public class ConnectionListener {
         if (!UHC.get().getPlayerService().isParticipant(event.getUuid())) {
             Universe.get().getPlayerStorage().save(event.getUuid(), EntityStore.REGISTRY.newHolder(), true);
         }
+    }
+
+    private void checkAddPlayerToWorld(AddPlayerToWorldEvent event) {
+        event.setBroadcastJoinMessage(false);
     }
 
     private void onPlayerReady(PlayerReadyEvent event) {
@@ -95,6 +100,10 @@ public class ConnectionListener {
         }
     }
 
+    private void checkRemovedPlayerFromWorld(RemovedPlayerFromWorldEvent event) {
+        event.setBroadcastLeaveMessage(false);
+    }
+
     private void onPlayerDisconnect(PlayerDisconnectEvent event) {
         UHCMessageUtil.broadcast(connectionMessage("-", UHCMessageUtil.ERROR_COLOR, event.getPlayerRef()), false);
 
@@ -102,14 +111,6 @@ public class ConnectionListener {
         if (UHC.get().getPlayerService().isParticipant(uuid)) {
             UHC.get().getPlayerService().setDisconnected(uuid);
         }
-    }
-
-    private void onAddPlayerToWorld(AddPlayerToWorldEvent event) {
-        event.setBroadcastJoinMessage(false);
-    }
-
-    private void onRemovedPlayerFromWorld(RemovedPlayerFromWorldEvent event) {
-        event.setBroadcastLeaveMessage(false);
     }
 
     private static Message connectionMessage(String symbol, Color color, PlayerRef playerRef) {

@@ -20,11 +20,11 @@ import java.util.UUID;
 public class ReviveListener {
 
     public void register(EventRegistry eventRegistry) {
-        eventRegistry.register(EventPriority.EARLY, ParticipantReviveEvent.class, this::onCheck);
-        eventRegistry.register(EventPriority.LATE, ParticipantReviveEvent.class, this::onApply);
+        eventRegistry.register(EventPriority.FIRST, ParticipantReviveEvent.class, this::checkRevive);
+        eventRegistry.register(EventPriority.LAST, ParticipantReviveEvent.class, this::applyRevive);
     }
 
-    private void onCheck(ParticipantReviveEvent event) {
+    private void checkRevive(ParticipantReviveEvent event) {
         FlagService flagService = UHC.get().getFlagService();
         UUID uuid = event.getPlayerRef().getUuid();
 
@@ -37,7 +37,7 @@ public class ReviveListener {
         }
     }
 
-    private void onApply(ParticipantReviveEvent event) {
+    private void applyRevive(ParticipantReviveEvent event) {
         if (event.isCancelled()) {
             return;
         }

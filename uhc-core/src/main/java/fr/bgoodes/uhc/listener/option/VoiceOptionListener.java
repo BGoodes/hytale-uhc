@@ -9,10 +9,10 @@ import fr.bgoodes.uhc.service.config.impl.game.GameConfig;
 public class VoiceOptionListener {
 
     public void register(EventRegistry eventRegistry) {
-        eventRegistry.register(OptionChangedEvent.class, this::onChanged);
+        eventRegistry.register(OptionChangedEvent.class, this::onOptionChanged);
     }
 
-    private void onChanged(OptionChangedEvent event) {
+    private void onOptionChanged(OptionChangedEvent event) {
         GameConfig config = UHC.get().getGameConfig();
 
         if (event.getOption() == config.proximityChat) {

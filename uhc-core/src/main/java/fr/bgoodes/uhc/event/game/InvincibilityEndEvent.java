@@ -4,9 +4,9 @@ import fr.bgoodes.uhc.event.AnnouncementEvent;
 import fr.bgoodes.uhc.service.hud.model.Title;
 import fr.bgoodes.uhc.util.UHCMessageUtil;
 
-public class InvincibilityEndedEvent extends AnnouncementEvent {
+public class InvincibilityEndEvent extends AnnouncementEvent {
 
-    public InvincibilityEndedEvent() {
+    public InvincibilityEndEvent() {
         super(
                 UHCMessageUtil.tr("uhc.game.invincibility.chat"),
                 new Title(UHCMessageUtil.tr("uhc.game.invincibility.title"))

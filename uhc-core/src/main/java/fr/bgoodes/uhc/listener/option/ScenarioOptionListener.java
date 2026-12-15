@@ -14,11 +14,11 @@ import org.jetbrains.annotations.Nullable;
 public class ScenarioOptionListener {
 
     public void register(EventRegistry eventRegistry) {
-        eventRegistry.register(EventPriority.EARLY, OptionChangeEvent.class, this::onCheck);
-        eventRegistry.register(OptionChangedEvent.class, this::onChanged);
+        eventRegistry.register(EventPriority.FIRST, OptionChangeEvent.class, this::checkOptionChange);
+        eventRegistry.register(OptionChangedEvent.class, this::onOptionChanged);
     }
 
-    private void onCheck(OptionChangeEvent event) {
+    private void checkOptionChange(OptionChangeEvent event) {
         UHCScenario scenario = findScenario(event.getOption());
 
         if (scenario != null
@@ -28,7 +28,7 @@ public class ScenarioOptionListener {
         }
     }
 
-    private void onChanged(OptionChangedEvent event) {
+    private void onOptionChanged(OptionChangedEvent event) {
         UHCScenario scenario = findScenario(event.getOption());
 
         if (scenario == null || event.getOldValue().equals(scenario.isEnabled())) {

@@ -8,8 +8,8 @@ import com.hypixel.hytale.server.core.universe.world.World;
 import fr.bgoodes.uhc.UHC;
 import fr.bgoodes.uhc.event.game.BorderShrinkEvent;
 import fr.bgoodes.uhc.event.game.GameStartedEvent;
-import fr.bgoodes.uhc.event.game.InvincibilityEndedEvent;
-import fr.bgoodes.uhc.event.game.PvpEnabledEvent;
+import fr.bgoodes.uhc.event.game.InvincibilityEndEvent;
+import fr.bgoodes.uhc.event.game.PvpEnableEvent;
 import fr.bgoodes.uhc.service.config.impl.game.BorderPhase;
 import fr.bgoodes.uhc.service.config.impl.game.GameConfig;
 import fr.bgoodes.uhc.service.flag.impl.UHCFlag;
@@ -96,11 +96,11 @@ public class PlayingState implements IGameState {
         IEventBus eventBus = HytaleServer.get().getEventBus();
 
         if (time == config.invincibilityTime.get()) {
-            eventBus.dispatchFor(InvincibilityEndedEvent.class).dispatch(new InvincibilityEndedEvent());
+            eventBus.dispatchFor(InvincibilityEndEvent.class).dispatch(new InvincibilityEndEvent());
         }
 
         if (time == config.pvpTime.get()) {
-            eventBus.dispatchFor(PvpEnabledEvent.class).dispatch(new PvpEnabledEvent());
+            eventBus.dispatchFor(PvpEnableEvent.class).dispatch(new PvpEnableEvent());
         }
 
         for (BorderPhase phase : config.borderPhases.get()) {

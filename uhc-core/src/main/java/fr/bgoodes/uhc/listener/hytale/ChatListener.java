@@ -1,5 +1,6 @@
 package fr.bgoodes.uhc.listener.hytale;
 
+import com.hypixel.hytale.event.EventPriority;
 import com.hypixel.hytale.event.EventRegistry;
 import com.hypixel.hytale.server.core.Message;
 import com.hypixel.hytale.server.core.event.events.player.PlayerChatEvent;
@@ -13,10 +14,10 @@ import java.awt.Color;
 public class ChatListener {
 
     public void register(EventRegistry eventRegistry) {
-        eventRegistry.registerAsyncGlobal(PlayerChatEvent.class, future -> future.thenApply(this::onChat));
+        eventRegistry.registerAsyncGlobal(EventPriority.FIRST, PlayerChatEvent.class, future -> future.thenApply(this::checkChat));
     }
 
-    private PlayerChatEvent onChat(PlayerChatEvent event) {
+    private PlayerChatEvent checkChat(PlayerChatEvent event) {
         PlayerRef sender = event.getSender();
 
         if (!UHC.get().getGameConfig().chat.get()) {

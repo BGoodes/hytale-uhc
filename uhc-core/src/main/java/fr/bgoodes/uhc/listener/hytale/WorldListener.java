@@ -1,5 +1,6 @@
 package fr.bgoodes.uhc.listener.hytale;
 
+import com.hypixel.hytale.event.EventPriority;
 import com.hypixel.hytale.event.EventRegistry;
 import com.hypixel.hytale.math.shape.Box;
 import com.hypixel.hytale.server.core.HytaleServer;
@@ -22,11 +23,11 @@ public class WorldListener {
     private static final String GAMEPLAY_CONFIG = "UHC";
 
     public void register(EventRegistry eventRegistry) {
-        eventRegistry.registerGlobal(RemoveWorldEvent.class, this::onRemoveWorld);
+        eventRegistry.registerGlobal(EventPriority.FIRST, RemoveWorldEvent.class, this::checkRemoveWorld);
         eventRegistry.register(AllWorldsLoadedEvent.class, this::onAllWorldsLoaded);
     }
 
-    private void onRemoveWorld(RemoveWorldEvent event) {
+    private void checkRemoveWorld(RemoveWorldEvent event) {
         if (UHC.get().getWorldService().isUHCWorld(event.getWorld())) {
             event.setCancelled(true);
         }

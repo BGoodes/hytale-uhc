@@ -12,17 +12,17 @@ import fr.bgoodes.uhc.service.flag.impl.UHCFlag;
 public class OptionListener {
 
     public void register(EventRegistry eventRegistry) {
-        eventRegistry.register(EventPriority.EARLY, OptionChangeEvent.class, this::onCheck);
-        eventRegistry.register(EventPriority.LATE, OptionChangeEvent.class, this::onApply);
+        eventRegistry.register(EventPriority.FIRST, OptionChangeEvent.class, this::checkOptionChange);
+        eventRegistry.register(EventPriority.LAST, OptionChangeEvent.class, this::applyOptionChange);
     }
 
-    private void onCheck(OptionChangeEvent event) {
+    private void checkOptionChange(OptionChangeEvent event) {
         if (!UHC.get().getFlagService().isEnabled(UHCFlag.CONFIG) || !unchecked(event.getOption()).isValid(event.getNewValue())) {
             event.setCancelled(true);
         }
     }
 
-    private void onApply(OptionChangeEvent event) {
+    private void applyOptionChange(OptionChangeEvent event) {
         if (event.isCancelled()) {
             return;
         }
