@@ -31,14 +31,14 @@ public class ChatListener {
 
     private Message format(PlayerRef sender, String content) {
         Team team = UHC.get().getTeamService().getPlayerTeam(sender.getUuid());
-        Message message = Message.empty();
+        Message name = Message.raw(sender.getUsername());
 
         if (team != null && team.getColor() != null) {
-            message.insert(Message.raw("• ").color(team.getColor()));
+            name.color(team.getColor());
         }
 
-        return message
-                .insert(Message.raw(sender.getUsername()))
+        return Message.empty()
+                .insert(name)
                 .insert(Message.raw(" » ").color(Color.DARK_GRAY))
                 .insert(content);
     }

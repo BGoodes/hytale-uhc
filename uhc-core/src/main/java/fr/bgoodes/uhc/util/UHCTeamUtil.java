@@ -1,11 +1,17 @@
 package fr.bgoodes.uhc.util;
 
+import com.hypixel.hytale.component.Ref;
+import com.hypixel.hytale.component.Store;
+import com.hypixel.hytale.protocol.Color;
 import com.hypixel.hytale.server.core.HytaleServer;
 import com.hypixel.hytale.server.core.Message;
+import com.hypixel.hytale.server.core.entity.nameplate.Nameplate;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.Universe;
+import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import fr.bgoodes.uhc.UHC;
 import fr.bgoodes.uhc.event.game.GameEndedEvent;
+import fr.bgoodes.uhc.event.team.TeamChangeEvent;
 import fr.bgoodes.uhc.service.PlayerService;
 import fr.bgoodes.uhc.service.config.impl.game.GameConfig;
 import fr.bgoodes.uhc.service.flag.FlagService;
@@ -15,6 +21,7 @@ import fr.bgoodes.uhc.service.team.Team;
 import fr.bgoodes.uhc.service.team.TeamColor;
 import fr.bgoodes.uhc.service.team.TeamService;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -31,6 +38,7 @@ public class UHCTeamUtil {
         GameConfig config = UHC.get().getGameConfig();
 
         for (Team team : teamService.getTeams()) {
+            team.getMembers().forEach(uuid -> changeTeam(uuid, null));
             teamService.removeTeam(team.getId());
         }
 
@@ -44,6 +52,12 @@ public class UHCTeamUtil {
         for (int i = 0; i < count; i++) {
             teamService.createTeam(colors[i].getId(), colors[i].getName(), colors[i].getColor(), config.teamSize.get());
         }
+    }
+
+    public static @NotNull TeamChangeEvent changeTeam(@NotNull UUID uuid, @Nullable String teamId) {
+        return HytaleServer.get().getEventBus()
+                .dispatchFor(TeamChangeEvent.class)
+                .dispatch(new TeamChangeEvent(uuid, teamId));
     }
 
     public static boolean isSolo() {
@@ -89,6 +103,30 @@ public class UHCTeamUtil {
         return UHC.get().getGameConfig().teammatesOnMap.get() && viewerTeam == teamService.getPlayerTeam(other);
     }
 
+    public static void updateNameColor(@NotNull UUID uuid) {
+        PlayerRef playerRef = Universe.get().getPlayer(uuid);
+        Ref<EntityStore> ref = playerRef != null ? playerRef.getReference() : null;
+
+        if (ref == null || !ref.isValid()) {
+            return;
+        }
+
+        Store<EntityStore> store = ref.getStore();
+
+        store.getExternalData().getWorld().execute(() -> {
+            Nameplate nameplate = ref.isValid() ? store.getComponent(ref, Nameplate.getComponentType()) : null;
+
+            if (nameplate == null) {
+                return;
+            }
+
+            Team team = UHC.get().getTeamService().getPlayerTeam(uuid);
+            var color = team != null ? team.getColor() : null;
+
+            nameplate.setColor(color != null ? new Color((byte) color.getRed(), (byte) color.getGreen(), (byte) color.getBlue()) : null);
+        });
+    }
+
     public static void createSoloTeam(@NotNull PlayerRef playerRef) {
         TeamService teamService = UHC.get().getTeamService();
         String teamId = playerRef.getUuid().toString();
@@ -98,7 +136,7 @@ public class UHCTeamUtil {
         }
 
         teamService.createTeam(teamId, Message.raw(playerRef.getUsername()), null, 1);
-        teamService.addPlayer(teamId, playerRef.getUuid());
+        changeTeam(playerRef.getUuid(), teamId);
     }
 
     public static void fillTeams() {
@@ -124,7 +162,7 @@ public class UHCTeamUtil {
                 return;
             }
 
-            teamService.addPlayer(smallest.getId(), playerRef.getUuid());
+            changeTeam(playerRef.getUuid(), smallest.getId());
         }
     }
 
@@ -134,7 +172,7 @@ public class UHCTeamUtil {
         for (Team team : teamService.getTeams()) {
             for (UUID uuid : team.getMembers()) {
                 if (Universe.get().getPlayer(uuid) == null) {
-                    teamService.removePlayer(uuid);
+                    changeTeam(uuid, null);
                 }
             }
         }

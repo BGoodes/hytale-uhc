@@ -1,20 +1,29 @@
 package fr.bgoodes.uhc.listener.game;
 
 import com.hypixel.hytale.event.EventPriority;
+import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.event.EventRegistry;
+import com.hypixel.hytale.server.core.HytaleServer;
+import com.hypixel.hytale.server.core.event.events.player.PlayerReadyEvent;
+import com.hypixel.hytale.server.core.universe.PlayerRef;
+import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import fr.bgoodes.uhc.UHC;
 import fr.bgoodes.uhc.event.team.TeamChangeEvent;
+import fr.bgoodes.uhc.event.team.TeamChangedEvent;
 import fr.bgoodes.uhc.service.team.Team;
 import fr.bgoodes.uhc.service.team.TeamService;
 import fr.bgoodes.uhc.util.UHCTeamUtil;
 
 import java.util.Objects;
+import java.util.UUID;
 
 public class TeamListener {
 
     public void register(EventRegistry eventRegistry) {
         eventRegistry.register(EventPriority.EARLY, TeamChangeEvent.class, this::onCheck);
         eventRegistry.register(EventPriority.LATE, TeamChangeEvent.class, this::onApply);
+        eventRegistry.register(TeamChangedEvent.class, this::onChanged);
+        eventRegistry.registerGlobal(PlayerReadyEvent.class, this::onPlayerReady);
     }
 
     private void onCheck(TeamChangeEvent event) {
@@ -42,14 +51,33 @@ public class TeamListener {
         }
 
         TeamService teamService = UHC.get().getTeamService();
+        UUID uuid = event.getUuid();
         String toId = event.getToId();
+        Team from = teamService.getPlayerTeam(uuid);
 
         if (toId == null) {
-            teamService.removePlayer(event.getUuid());
+            teamService.removePlayer(uuid);
         } else {
-            teamService.addPlayer(toId, event.getUuid());
+            teamService.addPlayer(toId, uuid);
         }
 
+        HytaleServer.get().getEventBus()
+                .dispatchFor(TeamChangedEvent.class)
+                .dispatch(new TeamChangedEvent(uuid, from, teamService.getPlayerTeam(uuid)));
+
         UHCTeamUtil.checkVictory();
+    }
+
+    private void onChanged(TeamChangedEvent event) {
+        UHCTeamUtil.updateNameColor(event.getUuid());
+    }
+
+    private void onPlayerReady(PlayerReadyEvent event) {
+        Ref<EntityStore> ref = event.getPlayerRef();
+        PlayerRef playerRef = ref.getStore().getComponent(ref, PlayerRef.getComponentType());
+
+        if (playerRef != null) {
+            UHCTeamUtil.updateNameColor(playerRef.getUuid());
+        }
     }
 }
