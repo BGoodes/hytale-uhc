@@ -1,0 +1,19 @@
+{
+  "Infinite": true,
+  "Debuff": false,
+  "ApplicationEffects": {
+    "HorizontalSpeedMultiplier": 0.0,
+    "MovementEffects": {
+      "DisableAll": true
+    },
+    "AbilityEffects": {
+      "Disabled": [
+        "Primary",
+        "Secondary",
+        "Ability1",
+        "Ability2",
+        "Ability3"
+      ]
+    }
+  }
+}

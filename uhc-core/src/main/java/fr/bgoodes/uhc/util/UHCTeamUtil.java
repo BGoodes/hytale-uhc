@@ -16,7 +16,6 @@ import fr.bgoodes.uhc.service.PlayerService;
 import fr.bgoodes.uhc.service.config.impl.game.GameConfig;
 import fr.bgoodes.uhc.service.flag.FlagService;
 import fr.bgoodes.uhc.service.flag.impl.UHCFlag;
-import fr.bgoodes.uhc.service.state.impl.LobbyState;
 import fr.bgoodes.uhc.service.team.Team;
 import fr.bgoodes.uhc.service.team.TeamColor;
 import fr.bgoodes.uhc.service.team.TeamService;
@@ -65,7 +64,7 @@ public class UHCTeamUtil {
     }
 
     public static boolean isChoiceOpen() {
-        return !isSolo() && UHC.get().getGameConfig().teamChoice.get() && UHC.get().getStateService().getCurrentState() instanceof LobbyState;
+        return !isSolo() && UHC.get().getGameConfig().teamChoice.get() && UHC.get().getFlagService().isEnabled(UHCFlag.TEAM_CHOICE);
     }
 
     public static void checkVictory() {

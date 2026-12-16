@@ -29,6 +29,7 @@ public class UHCModifierUtil {
 
     private static final String MODIFIER_KEY = "uhc:modifier";
     private static final String INVISIBLE_EFFECT_ID = "UHC_Invisible";
+    private static final String FREEZE_EFFECT_ID = "UHC_Freeze";
 
     private UHCModifierUtil() {}
 
@@ -72,14 +73,15 @@ public class UHCModifierUtil {
             boolean inGameModeType = store.getComponent(ref, PersistentGameModeType.getComponentType()) != null;
 
             if (movementManager != null && movementManager.getDefaultSettings() != null && !inGameModeType) {
-                applyMovement(movementManager, frozen ? -1 : speed, frozen ? -1 : jump);
+                applyMovement(movementManager, speed, jump);
                 movementManager.update(playerRef.getPacketHandler());
             }
 
             EffectControllerComponent effectController = store.getComponent(ref, EffectControllerComponent.getComponentType());
 
             if (effectController != null) {
-                applyInvisibility(ref, store, effectController, invisible);
+                applyEffect(ref, store, effectController, INVISIBLE_EFFECT_ID, invisible);
+                applyEffect(ref, store, effectController, FREEZE_EFFECT_ID, frozen);
             }
 
             applyNameplate(ref, store, playerRef, invisible);
@@ -104,20 +106,21 @@ public class UHCModifierUtil {
         ));
     }
 
-    private static void applyInvisibility(
+    private static void applyEffect(
             Ref<EntityStore> ref,
             Store<EntityStore> store,
             EffectControllerComponent effectController,
-            boolean invisible
+            String effectId,
+            boolean enabled
     ) {
-        EntityEffect effect = EntityEffect.getAssetMap().getAsset(INVISIBLE_EFFECT_ID);
-        int index = EntityEffect.getAssetMap().getIndex(INVISIBLE_EFFECT_ID);
+        EntityEffect effect = EntityEffect.getAssetMap().getAsset(effectId);
+        int index = EntityEffect.getAssetMap().getIndex(effectId);
 
         if (effect == null) {
             return;
         }
 
-        if (invisible) {
+        if (enabled) {
             effectController.addEffect(ref, effect, store);
         } else if (effectController.hasEffect(index)) {
             effectController.removeEffect(ref, index, store);
