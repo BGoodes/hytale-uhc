@@ -10,6 +10,5 @@ public enum UHCFlag implements IFlag {
     PVP,
     GAME_STARTED,
     GAME_ENDED,
-    FREEZE,
-    HUD_STATS
+    FREEZE
 }

@@ -53,13 +53,8 @@ public class UHCMessageUtil {
     }
 
     public static void announce(@NotNull AnnouncementEvent event) {
-        Message message = event.getMessage();
         Title title = event.getTitle();
         String sound = event.getSound();
-
-        if (message != null) {
-            broadcast(message);
-        }
 
         if (title != null) {
             UHCTitleUtil.broadcast(title);

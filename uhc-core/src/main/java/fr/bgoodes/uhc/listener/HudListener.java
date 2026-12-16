@@ -2,6 +2,7 @@ package fr.bgoodes.uhc.listener;
 
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.event.EventRegistry;
+import com.hypixel.hytale.protocol.packets.interface_.HudComponent;
 import com.hypixel.hytale.server.core.event.events.player.PlayerDisconnectEvent;
 import com.hypixel.hytale.server.core.event.events.player.PlayerReadyEvent;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
@@ -11,7 +12,6 @@ import fr.bgoodes.uhc.UHC;
 import fr.bgoodes.uhc.event.ClockEvent;
 import fr.bgoodes.uhc.event.game.GameStateChangedEvent;
 import fr.bgoodes.uhc.service.hud.HudService;
-import fr.bgoodes.uhc.service.hud.impl.StatsHud;
 import fr.bgoodes.uhc.service.hud.impl.TitleHud;
 import fr.bgoodes.uhc.service.hud.model.UHCHud;
 import fr.bgoodes.uhc.service.state.model.IGameState;
@@ -38,8 +38,8 @@ public class HudListener {
             return;
         }
 
+        UHC.get().getHudService().hideComponents(playerRef, HudComponent.ObjectivePanel, HudComponent.PortalPanel);
         UHC.get().getHudService().show(playerRef, new TitleHud(playerRef));
-        UHC.get().getHudService().show(playerRef, new StatsHud(playerRef));
         showStateHud(playerRef);
     }
 

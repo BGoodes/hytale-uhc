@@ -1,26 +1,100 @@
+$P = "Panel.ui";
+
+@InvincibilityColor = #b7b8b9;
+@PvpColor = #ff5555;
+@BorderColor = #fac775;
+
+@InvincibilityIcon = PatchStyle(TexturePath: "Icons/Items-Shields.png", Color: @InvincibilityColor);
+@PvpIcon = PatchStyle(TexturePath: "Icons/crossed-swords.png", Color: @PvpColor);
+@BorderIcon = PatchStyle(TexturePath: "Icons/Build-Walls.png", Color: @BorderColor);
+
 Group #PlayingRoot {
-    Anchor: (Top: 50, Width: 320, Height: 56);
+    Anchor: (Top: $P.@Top, Right: $P.@Right, Width: $P.@Width);
     LayoutMode: Top;
 
-    Label #TimeLabel {
-        Anchor: (Height: 34);
-        Style: (
-            FontSize: 24,
-            TextColor: #ffffff,
-            HorizontalAlignment: Center,
-            RenderBold: true
-        );
-        Text: "00:00";
+    Group {
+        Anchor: (Height: $P.@IconSize);
+        LayoutMode: Center;
+
+        Group #KillsStat {
+            Anchor: (Height: $P.@IconSize);
+            LayoutMode: Left;
+
+            AssetImage #KillsIcon {
+                Anchor: (Width: $P.@IconSize, Height: $P.@IconSize);
+            }
+
+            Label #KillsCount {
+                Anchor: (Left: $P.@IconTextSpacing);
+                Style: $P.@TextStyle;
+                Text: "0";
+            }
+        }
+
+        Group #PlayersStat {
+            Anchor: (Left: $P.@StatSpacing, Height: $P.@IconSize);
+            LayoutMode: Left;
+
+            AssetImage #PlayersIcon {
+                Anchor: (Width: $P.@IconSize, Height: $P.@IconSize);
+            }
+
+            Label #PlayersCount {
+                Anchor: (Left: $P.@IconTextSpacing);
+                Style: $P.@TextStyle;
+                Text: "0";
+            }
+        }
+
+        Group #TeamsStat {
+            Anchor: (Left: $P.@StatSpacing, Height: $P.@IconSize);
+            LayoutMode: Left;
+
+            AssetImage #TeamsIcon {
+                Anchor: (Width: $P.@IconSize, Height: $P.@IconSize);
+            }
+
+            Label #TeamsCount {
+                Anchor: (Left: $P.@IconTextSpacing);
+                Style: $P.@TextStyle;
+                Text: "0";
+            }
+        }
+
+        Group #TimeStat {
+            Anchor: (Left: $P.@StatSpacing, Height: $P.@IconSize);
+            LayoutMode: Left;
+
+            AssetImage #TimeIcon {
+                Anchor: (Width: $P.@IconSize, Height: $P.@IconSize);
+            }
+
+            Label #TimeCount {
+                Anchor: (Left: $P.@IconTextSpacing);
+                Style: $P.@TextStyle;
+                Text: "0";
+            }
+        }
     }
 
-    Label #NextEventLabel {
-        Anchor: (Height: 18);
-        Style: (
-            FontSize: 13,
-            TextColor: #ffffff(0.7),
-            HorizontalAlignment: Center,
-            RenderBold: true
-        );
-        Text: "";
+    Group #EventRow {
+        Anchor: (Top: 8, Height: $P.@IconSize);
+        LayoutMode: Center;
+
+        Group #EventIcon {
+            Anchor: (Width: $P.@EventIconSize, Height: $P.@EventIconSize);
+        }
+
+        Label #EventLabel {
+            Anchor: (Left: $P.@IconTextSpacing);
+            Style: $P.@TextStyle;
+            Text: "";
+        }
+
+        Label #EventTime {
+            Anchor: (Left: 8);
+            Style: $P.@TextStyle;
+            Text: "";
+        }
     }
 }

@@ -3,6 +3,7 @@ package fr.bgoodes.uhc.service.state.impl;
 import com.hypixel.hytale.event.IEventBus;
 import com.hypixel.hytale.server.core.HytaleServer;
 import com.hypixel.hytale.server.core.modules.time.WorldTimeResource;
+import com.hypixel.hytale.server.core.ui.Value;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.World;
 import fr.bgoodes.uhc.UHC;
@@ -64,11 +65,11 @@ public class PlayingState implements IGameState {
         GameConfig config = UHC.get().getGameConfig();
         List<Countdown> countdowns = new ArrayList<>();
 
-        countdowns.add(new Countdown(config.invincibilityTime.get(), "uhc.hud.countdown.invincibility"));
-        countdowns.add(new Countdown(config.pvpTime.get(), "uhc.hud.countdown.pvp"));
+        countdowns.add(new Countdown(config.invincibilityTime.get(), "uhc.hud.countdown.invincibility", PlayingHud.INVINCIBILITY_ICON, PlayingHud.INVINCIBILITY_COLOR));
+        countdowns.add(new Countdown(config.pvpTime.get(), "uhc.hud.countdown.pvp", PlayingHud.PVP_ICON, PlayingHud.PVP_COLOR));
 
         for (BorderPhase phase : config.borderPhases.get()) {
-            countdowns.add(new Countdown(phase.time(), "uhc.hud.countdown.border"));
+            countdowns.add(new Countdown(phase.time(), "uhc.hud.countdown.border", PlayingHud.BORDER_ICON, PlayingHud.BORDER_COLOR));
         }
 
         return countdowns;
@@ -110,5 +111,5 @@ public class PlayingState implements IGameState {
         }
     }
 
-    public record Countdown(int time, @NotNull String key) {}
+    public record Countdown(int time, @NotNull String key, @NotNull Value<String> icon, @NotNull Value<String> color) {}
 }

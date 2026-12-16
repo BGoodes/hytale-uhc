@@ -17,10 +17,7 @@ public class GameEndEvent extends AnnouncementEvent implements ICancellable {
     private boolean cancelled;
 
     public GameEndEvent(@Nullable Team winner) {
-        super(
-                defaultMessage(winner),
-                new Title(UHCMessageUtil.tr("uhc.game.end.title"), defaultMessage(winner), 6)
-        );
+        super(new Title(UHCMessageUtil.tr("uhc.game.end.title"), defaultMessage(winner), 6));
 
         this.winner = winner;
         this.cancelled = false;

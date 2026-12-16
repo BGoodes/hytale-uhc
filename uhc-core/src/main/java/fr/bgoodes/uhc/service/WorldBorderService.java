@@ -13,6 +13,14 @@ public class WorldBorderService {
         return radius;
     }
 
+    public synchronized double getTargetRadius() {
+        return targetRadius;
+    }
+
+    public synchronized boolean isMoving() {
+        return radius > targetRadius;
+    }
+
     public synchronized void setRadius(double radius) {
         this.radius = radius;
         this.targetRadius = radius;

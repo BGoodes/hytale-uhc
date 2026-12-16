@@ -4,7 +4,6 @@ import com.hypixel.hytale.server.core.HytaleServer;
 import fr.bgoodes.uhc.UHC;
 import fr.bgoodes.uhc.service.flag.impl.UHCFlag;
 import fr.bgoodes.uhc.service.state.model.IGameState;
-import fr.bgoodes.uhc.util.UHCMessageUtil;
 
 public class EndingState implements IGameState {
 
@@ -17,8 +16,6 @@ public class EndingState implements IGameState {
         UHC.get().getFlagService().setEnabled(UHCFlag.PVP, true);
         UHC.get().getFlagService().setEnabled(UHCFlag.BUILD, true);
         UHC.get().getFlagService().setEnabled(UHCFlag.GAME_ENDED, true);
-
-        UHCMessageUtil.broadcast(UHCMessageUtil.tr("uhc.game.end.closing"));
 
         this.time = 60;
     }

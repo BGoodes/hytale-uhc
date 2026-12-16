@@ -10,7 +10,6 @@ import fr.bgoodes.uhc.service.flag.FlagService;
 import fr.bgoodes.uhc.service.flag.impl.UHCFlag;
 import fr.bgoodes.uhc.service.state.model.IGameState;
 import fr.bgoodes.uhc.util.UHCKitUtil;
-import fr.bgoodes.uhc.util.UHCMessageUtil;
 import fr.bgoodes.uhc.util.UHCModifierUtil;
 import fr.bgoodes.uhc.util.UHCPlayerUtil;
 import fr.bgoodes.uhc.util.UHCSoundUtil;
@@ -44,7 +43,6 @@ public class StartingState implements IGameState {
                 UHC.LOGGER.atSevere().withCause(error).log("Failed to spawn participants");
             }
 
-            UHCMessageUtil.broadcast(UHCMessageUtil.tr("uhc.game.starting.chat").param("seconds", getCountdown()));
             this.spawned = true;
         });
     }
@@ -80,7 +78,6 @@ public class StartingState implements IGameState {
         FlagService flagService = UHC.get().getFlagService();
 
         flagService.setEnabled(UHCFlag.NEW_PLAYERS, false);
-        flagService.setEnabled(UHCFlag.HUD_STATS, true);
         flagService.setEnabled(UHCFlag.FREEZE, true);
 
         UHC.get().getWorldBorderService().setRadius(UHC.get().getGameConfig().borderStartRadius.get());
