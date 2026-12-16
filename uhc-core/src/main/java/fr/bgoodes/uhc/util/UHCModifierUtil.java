@@ -2,6 +2,7 @@ package fr.bgoodes.uhc.util;
 
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
+import com.hypixel.hytale.server.core.HytaleServer;
 import com.hypixel.hytale.server.core.asset.type.entityeffect.config.EntityEffect;
 import com.hypixel.hytale.server.core.entity.effect.EffectControllerComponent;
 import com.hypixel.hytale.server.core.entity.entities.player.movement.MovementManager;
@@ -15,9 +16,11 @@ import com.hypixel.hytale.server.core.modules.entitystats.modifier.StaticModifie
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import fr.bgoodes.uhc.UHC;
+import fr.bgoodes.uhc.event.modifier.ModifierChangeEvent;
 import fr.bgoodes.uhc.service.flag.impl.UHCFlag;
 import fr.bgoodes.uhc.service.modifier.ModifierService;
 import fr.bgoodes.uhc.service.modifier.impl.UHCStat;
+import fr.bgoodes.uhc.service.modifier.model.IStat;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.UUID;
@@ -28,6 +31,12 @@ public class UHCModifierUtil {
     private static final String INVISIBLE_EFFECT_ID = "UHC_Invisible";
 
     private UHCModifierUtil() {}
+
+    public static void change(@NotNull UUID uuid, @NotNull IStat stat, @NotNull String source, float value) {
+        HytaleServer.get().getEventBus()
+                .dispatchFor(ModifierChangeEvent.class)
+                .dispatch(new ModifierChangeEvent(uuid, stat, source, value));
+    }
 
     public static void apply(@NotNull PlayerRef playerRef) {
         Ref<EntityStore> ref = playerRef.getReference();

@@ -3,3 +3,6 @@ name = Low Cost Killer
 category.game = Game
 
 option.InternTime = Interns hiring [s]
+
+role.courier.name = Courier
+role.courier.description = You move 30% faster.
