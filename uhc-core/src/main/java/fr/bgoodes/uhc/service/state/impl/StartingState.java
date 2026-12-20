@@ -57,7 +57,6 @@ public class StartingState implements IGameState {
             UHCTitleUtil.broadcast(Message.raw(String.valueOf(time)), null, 1);
             UHCSoundUtil.broadcast("SFX_Axe_Iron_Impact");
         } else if (time <= 0) {
-            UHCSoundUtil.broadcast("SFX_Rex_Alerted");
             UHC.get().getStateService().changeGameState(PlayingState.STATE_ID);
         }
 

@@ -5,7 +5,9 @@ import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.Universe;
 import fr.bgoodes.uhc.UHC;
 import fr.bgoodes.uhc.event.game.GameStartedEvent;
+import fr.bgoodes.uhc.mode.lckuhc.LCKUHC;
 import fr.bgoodes.uhc.service.hud.model.Title;
+import fr.bgoodes.uhc.util.UHCMessageUtil;
 import fr.bgoodes.uhc.util.UHCTitleUtil;
 import org.jetbrains.annotations.NotNull;
 
@@ -35,6 +37,7 @@ public class RoleListener {
         }
 
         event.setTitle(null);
+        event.setSound(null);
 
         List<UUID> players = new ArrayList<>(UHC.get().getPlayerService().getParticipants());
 
@@ -54,7 +57,11 @@ public class RoleListener {
         PlayerRef playerRef = Universe.get().getPlayer(uuid);
 
         if (playerRef != null) {
-            UHCTitleUtil.send(playerRef, new Title(role.getDisplayName().color(Color.YELLOW), null, 6));
+            UHCTitleUtil.send(playerRef, new Title(
+                    role.getDisplayName().color(Color.YELLOW),
+                    UHCMessageUtil.tr("%s.role.reveal".formatted(LCKUHC.MODE_ID)),
+                    6
+            ));
         }
     }
 }

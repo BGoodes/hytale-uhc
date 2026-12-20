@@ -4,5 +4,7 @@ category.game = Game
 
 option.InternTime = Interns hiring [s]
 
+role.reveal = Check your phone
+
 role.courier.name = Courier
 role.courier.description = You move 30% faster.

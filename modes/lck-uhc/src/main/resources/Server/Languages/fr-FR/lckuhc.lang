@@ -4,5 +4,7 @@ category.game = Partie
 
 option.InternTime = Embauche stagiaires [s]
 
+role.reveal = Regarde ton téléphone
+
 role.courier.name = Livreur
 role.courier.description = Tu te déplaces 30 % plus vite.
