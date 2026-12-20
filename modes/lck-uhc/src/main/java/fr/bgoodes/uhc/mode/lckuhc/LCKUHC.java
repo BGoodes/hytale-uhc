@@ -5,6 +5,8 @@ import com.hypixel.hytale.server.core.plugin.JavaPluginInit;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import fr.bgoodes.uhc.UHC;
 import fr.bgoodes.uhc.UHCMode;
+import fr.bgoodes.uhc.mode.lckuhc.phone.PhoneCommand;
+import fr.bgoodes.uhc.mode.lckuhc.phone.PhoneListener;
 import fr.bgoodes.uhc.mode.lckuhc.role.RoleListener;
 import fr.bgoodes.uhc.mode.lckuhc.role.RoleService;
 import fr.bgoodes.uhc.mode.lckuhc.role.impl.CourierRole;
@@ -25,8 +27,15 @@ public class LCKUHC extends UHCMode {
     protected void setupMode() {
         UHC.get().getConfigService().registerConfig(MODE_ID, config);
 
+        // services
         roleService.register(new CourierRole());
+
+        // listeners
         new RoleListener(roleService).register(getEventRegistry());
+        new PhoneListener().register(getEventRegistry());
+
+        // commands
+        getCommandRegistry().registerCommand(new PhoneCommand());
     }
 
     @Override

@@ -1,0 +1,67 @@
+$C = "../../Common.ui";
+
+@ScreenColor = #151a22;
+@BatteryColor = #ff5555;
+
+@StatusStyle = LabelStyle(
+    FontSize: 17,
+    TextColor: #f7f7f7,
+    VerticalAlignment: Center,
+    RenderBold: true
+);
+
+$C.@PageOverlay {}
+
+Group #Phone {
+    Anchor: (Width: 414, Height: 792);
+
+    Group #Screen {
+        Anchor: (Left: 21, Top: 50, Width: 372, Height: 667);
+        Background: @ScreenColor;
+        LayoutMode: Top;
+        Padding: (Horizontal: 20);
+
+        Group #StatusBar {
+            Anchor: (Height: 32);
+            LayoutMode: Left;
+
+            Label #TimeLabel {
+                FlexWeight: 1;
+                Style: @StatusStyle;
+                Text: "00:00";
+            }
+
+            Group #NetworkIcon {
+                Anchor: (Top: 9, Width: 19, Height: 14);
+                Background: "Icons/Network.png";
+            }
+
+            Group #BatteryIcon {
+                Anchor: (Left: 8, Top: 9, Width: 26, Height: 14);
+                Background: "Icons/Battery.png";
+            }
+
+            Label #BatteryLabel {
+                Anchor: (Left: 6);
+                Style: (...@StatusStyle, TextColor: @BatteryColor);
+                Text: "6%";
+            }
+        }
+
+        Label #ContentLabel {
+            FlexWeight: 1;
+            Style: (
+                FontSize: 20,
+                TextColor: #f7f7f7,
+                HorizontalAlignment: Center,
+                VerticalAlignment: Center
+            );
+            Text: "Hello world!";
+        }
+    }
+
+    Group #Shell {
+        Anchor: (Full: 0);
+        Background: "Shell.png";
+    }
+}
