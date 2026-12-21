@@ -8,9 +8,13 @@ import com.hypixel.hytale.server.core.ui.builder.UICommandBuilder;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import fr.bgoodes.uhc.UHC;
+import fr.bgoodes.uhc.mode.lckuhc.LCKUHC;
+import fr.bgoodes.uhc.mode.lckuhc.role.LCKRole;
 import fr.bgoodes.uhc.service.state.impl.PlayingState;
+import fr.bgoodes.uhc.util.UHCMessageUtil;
 import fr.bgoodes.uhc.util.UHCTimeUtil;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
@@ -21,8 +25,11 @@ public class PhonePage extends BasicCustomUIPage {
 
     private static final Set<PhonePage> OPEN_PAGES = ConcurrentHashMap.newKeySet();
 
-    public PhonePage(@NotNull PlayerRef playerRef) {
+    private final @Nullable LCKRole role;
+
+    public PhonePage(@NotNull PlayerRef playerRef, @Nullable LCKRole role) {
         super(playerRef, CustomPageLifetime.CanDismiss);
+        this.role = role;
     }
 
     public static void refreshAll() {
@@ -35,6 +42,15 @@ public class PhonePage extends BasicCustomUIPage {
 
         ui.append(DOCUMENT);
         ui.set("#TimeLabel.Text", formatTime());
+        ui.set("#DescriptionLabel.Visible", role != null);
+
+        if (role == null) {
+            ui.set("#RoleLabel.TextSpans", UHCMessageUtil.tr("%s.phone.noRole".formatted(LCKUHC.MODE_ID)));
+            return;
+        }
+
+        ui.set("#RoleLabel.TextSpans", role.getDisplayName());
+        ui.set("#DescriptionLabel.TextSpans", role.getDescription());
     }
 
     @Override

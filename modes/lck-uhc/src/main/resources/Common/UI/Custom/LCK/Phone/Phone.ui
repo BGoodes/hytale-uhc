@@ -48,15 +48,33 @@ Group #Phone {
             }
         }
 
-        Label #ContentLabel {
+        Group #Content {
             FlexWeight: 1;
-            Style: (
-                FontSize: 20,
-                TextColor: #f7f7f7,
-                HorizontalAlignment: Center,
-                VerticalAlignment: Center
-            );
-            Text: "Hello world!";
+            LayoutMode: Top;
+            Padding: (Top: 40);
+
+            Label #RoleLabel {
+                Anchor: (Height: 36);
+                Style: (
+                    FontSize: 26,
+                    TextColor: #f7f7f7,
+                    HorizontalAlignment: Center,
+                    VerticalAlignment: Center,
+                    RenderBold: true
+                );
+                Text: "";
+            }
+
+            Label #DescriptionLabel {
+                Anchor: (Top: 12);
+                Style: (
+                    FontSize: 16,
+                    TextColor: #f7f7f7(0.7),
+                    HorizontalAlignment: Center,
+                    Wrap: true
+                );
+                Text: "";
+            }
         }
     }
 

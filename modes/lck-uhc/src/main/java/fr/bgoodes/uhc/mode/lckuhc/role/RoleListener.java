@@ -19,17 +19,12 @@ import java.util.UUID;
 
 public class RoleListener {
 
-    private final RoleService roleService;
-
-    public RoleListener(@NotNull RoleService roleService) {
-        this.roleService = roleService;
-    }
-
     public void register(@NotNull EventRegistry eventRegistry) {
         eventRegistry.register(GameStartedEvent.class, this::onGameStarted);
     }
 
     private void onGameStarted(GameStartedEvent event) {
+        RoleService roleService = LCKUHC.getRoleService();
         List<LCKRole> roles = new ArrayList<>(roleService.getRoles());
 
         if (roles.isEmpty()) { // not normal
