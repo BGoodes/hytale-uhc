@@ -10,6 +10,7 @@ import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import fr.bgoodes.uhc.UHC;
 import fr.bgoodes.uhc.mode.lckuhc.LCKUHC;
 import fr.bgoodes.uhc.mode.lckuhc.role.LCKRole;
+import fr.bgoodes.uhc.mode.lckuhc.util.LCKPhoneUtil;
 import fr.bgoodes.uhc.service.state.impl.PlayingState;
 import fr.bgoodes.uhc.util.UHCMessageUtil;
 import fr.bgoodes.uhc.util.UHCTimeUtil;
@@ -56,6 +57,7 @@ public class PhonePage extends BasicCustomUIPage {
     @Override
     public void onDismiss(@NotNull Ref<EntityStore> ref, @NotNull Store<EntityStore> store) {
         OPEN_PAGES.remove(this);
+        LCKPhoneUtil.lower(playerRef);
     }
 
     private void refresh() {

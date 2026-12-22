@@ -6,6 +6,7 @@ import com.hypixel.hytale.server.core.universe.Universe;
 import fr.bgoodes.uhc.UHC;
 import fr.bgoodes.uhc.event.game.GameStartedEvent;
 import fr.bgoodes.uhc.mode.lckuhc.LCKUHC;
+import fr.bgoodes.uhc.mode.lckuhc.util.LCKPhoneUtil;
 import fr.bgoodes.uhc.service.hud.model.Title;
 import fr.bgoodes.uhc.util.UHCMessageUtil;
 import fr.bgoodes.uhc.util.UHCTitleUtil;
@@ -44,14 +45,15 @@ public class RoleListener {
             LCKRole role = roles.get(i % roles.size());
 
             roleService.assign(uuid, role);
-            showTitle(uuid, role);
+            reveal(uuid, role);
         }
     }
 
-    private void showTitle(UUID uuid, LCKRole role) {
+    private void reveal(UUID uuid, LCKRole role) {
         PlayerRef playerRef = Universe.get().getPlayer(uuid);
 
         if (playerRef != null) {
+            LCKPhoneUtil.raise(playerRef);
             UHCTitleUtil.send(playerRef, new Title(
                     role.getDisplayName().color(Color.YELLOW),
                     UHCMessageUtil.tr("%s.role.reveal".formatted(LCKUHC.MODE_ID)),

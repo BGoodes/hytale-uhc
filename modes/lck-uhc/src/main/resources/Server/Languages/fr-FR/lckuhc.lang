@@ -9,6 +9,7 @@ role.reveal = Regarde ton téléphone
 phone.name = Ouvrir le téléphone
 phone.description = Affiche ton téléphone et ta couverture.
 phone.noRole = Pas encore de couverture
+phone.hint = Appuie sur
 
 role.courier.name = Livreur
 role.courier.description = Tu te déplaces 30 % plus vite.
