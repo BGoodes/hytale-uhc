@@ -2,6 +2,7 @@ package fr.bgoodes.uhc.util;
 
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
+import com.hypixel.hytale.server.core.HytaleServer;
 import com.hypixel.hytale.server.core.asset.type.entityeffect.config.EntityEffect;
 import com.hypixel.hytale.server.core.entity.effect.EffectControllerComponent;
 import com.hypixel.hytale.server.core.entity.entities.player.movement.MovementManager;
@@ -15,9 +16,11 @@ import com.hypixel.hytale.server.core.modules.entitystats.modifier.StaticModifie
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import fr.bgoodes.uhc.UHC;
+import fr.bgoodes.uhc.event.modifier.ModifierChangeEvent;
 import fr.bgoodes.uhc.service.flag.impl.UHCFlag;
 import fr.bgoodes.uhc.service.modifier.ModifierService;
 import fr.bgoodes.uhc.service.modifier.impl.UHCStat;
+import fr.bgoodes.uhc.service.modifier.model.IStat;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.UUID;
@@ -26,8 +29,15 @@ public class UHCModifierUtil {
 
     private static final String MODIFIER_KEY = "uhc:modifier";
     private static final String INVISIBLE_EFFECT_ID = "UHC_Invisible";
+    private static final String FREEZE_EFFECT_ID = "UHC_Freeze";
 
     private UHCModifierUtil() {}
+
+    public static void change(@NotNull UUID uuid, @NotNull IStat stat, @NotNull String source, float value) {
+        HytaleServer.get().getEventBus()
+                .dispatchFor(ModifierChangeEvent.class)
+                .dispatch(new ModifierChangeEvent(uuid, stat, source, value));
+    }
 
     public static void apply(@NotNull PlayerRef playerRef) {
         Ref<EntityStore> ref = playerRef.getReference();
@@ -63,14 +73,15 @@ public class UHCModifierUtil {
             boolean inGameModeType = store.getComponent(ref, PersistentGameModeType.getComponentType()) != null;
 
             if (movementManager != null && movementManager.getDefaultSettings() != null && !inGameModeType) {
-                applyMovement(movementManager, frozen ? -1 : speed, frozen ? -1 : jump);
+                applyMovement(movementManager, speed, jump);
                 movementManager.update(playerRef.getPacketHandler());
             }
 
             EffectControllerComponent effectController = store.getComponent(ref, EffectControllerComponent.getComponentType());
 
             if (effectController != null) {
-                applyInvisibility(ref, store, effectController, invisible);
+                applyEffect(ref, store, effectController, INVISIBLE_EFFECT_ID, invisible);
+                applyEffect(ref, store, effectController, FREEZE_EFFECT_ID, frozen);
             }
 
             applyNameplate(ref, store, playerRef, invisible);
@@ -95,20 +106,21 @@ public class UHCModifierUtil {
         ));
     }
 
-    private static void applyInvisibility(
+    private static void applyEffect(
             Ref<EntityStore> ref,
             Store<EntityStore> store,
             EffectControllerComponent effectController,
-            boolean invisible
+            String effectId,
+            boolean enabled
     ) {
-        EntityEffect effect = EntityEffect.getAssetMap().getAsset(INVISIBLE_EFFECT_ID);
-        int index = EntityEffect.getAssetMap().getIndex(INVISIBLE_EFFECT_ID);
+        EntityEffect effect = EntityEffect.getAssetMap().getAsset(effectId);
+        int index = EntityEffect.getAssetMap().getIndex(effectId);
 
         if (effect == null) {
             return;
         }
 
-        if (invisible) {
+        if (enabled) {
             effectController.addEffect(ref, effect, store);
         } else if (effectController.hasEffect(index)) {
             effectController.removeEffect(ref, index, store);

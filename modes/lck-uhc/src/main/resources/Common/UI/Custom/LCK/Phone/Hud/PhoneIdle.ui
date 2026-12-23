@@ -1,0 +1,4 @@
+Group {
+    Anchor: (Width: 400, Height: 375);
+    Background: "PhoneIdle.png";
+}

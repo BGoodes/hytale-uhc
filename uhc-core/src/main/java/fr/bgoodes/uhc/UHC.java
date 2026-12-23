@@ -9,25 +9,17 @@ import com.hypixel.hytale.server.core.plugin.JavaPluginInit;
 import com.hypixel.hytale.server.core.util.Config;
 import fr.bgoodes.uhc.command.UHCCommand;
 import fr.bgoodes.uhc.event.ClockEvent;
-import fr.bgoodes.uhc.listener.game.BorderClockListener;
-import fr.bgoodes.uhc.listener.game.DisconnectTimeoutListener;
-import fr.bgoodes.uhc.listener.game.GameListener;
-import fr.bgoodes.uhc.listener.game.ParticipantListener;
-import fr.bgoodes.uhc.listener.game.ReviveListener;
-import fr.bgoodes.uhc.listener.game.TeamListener;
-import fr.bgoodes.uhc.listener.game.TeamPageListener;
-import fr.bgoodes.uhc.listener.hytale.ChatListener;
-import fr.bgoodes.uhc.listener.hytale.ConnectionListener;
-import fr.bgoodes.uhc.listener.hytale.HudListener;
-import fr.bgoodes.uhc.listener.hytale.MapListener;
-import fr.bgoodes.uhc.listener.hytale.WorldListener;
-import fr.bgoodes.uhc.listener.modifier.ModifierListener;
-import fr.bgoodes.uhc.listener.option.BorderOptionListener;
-import fr.bgoodes.uhc.listener.option.HostPageListener;
-import fr.bgoodes.uhc.listener.option.OptionListener;
-import fr.bgoodes.uhc.listener.option.TeamOptionListener;
-import fr.bgoodes.uhc.listener.option.ScenarioOptionListener;
-import fr.bgoodes.uhc.listener.option.VoiceOptionListener;
+import fr.bgoodes.uhc.listener.BorderListener;
+import fr.bgoodes.uhc.listener.ChatListener;
+import fr.bgoodes.uhc.listener.ConnectionListener;
+import fr.bgoodes.uhc.listener.GameListener;
+import fr.bgoodes.uhc.listener.HudListener;
+import fr.bgoodes.uhc.listener.ModifierListener;
+import fr.bgoodes.uhc.listener.OptionListener;
+import fr.bgoodes.uhc.listener.ParticipantListener;
+import fr.bgoodes.uhc.listener.ScenarioListener;
+import fr.bgoodes.uhc.listener.TeamListener;
+import fr.bgoodes.uhc.listener.WorldListener;
 import fr.bgoodes.uhc.service.*;
 import fr.bgoodes.uhc.service.config.ConfigService;
 import fr.bgoodes.uhc.service.config.impl.game.GameConfig;
@@ -44,6 +36,7 @@ import fr.bgoodes.uhc.service.team.TeamService;
 import fr.bgoodes.uhc.system.*;
 import fr.bgoodes.uhc.util.UHCLobbyUtil;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import java.nio.file.Files;
 
@@ -57,6 +50,8 @@ public class UHC extends JavaPlugin {
     public static final HytaleLogger LOGGER = HytaleLogger.forEnclosingClass();
 
     private static UHC instance;
+
+    private @Nullable UHCMode mode;
 
     public UHC(JavaPluginInit init) {
         super(init);
@@ -108,6 +103,7 @@ public class UHC extends JavaPlugin {
         getEntityStoreRegistry().registerSystem(new BlockSystems.BreakBlock());
         getEntityStoreRegistry().registerSystem(new BlockSystems.DamageBlock());
         getEntityStoreRegistry().registerSystem(new BlockSystems.PlaceBlock());
+        getEntityStoreRegistry().registerSystem(new BlockSystems.HarvestBlock());
         getEntityStoreRegistry().registerSystem(new DamageSystem());
         getEntityStoreRegistry().registerSystem(new ModifierDamageSystem());
         getEntityStoreRegistry().registerSystem(new DeathSystem());
@@ -118,23 +114,15 @@ public class UHC extends JavaPlugin {
         getEventRegistry().register(EventPriority.FIRST, ClockEvent.class, _ -> getStateService().onClock());
         new ConnectionListener().register(getEventRegistry());
         new ChatListener().register(getEventRegistry());
-        new MapListener().register(getEventRegistry());
-        new OptionListener().register(getEventRegistry());
-        new BorderOptionListener().register(getEventRegistry());
         new WorldListener().register(getEventRegistry());
+        new OptionListener().register(getEventRegistry());
+        new ScenarioListener().register(getEventRegistry());
         new GameListener().register(getEventRegistry());
-        new BorderClockListener().register(getEventRegistry());
+        new BorderListener().register(getEventRegistry());
         new HudListener().register(getEventRegistry());
         new ParticipantListener().register(getEventRegistry());
-        new ReviveListener().register(getEventRegistry());
         new TeamListener().register(getEventRegistry());
-        new TeamPageListener().register(getEventRegistry());
-        new TeamOptionListener().register(getEventRegistry());
-        new DisconnectTimeoutListener().register(getEventRegistry());
         new ModifierListener().register(getEventRegistry());
-        new VoiceOptionListener().register(getEventRegistry());
-        new ScenarioOptionListener().register(getEventRegistry());
-        new HostPageListener().register(getEventRegistry());
 
         LOGGER.atInfo().log("UHC Core plugin setup.");
     }
@@ -142,6 +130,7 @@ public class UHC extends JavaPlugin {
     @Override
     protected void start() {
         getPermissionService().initialize(getServerConfig());
+        getScenarioService().disableConflicts();
 
         VoiceModule.get().setVoiceEnabled(gameConfig.proximityChat.get());
         VoiceModule.get().setMaxHearingDistance(gameConfig.proximityChatDistance.get());
@@ -162,6 +151,19 @@ public class UHC extends JavaPlugin {
 
     public @NotNull GameConfig getGameConfig() {
         return gameConfig;
+    }
+
+    public synchronized @Nullable UHCMode getMode() {
+        return mode;
+    }
+
+    public synchronized void setMode(@NotNull UHCMode mode) {
+        if (this.mode != null) {
+            throw new IllegalStateException("Game mode already registered: %s".formatted(this.mode.getId()));
+        }
+
+        this.mode = mode;
+        LOGGER.atInfo().log("Game mode: %s", mode.getId());
     }
 
     // services

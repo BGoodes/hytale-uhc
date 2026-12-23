@@ -7,12 +7,18 @@ import fr.bgoodes.uhc.service.hud.model.Title;
 import fr.bgoodes.uhc.service.hud.model.UHCHud;
 import org.jetbrains.annotations.NotNull;
 
+import java.util.ArrayDeque;
+import java.util.Queue;
+
 public class TitleHud extends UHCHud {
 
     public static final String HUD_ID = "uhc:title";
     private static final int Z_ORDER = 10;
 
-    private long hideAt;
+    private final Queue<Title> queue = new ArrayDeque<>();
+
+    private int remaining;
+    private boolean justShown;
 
     public TitleHud(@NotNull PlayerRef playerRef) {
         super(playerRef, HUD_ID, Z_ORDER);
@@ -25,6 +31,39 @@ public class TitleHud extends UHCHud {
     }
 
     public synchronized void show(@NotNull Title title) {
+        if (remaining > 0) {
+            queue.add(title);
+            return;
+        }
+
+        display(title);
+        this.justShown = true;
+    }
+
+    @Override
+    public synchronized void refresh() {
+        if (justShown) {
+            this.justShown = false;
+            return;
+        }
+
+        if (remaining > 1) {
+            this.remaining--;
+            return;
+        }
+
+        boolean visible = remaining == 1;
+        Title title = queue.poll();
+        this.remaining = 0;
+
+        if (title != null) {
+            display(title);
+        } else if (visible) {
+            hide();
+        }
+    }
+
+    private void display(Title title) {
         UICommandBuilder ui = new UICommandBuilder();
         Message secondary = title.secondary();
 
@@ -38,19 +77,12 @@ public class TitleHud extends UHCHud {
 
         update(false, ui);
 
-        this.hideAt = System.currentTimeMillis() + title.duration() * 1000L;
+        this.remaining = Math.max(title.duration(), 1);
     }
 
-    @Override
-    public synchronized void refresh() {
-        if (hideAt == 0 || System.currentTimeMillis() < hideAt) {
-            return;
-        }
-
+    private void hide() {
         UICommandBuilder ui = new UICommandBuilder();
         ui.set("#TitleRoot.Visible", false);
         update(false, ui);
-
-        this.hideAt = 0;
     }
 }

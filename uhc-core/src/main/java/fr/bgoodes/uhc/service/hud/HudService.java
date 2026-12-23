@@ -2,6 +2,7 @@ package fr.bgoodes.uhc.service.hud;
 
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
+import com.hypixel.hytale.protocol.packets.interface_.HudComponent;
 import com.hypixel.hytale.server.core.entity.entities.Player;
 import com.hypixel.hytale.server.core.entity.entities.player.hud.HudManager;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
@@ -32,6 +33,10 @@ public class HudService {
             hudManager.removeCustomHud(playerRef, key);
             remove(playerRef.getUuid(), key);
         });
+    }
+
+    public void hideComponents(@NotNull PlayerRef playerRef, @NotNull HudComponent... components) {
+        withHudManager(playerRef, hudManager -> hudManager.hideHudComponents(playerRef, components));
     }
 
     public synchronized @Nullable UHCHud get(@NotNull UUID uuid, @NotNull String key) {

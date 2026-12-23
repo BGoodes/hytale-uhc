@@ -1,0 +1,41 @@
+Group #PhoneHud {
+    Anchor: (Left: 48, Bottom: 0, Width: 400, Height: 375);
+
+    Group #PhoneSprite {
+        Anchor: (Full: 0);
+    }
+
+    Group #PhoneScreen {
+        Anchor: (Left: 114, Top: 207, Width: 170, Height: 168);
+        LayoutMode: Top;
+        Padding: (Top: 40, Horizontal: 10);
+        Visible: false;
+
+        Label {
+            Style: (
+                FontSize: 18,
+                TextColor: #f7f7f7,
+                HorizontalAlignment: Center,
+                RenderBold: true,
+                Wrap: true
+            );
+            Text: %lckuhc.phone.hint;
+        }
+
+        Group {
+            Anchor: (Top: 10, Height: 32);
+            LayoutMode: Center;
+
+            Group {
+                Anchor: (MinWidth: 32);
+                LayoutMode: MiddleCenter;
+                Padding: (Horizontal: 8, Vertical: 6);
+                Background: (TexturePath: "../../../Common/InputBinding.png", Border: 6);
+
+                HotkeyLabel {
+                    InputBindingKey: "Phone";
+                }
+            }
+        }
+    }
+}

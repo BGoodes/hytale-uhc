@@ -1,0 +1,14 @@
+@Top = 40;
+@Right = 20;
+@Width = 320;
+@IconSize = 28;
+@EventIconSize = 20;
+@IconTextSpacing = 6;
+@StatSpacing = 18;
+
+@TextStyle = LabelStyle(
+    FontSize: 16,
+    TextColor: #f7f7f7,
+    VerticalAlignment: Center,
+    RenderBold: true
+);

@@ -10,10 +10,11 @@ public class BorderShrinkEvent extends AnnouncementEvent {
     private final double speed;
 
     public BorderShrinkEvent(double targetRadius, double speed) {
-        super(
-                UHCMessageUtil.tr("uhc.game.border.chat").param("radius", Math.round(targetRadius)),
-                new Title(UHCMessageUtil.tr("uhc.game.border.title"))
-        );
+        super(new Title(
+                UHCMessageUtil.tr("uhc.game.border.title"),
+                UHCMessageUtil.tr("uhc.game.border.subtitle").param("radius", Math.round(targetRadius)),
+                Title.DEFAULT_DURATION
+        ));
 
         this.targetRadius = targetRadius;
         this.speed = speed;

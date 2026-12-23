@@ -20,6 +20,7 @@ public class LobbyState implements IGameState {
     public void start() {
         UHC.get().getFlagService().setEnabled(UHCFlag.NEW_PLAYERS, true);
         UHC.get().getFlagService().setEnabled(UHCFlag.CONFIG, true);
+        UHC.get().getFlagService().setEnabled(UHCFlag.TEAM_CHOICE, true);
 
         UHCTeamUtil.resetTeams();
     }
@@ -32,6 +33,7 @@ public class LobbyState implements IGameState {
     @Override
     public void end() {
         UHC.get().getFlagService().setEnabled(UHCFlag.CONFIG, false);
+        UHC.get().getFlagService().setEnabled(UHCFlag.TEAM_CHOICE, false);
         Universe.get().getPlayers().forEach(UHCPlayerUtil::closeInterfaces);
     }
 }

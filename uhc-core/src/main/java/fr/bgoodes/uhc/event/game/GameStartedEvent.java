@@ -6,10 +6,9 @@ import fr.bgoodes.uhc.util.UHCMessageUtil;
 
 public class GameStartedEvent extends AnnouncementEvent {
 
+    private static final String SOUND = "SFX_Rex_Alerted";
+
     public GameStartedEvent() {
-        super(
-                UHCMessageUtil.tr("uhc.game.start.chat"),
-                new Title(UHCMessageUtil.tr("uhc.game.start.title").color(UHCMessageUtil.PREFIX_COLOR), null, 6)
-        );
+        super(new Title(UHCMessageUtil.tr("uhc.game.start.title").color(UHCMessageUtil.PREFIX_COLOR), null, 6), SOUND);
     }
 }

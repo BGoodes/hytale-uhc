@@ -23,3 +23,7 @@ project(":nocrudetools").projectDir = file("scenarios/nocrudetools")
 
 include("superheroes")
 project(":superheroes").projectDir = file("scenarios/superheroes")
+
+// modes
+include("lck-uhc")
+project(":lck-uhc").projectDir = file("modes/lck-uhc")

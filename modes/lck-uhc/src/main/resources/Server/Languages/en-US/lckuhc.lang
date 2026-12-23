@@ -1,0 +1,15 @@
+name = Low Cost Killer
+
+category.game = Game
+
+option.InternTime = Interns hiring [s]
+
+role.reveal = Check your phone
+
+phone.name = Open phone
+phone.description = Shows your phone and your cover.
+phone.noRole = No cover yet
+phone.hint = Press
+
+role.courier.name = Courier
+role.courier.description = You move 30% faster.

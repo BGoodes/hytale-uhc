@@ -1,15 +1,13 @@
 package fr.bgoodes.uhc.scenario.superheroes;
 
-import com.hypixel.hytale.event.EventPriority;
 import com.hypixel.hytale.event.EventRegistry;
-import com.hypixel.hytale.server.core.HytaleServer;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.Universe;
 import fr.bgoodes.uhc.UHC;
 import fr.bgoodes.uhc.event.game.GameStartedEvent;
-import fr.bgoodes.uhc.event.modifier.ModifierChangeEvent;
 import fr.bgoodes.uhc.service.team.Team;
 import fr.bgoodes.uhc.util.UHCMessageUtil;
+import fr.bgoodes.uhc.util.UHCModifierUtil;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -25,7 +23,7 @@ class SuperHeroesListener {
     }
 
     void register(EventRegistry eventRegistry) {
-        eventRegistry.register(EventPriority.LAST, GameStartedEvent.class, _ -> onGameStarted());
+        eventRegistry.register(GameStartedEvent.class, _ -> onGameStarted());
     }
 
     private void onGameStarted() {
@@ -64,9 +62,7 @@ class SuperHeroesListener {
     }
 
     private void give(UUID uuid, HeroPower power) {
-        HytaleServer.get().getEventBus()
-                .dispatchFor(ModifierChangeEvent.class)
-                .dispatch(new ModifierChangeEvent(uuid, power.getStat(), SuperHeroes.SCENARIO_ID, power.getValue()));
+        UHCModifierUtil.change(uuid, power.getStat(), SuperHeroes.SCENARIO_ID, power.getValue());
 
         PlayerRef playerRef = Universe.get().getPlayer(uuid);
 

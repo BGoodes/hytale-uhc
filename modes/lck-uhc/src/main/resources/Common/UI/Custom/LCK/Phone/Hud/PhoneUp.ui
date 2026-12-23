@@ -1,0 +1,8 @@
+Sprite {
+    Anchor: (Width: 400, Height: 375);
+    TexturePath: "PhoneUp.png";
+    Frame: (Width: 160, Height: 150, PerRow: 5, Count: 15);
+    FramesPerSecond: 40;
+    RepeatCount: 1;
+    KeepLastFrame: true;
+}

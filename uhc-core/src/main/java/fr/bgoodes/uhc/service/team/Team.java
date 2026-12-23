@@ -15,12 +15,14 @@ public class Team {
     private final String id;
     private final Message name;
     private final @Nullable Color color;
+    private final int maxSize;
     private final Set<UUID> members = new HashSet<>();
 
-    Team(String id, Message name, @Nullable Color color) {
+    Team(String id, Message name, @Nullable Color color, int maxSize) {
         this.id = id;
         this.name = name;
         this.color = color;
+        this.maxSize = maxSize;
     }
 
     public @NotNull String getId() {
@@ -35,8 +37,16 @@ public class Team {
         return color;
     }
 
+    public int getMaxSize() {
+        return maxSize;
+    }
+
     public synchronized @NotNull Set<UUID> getMembers() {
         return Set.copyOf(members);
+    }
+
+    public synchronized boolean isFull() {
+        return members.size() >= maxSize;
     }
 
     public boolean isAlive() {

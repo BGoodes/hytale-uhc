@@ -10,7 +10,6 @@ import fr.bgoodes.uhc.service.flag.FlagService;
 import fr.bgoodes.uhc.service.flag.impl.UHCFlag;
 import fr.bgoodes.uhc.service.state.model.IGameState;
 import fr.bgoodes.uhc.util.UHCKitUtil;
-import fr.bgoodes.uhc.util.UHCMessageUtil;
 import fr.bgoodes.uhc.util.UHCModifierUtil;
 import fr.bgoodes.uhc.util.UHCPlayerUtil;
 import fr.bgoodes.uhc.util.UHCSoundUtil;
@@ -25,7 +24,6 @@ public class StartingState implements IGameState {
 
     public static final String STATE_ID = "starting";
 
-    private static final int COUNTDOWN = 20;
     private static final Set<Integer> TITLES = Set.of(15, 10, 5, 4, 3, 2, 1);
 
     private volatile boolean spawned;
@@ -34,7 +32,7 @@ public class StartingState implements IGameState {
     @Override
     public void start() {
         this.spawned = false;
-        this.time = COUNTDOWN;
+        this.time = getCountdown();
 
         prepareGame();
         assignTeams();
@@ -45,7 +43,6 @@ public class StartingState implements IGameState {
                 UHC.LOGGER.atSevere().withCause(error).log("Failed to spawn participants");
             }
 
-            UHCMessageUtil.broadcast(UHCMessageUtil.tr("uhc.game.starting.chat").param("seconds", COUNTDOWN));
             this.spawned = true;
         });
     }
@@ -60,11 +57,14 @@ public class StartingState implements IGameState {
             UHCTitleUtil.broadcast(Message.raw(String.valueOf(time)), null, 1);
             UHCSoundUtil.broadcast("SFX_Axe_Iron_Impact");
         } else if (time <= 0) {
-            UHCSoundUtil.broadcast("SFX_Rex_Alerted");
             UHC.get().getStateService().changeGameState(PlayingState.STATE_ID);
         }
 
         time--;
+    }
+
+    protected int getCountdown() {
+        return 20;
     }
 
     @Override
@@ -77,15 +77,12 @@ public class StartingState implements IGameState {
         FlagService flagService = UHC.get().getFlagService();
 
         flagService.setEnabled(UHCFlag.NEW_PLAYERS, false);
-        flagService.setEnabled(UHCFlag.HUD_STATS, true);
         flagService.setEnabled(UHCFlag.FREEZE, true);
 
         UHC.get().getWorldBorderService().setRadius(UHC.get().getGameConfig().borderStartRadius.get());
     }
 
     protected void assignTeams() {
-        UHCTeamUtil.removeOfflineMembers();
-
         if (UHCTeamUtil.isSolo()) {
             Universe.get().getPlayers().forEach(UHCTeamUtil::createSoloTeam);
         } else {

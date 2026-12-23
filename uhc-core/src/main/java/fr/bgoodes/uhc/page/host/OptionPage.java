@@ -42,14 +42,14 @@ public abstract class OptionPage extends InteractiveCustomUIPage<OptionPage.Data
 
     private static final String REFUSED_SOUND = "SFX_Bow_No_Ammo";
 
-    protected record Category(Message name, List<Option<?>> options) {}
+    public record Category(@NotNull Message name, @NotNull List<Option<?>> options) {}
 
     private final HostTab tab;
     private final List<Category> categories;
     private final Map<Option<?>, Integer> rows = new HashMap<>();
     private int selectedCategory = 0;
 
-    OptionPage(@NotNull PlayerRef playerRef, @NotNull HostTab tab, @NotNull List<Category> categories) {
+    protected OptionPage(@NotNull PlayerRef playerRef, @NotNull HostTab tab, @NotNull List<Category> categories) {
         super(playerRef, CustomPageLifetime.CanDismiss, Data.CODEC);
         this.tab = tab;
         this.categories = categories;

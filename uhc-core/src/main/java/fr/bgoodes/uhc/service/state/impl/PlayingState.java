@@ -3,13 +3,14 @@ package fr.bgoodes.uhc.service.state.impl;
 import com.hypixel.hytale.event.IEventBus;
 import com.hypixel.hytale.server.core.HytaleServer;
 import com.hypixel.hytale.server.core.modules.time.WorldTimeResource;
+import com.hypixel.hytale.server.core.ui.Value;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.World;
 import fr.bgoodes.uhc.UHC;
 import fr.bgoodes.uhc.event.game.BorderShrinkEvent;
 import fr.bgoodes.uhc.event.game.GameStartedEvent;
-import fr.bgoodes.uhc.event.game.InvincibilityEndedEvent;
-import fr.bgoodes.uhc.event.game.PvpEnabledEvent;
+import fr.bgoodes.uhc.event.game.InvincibilityEndEvent;
+import fr.bgoodes.uhc.event.game.PvpEnableEvent;
 import fr.bgoodes.uhc.service.config.impl.game.BorderPhase;
 import fr.bgoodes.uhc.service.config.impl.game.GameConfig;
 import fr.bgoodes.uhc.service.flag.impl.UHCFlag;
@@ -20,6 +21,9 @@ import fr.bgoodes.uhc.util.UHCTimeUtil;
 
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class PlayingState implements IGameState {
 
@@ -57,6 +61,20 @@ public class PlayingState implements IGameState {
         return time;
     }
 
+    public @NotNull List<Countdown> getCountdowns() {
+        GameConfig config = UHC.get().getGameConfig();
+        List<Countdown> countdowns = new ArrayList<>();
+
+        countdowns.add(new Countdown(config.invincibilityTime.get(), "uhc.hud.countdown.invincibility", PlayingHud.INVINCIBILITY_ICON, PlayingHud.INVINCIBILITY_COLOR));
+        countdowns.add(new Countdown(config.pvpTime.get(), "uhc.hud.countdown.pvp", PlayingHud.PVP_ICON, PlayingHud.PVP_COLOR));
+
+        for (BorderPhase phase : config.borderPhases.get()) {
+            countdowns.add(new Countdown(phase.time(), "uhc.hud.countdown.border", PlayingHud.BORDER_ICON, PlayingHud.BORDER_COLOR));
+        }
+
+        return countdowns;
+    }
+
     @Override
     public @Nullable UHCHud createHud(@NotNull PlayerRef playerRef) {
         return new PlayingHud(playerRef, this);
@@ -67,22 +85,23 @@ public class PlayingState implements IGameState {
         worldTimeResource.setDayTime(UHCTimeUtil.SUNRISE, world, world.getEntityStore().getStore());
 
         UHC.get().getFlagService().setEnabled(UHCFlag.BUILD, true);
+        UHC.get().getFlagService().setEnabled(UHCFlag.GAME_STARTED, true);
 
         HytaleServer.get().getEventBus()
                 .dispatchFor(GameStartedEvent.class)
                 .dispatch(new GameStartedEvent());
     }
 
-    private void dispatchTimedEvents() {
+    protected void dispatchTimedEvents() {
         GameConfig config = UHC.get().getGameConfig();
         IEventBus eventBus = HytaleServer.get().getEventBus();
 
         if (time == config.invincibilityTime.get()) {
-            eventBus.dispatchFor(InvincibilityEndedEvent.class).dispatch(new InvincibilityEndedEvent());
+            eventBus.dispatchFor(InvincibilityEndEvent.class).dispatch(new InvincibilityEndEvent());
         }
 
         if (time == config.pvpTime.get()) {
-            eventBus.dispatchFor(PvpEnabledEvent.class).dispatch(new PvpEnabledEvent());
+            eventBus.dispatchFor(PvpEnableEvent.class).dispatch(new PvpEnableEvent());
         }
 
         for (BorderPhase phase : config.borderPhases.get()) {
@@ -91,4 +110,6 @@ public class PlayingState implements IGameState {
             }
         }
     }
+
+    public record Countdown(int time, @NotNull String key, @NotNull Value<String> icon, @NotNull Value<String> color) {}
 }

@@ -6,6 +6,8 @@ import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.Universe;
 import com.hypixel.hytale.server.core.util.MessageUtil;
 import fr.bgoodes.uhc.UHC;
+import fr.bgoodes.uhc.event.AnnouncementEvent;
+import fr.bgoodes.uhc.service.hud.model.Title;
 import org.jetbrains.annotations.NotNull;
 
 import java.awt.*;
@@ -48,6 +50,19 @@ public class UHCMessageUtil {
                 playerRef -> UHCMessageUtil.send(playerRef, message, prefix)
         );
         UHC.LOGGER.atInfo().log(MessageUtil.toAnsiString(message).toString());
+    }
+
+    public static void announce(@NotNull AnnouncementEvent event) {
+        Title title = event.getTitle();
+        String sound = event.getSound();
+
+        if (title != null) {
+            UHCTitleUtil.broadcast(title);
+        }
+
+        if (sound != null) {
+            UHCSoundUtil.broadcast(sound);
+        }
     }
 
     public static @NotNull Message tag(@NotNull String symbol, @NotNull Color color) {

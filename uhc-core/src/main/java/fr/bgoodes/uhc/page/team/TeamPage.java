@@ -7,7 +7,6 @@ import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.protocol.packets.interface_.CustomPageLifetime;
 import com.hypixel.hytale.protocol.packets.interface_.CustomUIEventBindingType;
-import com.hypixel.hytale.server.core.HytaleServer;
 import com.hypixel.hytale.server.core.Message;
 import com.hypixel.hytale.server.core.entity.entities.player.pages.InteractiveCustomUIPage;
 import com.hypixel.hytale.server.core.ui.builder.EventData;
@@ -80,9 +79,7 @@ public class TeamPage extends InteractiveCustomUIPage<TeamPage.Data> {
 
         String teamId = "Join".equals(data.action) ? data.id : null;
 
-        TeamChangeEvent event = HytaleServer.get().getEventBus()
-                .dispatchFor(TeamChangeEvent.class)
-                .dispatch(new TeamChangeEvent(playerRef.getUuid(), teamId));
+        TeamChangeEvent event = UHCTeamUtil.changeTeam(playerRef.getUuid(), teamId);
 
         if (event.isCancelled()) {
             UHCSoundUtil.send(playerRef, REFUSED_SOUND);
@@ -121,7 +118,6 @@ public class TeamPage extends InteractiveCustomUIPage<TeamPage.Data> {
     private void buildTeams(UICommandBuilder ui, UIEventBuilder events) {
         TeamService teamService = UHC.get().getTeamService();
         Team ownTeam = teamService.getPlayerTeam(playerRef.getUuid());
-        int teamSize = UHC.get().getGameConfig().teamSize.get();
         int index = 0;
 
         ui.clear("#TeamGrid");
@@ -130,6 +126,7 @@ public class TeamPage extends InteractiveCustomUIPage<TeamPage.Data> {
             Color color = team.getColor() != null ? team.getColor() : NO_COLOR;
             String card = "#TeamGrid[" + index++ + "]";
             List<String> members = memberNames(team);
+            int teamSize = team.getMaxSize();
             boolean own = team == ownTeam;
             boolean full = members.size() >= teamSize;
 

@@ -21,25 +21,19 @@ connection.host.missing = This game has no host yet. Use /uhc host claim to beco
 
 # === game ===
 
-game.starting.chat = The game starts in {seconds} seconds!
-game.start.chat = The game has started!!!
 game.start.title = UHC
 
 game.end.title = Game over!
 game.end.winner = {name} wins the game!
 game.end.draw = Game over: no winner.
-game.end.closing = The server will close in 1 minute.
 
-game.invincibility.chat = You are no longer invincible.
 game.invincibility.title = Invincibility over!
 
-game.pvp.chat = PVP is now enabled.
 game.pvp.title = PVP enabled!
 game.pvp.denied = PVP is not enabled yet.
 
-game.border.chat = The border is shrinking to {radius} blocks.
 game.border.title = The border is shrinking!
-game.border.reached = The border has reached {radius} blocks.
+game.border.subtitle = Down to {radius} blocks
 
 game.death.player = {player} died.
 game.death.killed = {player} was killed by {killer}.
@@ -56,9 +50,10 @@ broadcast.warn = Warning
 
 # === hud ===
 
-hud.countdown.invincibility = Invincibility ends: {time}
-hud.countdown.pvp = PVP starts: {time}
-hud.countdown.border = Border shrinks: {time}
+hud.countdown.invincibility = Invincibility ends
+hud.countdown.pvp = PVP starts
+hud.countdown.border = Border shrinks
+hud.border = Border
 
 hud.lobby.choose = Choose your team: /uhc team
 hud.lobby.team = Team {team} ({count}/{size})
@@ -69,6 +64,7 @@ page.host.title = Game configuration
 page.host.edit = Edit
 
 page.host.tab.game = Game
+page.host.tab.mode = Game Mode
 page.host.tab.scenarios = Scenarios
 page.host.tab.cohosts = Co-hosts
 

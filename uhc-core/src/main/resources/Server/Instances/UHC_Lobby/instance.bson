@@ -16,7 +16,6 @@
     }
   },
   "GameMode": "Adventure",
-  "GameplayConfig": "UHC_Lobby",
   "IsPvpEnabled": false,
   "IsFallDamageEnabled": false,
   "IsSpawningNPC": false,
