@@ -51,6 +51,7 @@ public class TeamListener {
     private void onPlayerDisconnect(PlayerDisconnectEvent event) {
         if (UHC.get().getFlagService().isEnabled(UHCFlag.NEW_PLAYERS)) {
             UHCTeamUtil.changeTeam(event.getPlayerRef().getUuid(), null);
+            UHC.get().getPlayerService().removeObserver(event.getPlayerRef().getUuid());
         }
     }
 
@@ -97,6 +98,10 @@ public class TeamListener {
     }
 
     private void onTeamChanged(TeamChangedEvent event) {
+        if (event.getTo() != null) {
+            UHC.get().getPlayerService().removeObserver(event.getUuid());
+        }
+
         UHCTeamUtil.updateNameColor(event.getUuid());
         TeamPage.refreshAll();
     }

@@ -138,7 +138,7 @@ public class UHCTeamUtil {
         TeamService teamService = UHC.get().getTeamService();
         String teamId = playerRef.getUuid().toString();
 
-        if (teamService.getPlayerTeam(playerRef.getUuid()) != null) {
+        if (teamService.getPlayerTeam(playerRef.getUuid()) != null || UHC.get().getPlayerService().isObserver(playerRef.getUuid())) {
             return;
         }
 
@@ -153,7 +153,7 @@ public class UHCTeamUtil {
         Collections.shuffle(players);
 
         for (PlayerRef playerRef : players) {
-            if (teamService.getPlayerTeam(playerRef.getUuid()) != null) {
+            if (teamService.getPlayerTeam(playerRef.getUuid()) != null || UHC.get().getPlayerService().isObserver(playerRef.getUuid())) {
                 continue;
             }
 

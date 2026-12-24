@@ -13,6 +13,7 @@ import java.util.UUID;
 public class PlayerService {
 
     private final Set<UUID> participants = new HashSet<>();
+    private final Set<UUID> observers = new HashSet<>();
 
     private final Map<UUID, Instant> disconnections = new HashMap<>();
     private final Map<UUID, Integer> kills = new HashMap<>();
@@ -33,6 +34,18 @@ public class PlayerService {
     public synchronized boolean removeParticipant(@NotNull UUID uuid) {
         disconnections.remove(uuid);
         return participants.remove(uuid);
+    }
+
+    public synchronized boolean isObserver(@NotNull UUID uuid) {
+        return observers.contains(uuid);
+    }
+
+    public synchronized void addObserver(@NotNull UUID uuid) {
+        observers.add(uuid);
+    }
+
+    public synchronized void removeObserver(@NotNull UUID uuid) {
+        observers.remove(uuid);
     }
 
     public synchronized @NotNull Map<UUID, Instant> getDisconnections() {

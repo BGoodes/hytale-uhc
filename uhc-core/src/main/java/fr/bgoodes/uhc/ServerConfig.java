@@ -112,7 +112,8 @@ public class ServerConfig {
 
         private Set<String> permissions = Set.of(
                 "uhc.host.config",
-                "uhc.host.broadcast"
+                "uhc.host.broadcast",
+                "uhc.host.spectate"
         );
 
         public Set<String> getPermissions() {

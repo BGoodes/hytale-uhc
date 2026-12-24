@@ -6,6 +6,7 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
@@ -22,9 +23,9 @@ public class PermissionService {
     public static final String CO_HOST_PERMISSION = "uhc.host.cohost";
 
     public synchronized void initialize(@NotNull ServerConfig serverConfig) {
-        createGroup(HOST_GROUP, serverConfig.getHost().getPermissions());
-        createGroup(CO_HOST_GROUP, serverConfig.getCoHost().getPermissions());
-        createGroup(SPECTATOR_GROUP, serverConfig.getSpectator().getPermissions());
+        applyGroup(HOST_GROUP, serverConfig.getHost().getPermissions());
+        applyGroup(CO_HOST_GROUP, serverConfig.getCoHost().getPermissions());
+        applyGroup(SPECTATOR_GROUP, serverConfig.getSpectator().getPermissions());
     }
 
     public synchronized boolean hasHost() {
@@ -111,9 +112,12 @@ public class PermissionService {
         }
     }
 
-    private void createGroup(String group, Set<String> permissions) {
-        if (!PermissionsModule.get().getAllRegisteredGroups().contains(group)) {
-            PermissionsModule.get().addGroupPermission(group, permissions);
-        }
+    private void applyGroup(String group, Set<String> permissions) {
+        PermissionsModule permissionsModule = PermissionsModule.get();
+        Set<String> removed = new HashSet<>(permissionsModule.getFirstPermissionProvider().getGroupPermissions(group));
+        removed.removeAll(permissions);
+
+        permissionsModule.addGroupPermission(group, permissions);
+        permissionsModule.removeGroupPermission(group, removed);
     }
 }

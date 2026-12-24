@@ -20,15 +20,19 @@ import fr.bgoodes.uhc.UHC;
 import fr.bgoodes.uhc.event.participant.ParticipantReviveEvent;
 import fr.bgoodes.uhc.page.host.HostPage;
 import fr.bgoodes.uhc.service.PermissionService;
+import fr.bgoodes.uhc.service.PlayerService;
+import fr.bgoodes.uhc.service.flag.impl.UHCFlag;
 import fr.bgoodes.uhc.service.state.impl.StartingState;
 import fr.bgoodes.uhc.util.UHCKitUtil;
 import fr.bgoodes.uhc.util.UHCMessageUtil;
 import fr.bgoodes.uhc.util.UHCSoundUtil;
+import fr.bgoodes.uhc.util.UHCTeamUtil;
 import org.jetbrains.annotations.NotNull;
 
 import java.awt.Color;
 import java.util.List;
 import java.util.Objects;
+import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 
 public class HostCommand extends AbstractCommandCollection {
@@ -41,6 +45,7 @@ public class HostCommand extends AbstractCommandCollection {
         this.addSubCommand(new ClaimCommand("claim", "Claim the UHC as host"));
         this.addSubCommand(new ConfigCommand("config", "Configure the UHC"));
         this.addSubCommand(new StartCommand("start", "Start the UHC"));
+        this.addSubCommand(new SpectateCommand("spectate", "Choose to play or to spectate the next game"));
         this.addSubCommand(new ReviveCommand("revive", "Revive a dead player"));
         this.addSubCommand(new KitCommand("kit", "Give the starting inventory to every player"));
         this.addSubCommand(new BroadcastCommand("info", "Send an information to every player", "uhc.broadcast.info", Color.GREEN, Color.WHITE));
@@ -121,6 +126,38 @@ public class HostCommand extends AbstractCommandCollection {
             }
 
             return CompletableFuture.completedFuture(null);
+        }
+    }
+
+    private static class SpectateCommand extends AbstractPlayerCommand {
+
+        public SpectateCommand(@NotNull String name, @NotNull String description) {
+            super(name, description);
+
+            this.requirePermission("uhc.host.spectate");
+        }
+
+        @Override
+        protected void execute(
+                @NotNull CommandContext commandContext,
+                @NotNull Store<EntityStore> store,
+                @NotNull Ref<EntityStore> ref,
+                @NotNull PlayerRef playerRef,
+                @NotNull World world
+        ) {
+            PlayerService playerService = UHC.get().getPlayerService();
+            UUID uuid = playerRef.getUuid();
+
+            if (!UHC.get().getFlagService().isEnabled(UHCFlag.NEW_PLAYERS)) {
+                UHCMessageUtil.send(playerRef, UHCMessageUtil.tr("uhc.command.host.spectate.failure").color(UHCMessageUtil.ERROR_COLOR));
+            } else if (playerService.isObserver(uuid)) {
+                playerService.removeObserver(uuid);
+                UHCMessageUtil.send(playerRef, UHCMessageUtil.tr("uhc.command.host.spectate.disabled").color(UHCMessageUtil.SUCCESS_COLOR));
+            } else {
+                playerService.addObserver(uuid);
+                UHCTeamUtil.changeTeam(uuid, null);
+                UHCMessageUtil.send(playerRef, UHCMessageUtil.tr("uhc.command.host.spectate.enabled").color(UHCMessageUtil.SUCCESS_COLOR));
+            }
         }
     }
 
