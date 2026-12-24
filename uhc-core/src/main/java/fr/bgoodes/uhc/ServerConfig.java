@@ -37,7 +37,7 @@ public class ServerConfig {
     private Host host = new Host();
     private CoHost coHost = new CoHost();
     private Spectator spectator = new Spectator();
-    private boolean hostRequired = true;
+    private boolean hostRequired = false;
     private String lobbyInstance = "UHC_Lobby";
     private int spawnMaxAttempts = 20;
     private int pregenerateRadius = 0;

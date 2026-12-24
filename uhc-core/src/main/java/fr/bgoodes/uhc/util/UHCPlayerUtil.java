@@ -32,7 +32,7 @@ import java.util.concurrent.CompletableFuture;
 
 public class UHCPlayerUtil {
 
-    public static final String SPECTATOR_GAME_MODE_TYPE_ID = "Spectator";
+    public static final String SPECTATOR_GAME_MODE_TYPE_ID = "UHC_Spectator";
 
     private UHCPlayerUtil() {}
 
