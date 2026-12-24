@@ -22,6 +22,7 @@ import com.hypixel.hytale.server.core.universe.Universe;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import fr.bgoodes.uhc.UHC;
+import fr.bgoodes.uhc.service.flag.impl.UHCFlag;
 import org.jetbrains.annotations.NotNull;
 import org.joml.Vector3d;
 
@@ -79,6 +80,11 @@ public class UHCPlayerUtil {
                 player.getPageManager().closePage(ref, store);
             }
         });
+    }
+
+    public static boolean isSpectator(@NotNull PlayerRef playerRef) {
+        return !UHC.get().getFlagService().isEnabled(UHCFlag.NEW_PLAYERS) &&
+                !UHC.get().getPlayerService().isParticipant(playerRef.getUuid());
     }
 
     public static void setSpectator(@NotNull PlayerRef playerRef) {
