@@ -7,7 +7,6 @@ import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.protocol.packets.interface_.CustomPageLifetime;
 import com.hypixel.hytale.protocol.packets.interface_.CustomUIEventBindingType;
-import com.hypixel.hytale.server.core.HytaleServer;
 import com.hypixel.hytale.server.core.Message;
 import com.hypixel.hytale.server.core.entity.entities.Player;
 import com.hypixel.hytale.server.core.entity.entities.player.pages.CustomUIPage;
@@ -29,6 +28,7 @@ import fr.bgoodes.uhc.service.config.model.ScenarioConfig;
 import fr.bgoodes.uhc.service.scenario.ScenarioService;
 import fr.bgoodes.uhc.service.scenario.UHCScenario;
 import fr.bgoodes.uhc.util.UHCMessageUtil;
+import fr.bgoodes.uhc.util.UHCOptionUtil;
 import fr.bgoodes.uhc.util.UHCSoundUtil;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -228,11 +228,7 @@ public class ScenarioPage extends InteractiveCustomUIPage<ScenarioPage.Data> {
 
         ScenarioConfig config = scenario.getConfig();
 
-        OptionChangeEvent event = HytaleServer.get().getEventBus()
-                .dispatchFor(OptionChangeEvent.class)
-                .dispatch(new OptionChangeEvent(playerRef, config.enabled, !config.enabled.get()));
-
-        if (event.isCancelled()) {
+        if (!UHCOptionUtil.change(playerRef, config.enabled, !config.enabled.get())) {
             UHCSoundUtil.send(playerRef, REFUSED_SOUND);
         }
     }
@@ -307,19 +303,11 @@ public class ScenarioPage extends InteractiveCustomUIPage<ScenarioPage.Data> {
 
             OptionChangeEvent event = OptionRows.request(option, data.text, data.bool, data.phase, data.field, playerRef);
 
-            if (event == null) {
-                UHCSoundUtil.send(playerRef, REFUSED_SOUND);
-                buildOptions(ui, events);
+            if (event != null && Objects.deepEquals(event.getNewValue(), option.get())) {
                 return;
             }
 
-            if (Objects.deepEquals(event.getNewValue(), option.get())) {
-                return;
-            }
-
-            HytaleServer.get().getEventBus().dispatchFor(OptionChangeEvent.class).dispatch(event);
-
-            if (event.isCancelled()) {
+            if (event == null || !UHCOptionUtil.change(event)) {
                 UHCSoundUtil.send(playerRef, REFUSED_SOUND);
                 buildOptions(ui, events);
             } else if (option instanceof BorderPhasesOption) {

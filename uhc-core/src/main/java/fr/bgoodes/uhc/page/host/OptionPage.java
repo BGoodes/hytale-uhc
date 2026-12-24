@@ -7,7 +7,6 @@ import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.protocol.packets.interface_.CustomPageLifetime;
 import com.hypixel.hytale.protocol.packets.interface_.CustomUIEventBindingType;
-import com.hypixel.hytale.server.core.HytaleServer;
 import com.hypixel.hytale.server.core.Message;
 import com.hypixel.hytale.server.core.entity.entities.player.pages.InteractiveCustomUIPage;
 import com.hypixel.hytale.server.core.ui.Value;
@@ -23,6 +22,7 @@ import fr.bgoodes.uhc.service.config.impl.game.BorderPhasesOption;
 import fr.bgoodes.uhc.service.config.impl.game.KitOption;
 import fr.bgoodes.uhc.service.config.model.Option;
 import fr.bgoodes.uhc.util.UHCMessageUtil;
+import fr.bgoodes.uhc.util.UHCOptionUtil;
 import fr.bgoodes.uhc.util.UHCSoundUtil;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -156,19 +156,11 @@ public abstract class OptionPage extends InteractiveCustomUIPage<OptionPage.Data
 
             OptionChangeEvent event = OptionRows.request(option, data.text, data.bool, data.phase, data.field, playerRef);
 
-            if (event == null) {
-                UHCSoundUtil.send(playerRef, REFUSED_SOUND);
-                buildOptions(ui, events);
+            if (event != null && Objects.deepEquals(event.getNewValue(), option.get())) {
                 return;
             }
 
-            if (Objects.deepEquals(event.getNewValue(), option.get())) {
-                return;
-            }
-
-            HytaleServer.get().getEventBus().dispatchFor(OptionChangeEvent.class).dispatch(event);
-
-            if (event.isCancelled()) {
+            if (event == null || !UHCOptionUtil.change(event)) {
                 UHCSoundUtil.send(playerRef, REFUSED_SOUND);
                 buildOptions(ui, events);
             } else if (option instanceof BorderPhasesOption) {
