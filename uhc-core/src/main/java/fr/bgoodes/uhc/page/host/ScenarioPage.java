@@ -9,6 +9,8 @@ import com.hypixel.hytale.protocol.packets.interface_.CustomPageLifetime;
 import com.hypixel.hytale.protocol.packets.interface_.CustomUIEventBindingType;
 import com.hypixel.hytale.server.core.HytaleServer;
 import com.hypixel.hytale.server.core.Message;
+import com.hypixel.hytale.server.core.entity.entities.Player;
+import com.hypixel.hytale.server.core.entity.entities.player.pages.CustomUIPage;
 import com.hypixel.hytale.server.core.entity.entities.player.pages.InteractiveCustomUIPage;
 import com.hypixel.hytale.server.core.ui.Value;
 import com.hypixel.hytale.server.core.ui.builder.EventData;
@@ -18,8 +20,10 @@ import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import fr.bgoodes.uhc.UHC;
 import fr.bgoodes.uhc.event.option.OptionChangeEvent;
+import fr.bgoodes.uhc.page.host.row.InventoryRows;
 import fr.bgoodes.uhc.page.host.row.OptionRows;
 import fr.bgoodes.uhc.service.config.impl.game.BorderPhasesOption;
+import fr.bgoodes.uhc.service.config.impl.game.KitOption;
 import fr.bgoodes.uhc.service.config.model.Option;
 import fr.bgoodes.uhc.service.config.model.ScenarioConfig;
 import fr.bgoodes.uhc.service.scenario.ScenarioService;
@@ -86,13 +90,27 @@ public class ScenarioPage extends InteractiveCustomUIPage<ScenarioPage.Data> {
         events.addEventBinding(CustomUIEventBindingType.Activating, "#BackToGrid",
                 new EventData().append("Action", "Back"));
 
-        buildGrid(ui, events);
+        search = "";
+
+        if (selected != null) {
+            openOptions(selected.getId(), ui, events);
+        } else {
+            buildGrid(ui, events);
+        }
     }
 
     @Override
     public void handleDataEvent(@NotNull Ref<EntityStore> ref, @NotNull Store<EntityStore> store, @NotNull Data data) {
         if ("Tab".equals(data.action) && data.id != null) {
             HostTab.valueOf(data.id).open(playerRef, ref, store);
+            return;
+        }
+
+        if ("Options".equals(data.action) && openCustomOptions(data.id, ref, store)) {
+            return;
+        }
+
+        if ("EditItems".equals(data.action) && editItems(data.id, ref, store)) {
             return;
         }
 
@@ -217,6 +235,33 @@ public class ScenarioPage extends InteractiveCustomUIPage<ScenarioPage.Data> {
         if (event.isCancelled()) {
             UHCSoundUtil.send(playerRef, REFUSED_SOUND);
         }
+    }
+
+    private boolean openCustomOptions(@Nullable String id, Ref<EntityStore> ref, Store<EntityStore> store) {
+        UHCScenario scenario = id != null ? UHC.get().getScenarioService().getScenario(id) : null;
+        Player player = store.getComponent(ref, Player.getComponentType());
+        CustomUIPage page = scenario != null ? scenario.createOptionsPage(playerRef) : null;
+
+        if (player == null || page == null) {
+            return false;
+        }
+
+        player.getPageManager().openCustomPage(ref, store, page);
+        return true;
+    }
+
+    private boolean editItems(@Nullable String id, Ref<EntityStore> ref, Store<EntityStore> store) {
+        if (selected == null) {
+            return false;
+        }
+
+        for (Option<?> option : options(selected)) {
+            if (option.getKey().equals(id) && option instanceof KitOption kit) {
+                return InventoryRows.edit(kit, this, playerRef, ref, store);
+            }
+        }
+
+        return false;
     }
 
     private void openOptions(@Nullable String id, UICommandBuilder ui, UIEventBuilder events) {

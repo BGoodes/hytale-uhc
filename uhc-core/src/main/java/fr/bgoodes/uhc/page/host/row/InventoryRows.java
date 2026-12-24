@@ -9,6 +9,7 @@ import com.hypixel.hytale.protocol.packets.window.WindowType;
 import com.hypixel.hytale.server.core.Message;
 import com.hypixel.hytale.server.core.HytaleServer;
 import com.hypixel.hytale.server.core.entity.entities.Player;
+import com.hypixel.hytale.server.core.entity.entities.player.pages.CustomUIPage;
 import com.hypixel.hytale.server.core.entity.entities.player.windows.Window;
 import com.hypixel.hytale.server.core.inventory.InventoryUtils;
 import com.hypixel.hytale.server.core.ui.builder.EventData;
@@ -18,7 +19,6 @@ import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import fr.bgoodes.uhc.UHC;
 import fr.bgoodes.uhc.event.option.OptionChangeEvent;
-import fr.bgoodes.uhc.page.host.HostPage;
 import fr.bgoodes.uhc.service.flag.impl.UHCFlag;
 import fr.bgoodes.uhc.service.config.impl.game.KitOption;
 import fr.bgoodes.uhc.service.config.impl.game.KitSlot;
@@ -48,7 +48,7 @@ public final class InventoryRows {
         return 1;
     }
 
-    public static boolean edit(KitOption option, PlayerRef playerRef, Ref<EntityStore> ref, Store<EntityStore> store) {
+    public static boolean edit(KitOption option, CustomUIPage page, PlayerRef playerRef, Ref<EntityStore> ref, Store<EntityStore> store) {
         Player player = store.getComponent(ref, Player.getComponentType());
         Supplier<? extends Window> crafting = Window.CLIENT_REQUESTABLE_WINDOW_TYPES.get(WindowType.PocketCrafting);
 
@@ -58,7 +58,7 @@ public final class InventoryRows {
         }
 
         Window window = crafting.get();
-        window.registerCloseEvent(_ -> save(option, playerRef));
+        window.registerCloseEvent(_ -> save(option, page, playerRef));
 
         InventoryUtils.clear(ref, store);
         Player.setGameMode(ref, GameMode.Creative, store);
@@ -68,7 +68,7 @@ public final class InventoryRows {
         return true;
     }
 
-    private static void save(KitOption option, PlayerRef playerRef) {
+    private static void save(KitOption option, CustomUIPage page, PlayerRef playerRef) {
         Ref<EntityStore> ref = playerRef.getReference();
 
         if (ref == null || !ref.isValid()) {
@@ -87,18 +87,18 @@ public final class InventoryRows {
         }
 
         if (UHC.get().getFlagService().isEnabled(UHCFlag.CONFIG)) {
-            reopenHostPage(playerRef, ref);
+            reopen(page, ref);
         }
     }
 
-    private static void reopenHostPage(PlayerRef playerRef, Ref<EntityStore> ref) {
+    private static void reopen(CustomUIPage page, Ref<EntityStore> ref) {
         Store<EntityStore> store = ref.getStore();
 
         store.getExternalData().getWorld().execute(() -> {
             Player player = ref.isValid() ? store.getComponent(ref, Player.getComponentType()) : null;
 
             if (player != null) {
-                player.getPageManager().openCustomPage(ref, store, new HostPage(playerRef));
+                player.getPageManager().openCustomPage(ref, store, page);
             }
         });
     }

@@ -182,7 +182,7 @@ public abstract class OptionPage extends InteractiveCustomUIPage<OptionPage.Data
     private boolean editItems(Data data, Ref<EntityStore> ref, Store<EntityStore> store) {
         for (Option<?> option : categories.get(selectedCategory).options()) {
             if (option.getKey().equals(data.id) && option instanceof KitOption kit) {
-                return InventoryRows.edit(kit, playerRef, ref, store);
+                return InventoryRows.edit(kit, this, playerRef, ref, store);
             }
         }
 
