@@ -4,7 +4,6 @@ subprojects {
     apply(plugin = "java")
 
     group = "fr.bgoodes.uhc"
-    version = "0.7.0"
 
     repositories {
         mavenCentral()
