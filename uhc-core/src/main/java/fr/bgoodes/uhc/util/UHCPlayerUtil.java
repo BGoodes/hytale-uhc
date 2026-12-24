@@ -1,10 +1,6 @@
 package fr.bgoodes.uhc.util;
 
-import com.hypixel.hytale.component.AddReason;
-import com.hypixel.hytale.component.ComponentAccessor;
-import com.hypixel.hytale.component.Holder;
-import com.hypixel.hytale.component.Ref;
-import com.hypixel.hytale.component.Store;
+import com.hypixel.hytale.component.*;
 import com.hypixel.hytale.math.util.ChunkUtil;
 import com.hypixel.hytale.math.util.MathUtil;
 import com.hypixel.hytale.math.vector.Rotation3f;
@@ -111,6 +107,22 @@ public class UHCPlayerUtil {
 
         UHCTeleportUtil.findSurface(world, playerRef, 0, 0)
                 .thenAccept(location -> UHCTeleportUtil.teleport(playerRef, world, location));
+    }
+
+    public static void enterSpectatorMode(@NotNull PlayerRef playerRef) {
+        Ref<EntityStore> ref = playerRef.getReference();
+
+        if (ref == null || !ref.isValid()) {
+            return;
+        }
+
+        Store<EntityStore> store = ref.getStore();
+
+        store.getExternalData().getWorld().execute(() -> {
+            if (ref.isValid()) {
+                GameModeTypes.enterOnDeath(ref, store, SPECTATOR_GAME_MODE_TYPE_ID);
+            }
+        });
     }
 
     public static @NotNull List<ItemStack> getInventory(

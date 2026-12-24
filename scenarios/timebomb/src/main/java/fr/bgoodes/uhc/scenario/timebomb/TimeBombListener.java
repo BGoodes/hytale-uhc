@@ -3,6 +3,7 @@ package fr.bgoodes.uhc.scenario.timebomb;
 import com.hypixel.hytale.component.AddReason;
 import com.hypixel.hytale.component.ComponentType;
 import com.hypixel.hytale.component.Holder;
+import com.hypixel.hytale.event.EventPriority;
 import com.hypixel.hytale.event.EventRegistry;
 import com.hypixel.hytale.math.util.MathUtil;
 import com.hypixel.hytale.math.vector.Rotation3f;
@@ -38,7 +39,7 @@ class TimeBombListener {
     }
 
     void register(EventRegistry eventRegistry) {
-        eventRegistry.register(ParticipantDeathEvent.class, this::onDeath);
+        eventRegistry.register(EventPriority.LATE, ParticipantDeathEvent.class, this::onDeath);
     }
 
     private void onDeath(ParticipantDeathEvent event) {

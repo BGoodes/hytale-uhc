@@ -86,6 +86,7 @@ public class ParticipantListener {
 
         if (playerRef != null) {
             UHCPlayerUtil.clearInventory(playerRef);
+            UHCPlayerUtil.enterSpectatorMode(playerRef);
         } else {
             UHCPlayerUtil.clearStoredInventory(uuid);
         }
@@ -233,6 +234,10 @@ public class ParticipantListener {
             HytaleServer.get().getEventBus()
                     .dispatchFor(ParticipantDeathEvent.class)
                     .dispatch(event);
+
+            if (event.isCancelled()) {
+                UHC.get().getPlayerService().setDisconnected(uuid);
+            }
         }));
     }
 }

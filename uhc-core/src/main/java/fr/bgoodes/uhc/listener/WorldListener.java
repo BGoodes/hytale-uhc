@@ -15,7 +15,6 @@ import com.hypixel.hytale.server.core.universe.world.events.AllWorldsLoadedEvent
 import com.hypixel.hytale.server.core.universe.world.events.RemoveWorldEvent;
 import fr.bgoodes.uhc.UHC;
 import fr.bgoodes.uhc.service.WorldService;
-import fr.bgoodes.uhc.util.UHCPlayerUtil;
 import fr.bgoodes.uhc.util.UHCTeleportUtil;
 
 public class WorldListener {
@@ -71,7 +70,6 @@ public class WorldListener {
         config.setPvpEnabled(true);
 
         MutableDeathConfig deathConfig = new MutableDeathConfig();
-        deathConfig.setGameModeTypeOnDeath(UHCPlayerUtil.SPECTATOR_GAME_MODE_TYPE_ID);
         deathConfig.setItemsLossMode(DeathConfig.ItemsLossMode.NONE);
         deathConfig.setItemsDurabilityLossPercentage(0);
         config.setDeathConfigOverride(deathConfig);
