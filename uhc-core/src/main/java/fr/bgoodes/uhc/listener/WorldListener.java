@@ -51,7 +51,10 @@ public class WorldListener {
         String name = WorldService.GAME_WORLD;
 
         universe.makeWorld(name, universe.validateWorldPath(name), createConfig())
-                .thenAccept(worldService::setGameWorld)
+                .thenAccept(world -> {
+                    world.getWorldMapManager().getMarkerProviders().remove("blockMapMarkers");
+                    worldService.setGameWorld(world);
+                })
                 .exceptionally(error -> {
                     UHC.LOGGER.atSevere().withCause(error).log("Failed to create the game world");
                     return null;

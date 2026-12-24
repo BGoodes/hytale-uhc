@@ -10,6 +10,7 @@ import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.Universe;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import fr.bgoodes.uhc.UHC;
+import fr.bgoodes.uhc.event.MapVisibilityEvent;
 import fr.bgoodes.uhc.event.game.GameEndEvent;
 import fr.bgoodes.uhc.event.team.TeamChangeEvent;
 import fr.bgoodes.uhc.service.PlayerService;
@@ -86,6 +87,13 @@ public class UHCTeamUtil {
     }
 
     public static boolean isVisibleOnMap(@NotNull UUID viewer, @NotNull UUID other) {
+        return HytaleServer.get().getEventBus()
+                .dispatchFor(MapVisibilityEvent.class)
+                .dispatch(new MapVisibilityEvent(viewer, other, canSeeOnMap(viewer, other)))
+                .isVisible();
+    }
+
+    private static boolean canSeeOnMap(UUID viewer, UUID other) {
         PlayerService playerService = UHC.get().getPlayerService();
 
         if (!playerService.isParticipant(other)) {

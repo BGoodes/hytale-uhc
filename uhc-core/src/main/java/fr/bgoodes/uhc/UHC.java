@@ -105,7 +105,6 @@ public class UHC extends JavaPlugin {
         getEntityStoreRegistry().registerSystem(new DamageSystem());
         getEntityStoreRegistry().registerSystem(new ModifierDamageSystem());
         getEntityStoreRegistry().registerSystem(new DeathSystem());
-        getChunkStoreRegistry().registerSystem(new HiddenMapMarkerSystem());
 
         // listeners
         getEventRegistry().register(EventPriority.FIRST, ClockEvent.class, _ -> getStateService().onClock());
