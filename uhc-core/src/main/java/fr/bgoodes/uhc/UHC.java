@@ -94,8 +94,6 @@ public class UHC extends JavaPlugin {
         getStateService().registerGameState(PlayingState.STATE_ID, new PlayingState());
         getStateService().registerGameState(EndingState.STATE_ID, new EndingState());
 
-        getStateService().changeGameState(LobbyState.STATE_ID);
-
         // commands
         this.getCommandRegistry().registerCommand(new UHCCommand());
 
@@ -107,7 +105,6 @@ public class UHC extends JavaPlugin {
         getEntityStoreRegistry().registerSystem(new DamageSystem());
         getEntityStoreRegistry().registerSystem(new ModifierDamageSystem());
         getEntityStoreRegistry().registerSystem(new DeathSystem());
-        getChunkStoreRegistry().registerSystem(new BenchSystem());
         getChunkStoreRegistry().registerSystem(new HiddenMapMarkerSystem());
 
         // listeners
@@ -131,6 +128,7 @@ public class UHC extends JavaPlugin {
     protected void start() {
         getPermissionService().initialize(getServerConfig());
         getScenarioService().disableConflicts();
+        getStateService().changeGameState(LobbyState.STATE_ID);
 
         VoiceModule.get().setVoiceEnabled(gameConfig.proximityChat.get());
         VoiceModule.get().setMaxHearingDistance(gameConfig.proximityChatDistance.get());

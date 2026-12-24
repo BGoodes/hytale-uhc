@@ -1,0 +1,35 @@
+{
+  "Parent": "Spectator",
+  "InteractionOverrides": {
+    "Primary": {
+      "Interactions": [
+        {
+          "Type": "SpectateControl",
+          "Action": "Prev"
+        }
+      ],
+      "RequireNewClick": true,
+      "HudInputBindingEntry": "server.hud.inputBinding.spectatePreviousPlayer"
+    },
+    "Secondary": {
+      "Interactions": [
+        {
+          "Type": "SpectateControl",
+          "Action": "Next"
+        }
+      ],
+      "RequireNewClick": true,
+      "HudInputBindingEntry": "server.hud.inputBinding.spectateNextPlayer"
+    },
+    "Use": {
+      "Interactions": [
+        {
+          "Type": "SpectateControl",
+          "Action": "Detach"
+        }
+      ],
+      "RequireNewClick": true,
+      "HudInputBindingEntry": "server.hud.inputBinding.spectateFreeCamera"
+    }
+  }
+}

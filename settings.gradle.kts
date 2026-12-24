@@ -18,6 +18,9 @@ project(":hasteyboys").projectDir = file("scenarios/hasteyboys")
 include("quickbenches")
 project(":quickbenches").projectDir = file("scenarios/quickbenches")
 
+include("maxbenches")
+project(":maxbenches").projectDir = file("scenarios/maxbenches")
+
 include("nocrudetools")
 project(":nocrudetools").projectDir = file("scenarios/nocrudetools")
 
