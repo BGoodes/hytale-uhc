@@ -7,7 +7,6 @@ import com.hypixel.hytale.protocol.packets.interface_.CustomUIEventBindingType;
 import com.hypixel.hytale.protocol.packets.interface_.Page;
 import com.hypixel.hytale.protocol.packets.window.WindowType;
 import com.hypixel.hytale.server.core.Message;
-import com.hypixel.hytale.server.core.HytaleServer;
 import com.hypixel.hytale.server.core.entity.entities.Player;
 import com.hypixel.hytale.server.core.entity.entities.player.pages.CustomUIPage;
 import com.hypixel.hytale.server.core.entity.entities.player.windows.Window;
@@ -18,12 +17,12 @@ import com.hypixel.hytale.server.core.ui.builder.UIEventBuilder;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import fr.bgoodes.uhc.UHC;
-import fr.bgoodes.uhc.event.option.OptionChangeEvent;
 import fr.bgoodes.uhc.service.flag.impl.UHCFlag;
 import fr.bgoodes.uhc.service.config.impl.game.KitOption;
 import fr.bgoodes.uhc.service.config.impl.game.KitSlot;
 import fr.bgoodes.uhc.util.UHCKitUtil;
 import fr.bgoodes.uhc.util.UHCMessageUtil;
+import fr.bgoodes.uhc.util.UHCOptionUtil;
 import fr.bgoodes.uhc.util.UHCPlayerUtil;
 import fr.bgoodes.uhc.util.UHCSoundUtil;
 
@@ -78,11 +77,7 @@ public final class InventoryRows {
         KitSlot[] kit = UHCKitUtil.read(ref, ref.getStore());
         UHCPlayerUtil.reset(playerRef);
 
-        OptionChangeEvent event = HytaleServer.get().getEventBus()
-                .dispatchFor(OptionChangeEvent.class)
-                .dispatch(new OptionChangeEvent(playerRef, option, kit));
-
-        if (event.isCancelled()) {
+        if (!UHCOptionUtil.change(playerRef, option, kit)) {
             UHCSoundUtil.send(playerRef, REFUSED_SOUND);
         }
 

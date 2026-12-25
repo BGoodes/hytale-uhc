@@ -69,6 +69,7 @@ page.host.edit = Edit
 page.host.tab.game = Game
 page.host.tab.mode = Game Mode
 page.host.tab.scenarios = Scenarios
+page.host.tab.presets = Presets
 page.host.tab.cohosts = Co-hosts
 
 page.host.category.teams = Teams
@@ -85,6 +86,22 @@ page.host.phase.radius = Radius
 page.host.phase.speed = Speed [b/s]
 page.host.phase.remove = Remove
 page.host.phase.add = Add a phase
+
+# === preset page ===
+
+page.preset.title = Presets
+page.preset.name = Preset name
+page.preset.save = Save
+page.preset.load = Load
+page.preset.delete = Delete
+page.preset.empty = No preset
+page.preset.saved = Preset "{preset}" saved.
+page.preset.loaded = Preset "{preset}" loaded.
+page.preset.partial = Preset "{preset}" loaded, {count} setting(s) refused.
+page.preset.refused = Preset "{preset}" cannot be loaded.
+page.preset.deleted = Preset "{preset}" deleted.
+page.preset.invalid = Invalid name: letters, digits, spaces, - and _ only (32 characters max).
+page.preset.error = The preset could not be read or saved.
 
 # === co-host page ===
 

@@ -69,6 +69,7 @@ page.host.edit = Modifier
 page.host.tab.game = Partie
 page.host.tab.mode = Mode de jeu
 page.host.tab.scenarios = Scénarios
+page.host.tab.presets = Presets
 page.host.tab.cohosts = Adjoints
 
 page.host.category.teams = Équipes
@@ -85,6 +86,22 @@ page.host.phase.radius = Rayon
 page.host.phase.speed = Vitesse [b/s]
 page.host.phase.remove = Retirer
 page.host.phase.add = Ajouter une phase
+
+# === preset page ===
+
+page.preset.title = Presets
+page.preset.name = Nom du preset
+page.preset.save = Enregistrer
+page.preset.load = Charger
+page.preset.delete = Supprimer
+page.preset.empty = Aucun preset
+page.preset.saved = Preset « {preset} » enregistré.
+page.preset.loaded = Preset « {preset} » chargé.
+page.preset.partial = Preset « {preset} » chargé, {count} réglage(s) refusé(s).
+page.preset.refused = Le preset « {preset} » ne peut pas être chargé.
+page.preset.deleted = Preset « {preset} » supprimé.
+page.preset.invalid = Nom invalide : lettres, chiffres, espaces, - et _ uniquement (32 caractères max).
+page.preset.error = Le preset n'a pas pu être lu ou enregistré.
 
 # === co-host page ===
 

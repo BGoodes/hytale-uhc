@@ -25,6 +25,7 @@ public enum HostTab {
     GAME("uhc.page.host.tab.game", HostPage::new, null),
     MODE("uhc.page.host.tab.mode", HostTab::createModePage, null),
     SCENARIOS("uhc.page.host.tab.scenarios", ScenarioPage::new, null),
+    PRESETS("uhc.page.host.tab.presets", PresetPage::new, null),
     CO_HOSTS("uhc.page.host.tab.cohosts", CoHostPage::new, PermissionService.CO_HOST_PERMISSION);
 
     private static final String TAB_BUTTON = "Host/TabButton.ui";

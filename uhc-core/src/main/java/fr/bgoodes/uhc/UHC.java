@@ -16,6 +16,8 @@ import fr.bgoodes.uhc.service.config.impl.game.GameConfig;
 import fr.bgoodes.uhc.service.flag.FlagService;
 import fr.bgoodes.uhc.service.hud.HudService;
 import fr.bgoodes.uhc.service.modifier.ModifierService;
+import fr.bgoodes.uhc.service.preset.PresetService;
+import fr.bgoodes.uhc.service.preset.impl.FilePresetStorage;
 import fr.bgoodes.uhc.service.scenario.ScenarioService;
 import fr.bgoodes.uhc.service.state.StateService;
 import fr.bgoodes.uhc.service.state.impl.EndingState;
@@ -65,6 +67,7 @@ public class UHC extends JavaPlugin {
 
         // services
         services.register(ConfigService.class, new ConfigService(getDataDirectory()));
+        services.register(PresetService.class, new PresetService(new FilePresetStorage(getDataDirectory().resolve("presets"))));
         services.register(StateService.class, new StateService());
         services.register(ClockService.class, new ClockService());
         services.register(ScenarioService.class, new ScenarioService());
@@ -106,6 +109,7 @@ public class UHC extends JavaPlugin {
         new WorldListener().register(getEventRegistry());
         new OptionListener().register(getEventRegistry());
         new ScenarioListener().register(getEventRegistry());
+        new PresetListener().register(getEventRegistry());
         new GameListener().register(getEventRegistry());
         new BorderListener().register(getEventRegistry());
         new HudListener().register(getEventRegistry());
@@ -163,6 +167,10 @@ public class UHC extends JavaPlugin {
 
     public @NotNull ConfigService getConfigService() {
         return services.get(ConfigService.class);
+    }
+
+    public @NotNull PresetService getPresetService() {
+        return services.get(PresetService.class);
     }
 
     public @NotNull StateService getStateService() {
