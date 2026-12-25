@@ -71,6 +71,7 @@ public class StartingState implements IGameState {
     public void end() {
         UHC.get().getFlagService().setEnabled(UHCFlag.FREEZE, false);
         Universe.get().getPlayers().forEach(UHCModifierUtil::apply);
+        Universe.get().getPlayers().forEach(UHCPlayerUtil::heal);
     }
 
     protected void prepareGame() {

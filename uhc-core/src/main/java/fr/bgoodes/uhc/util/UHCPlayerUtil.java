@@ -50,8 +50,22 @@ public class UHCPlayerUtil {
             GameModeTypes.exit(ref, store);
             Player.setGameMode(ref, GameMode.Adventure, store);
             InventoryUtils.clear(ref, store);
+        });
 
-            EntityStatMap statMap = store.getComponent(ref, EntityStatMap.getComponentType());
+        heal(playerRef);
+    }
+
+    public static void heal(@NotNull PlayerRef playerRef) {
+        Ref<EntityStore> ref = playerRef.getReference();
+
+        if (ref == null || !ref.isValid()) {
+            return;
+        }
+
+        Store<EntityStore> store = ref.getStore();
+
+        store.getExternalData().getWorld().execute(() -> {
+            EntityStatMap statMap = ref.isValid() ? store.getComponent(ref, EntityStatMap.getComponentType()) : null;
 
             if (statMap != null) {
                 statMap.maximizeStatValue(DefaultEntityStatTypes.getHealth());
