@@ -1,5 +1,6 @@
 package fr.bgoodes.uhc.service.config.impl.game;
 
+import fr.bgoodes.uhc.service.config.impl.option.KitOption;
 import fr.bgoodes.uhc.service.config.model.UHCConfig;
 import fr.bgoodes.uhc.service.team.TeamColor;
 import fr.bgoodes.uhc.service.config.impl.option.BooleanOption;

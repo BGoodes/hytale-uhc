@@ -23,7 +23,7 @@ import fr.bgoodes.uhc.event.participant.ParticipantSpawnEvent;
 import fr.bgoodes.uhc.event.team.TeamEliminatedEvent;
 import fr.bgoodes.uhc.service.PlayerService;
 import fr.bgoodes.uhc.service.WorldService;
-import fr.bgoodes.uhc.service.config.impl.game.KitSlot;
+import fr.bgoodes.uhc.service.config.impl.option.KitSlot;
 import fr.bgoodes.uhc.service.flag.FlagService;
 import fr.bgoodes.uhc.service.flag.impl.UHCFlag;
 import fr.bgoodes.uhc.service.team.Team;

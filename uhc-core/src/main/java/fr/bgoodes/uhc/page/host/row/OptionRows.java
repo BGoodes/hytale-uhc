@@ -9,7 +9,7 @@ import com.hypixel.hytale.server.core.universe.PlayerRef;
 import fr.bgoodes.uhc.UHC;
 import fr.bgoodes.uhc.event.option.OptionChangeEvent;
 import fr.bgoodes.uhc.service.config.impl.game.BorderPhasesOption;
-import fr.bgoodes.uhc.service.config.impl.game.KitOption;
+import fr.bgoodes.uhc.service.config.impl.option.KitOption;
 import fr.bgoodes.uhc.service.config.impl.option.BooleanOption;
 import fr.bgoodes.uhc.service.config.impl.option.EnumOption;
 import fr.bgoodes.uhc.service.config.impl.option.FloatOption;

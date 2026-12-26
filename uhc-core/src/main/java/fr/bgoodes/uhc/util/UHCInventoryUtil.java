@@ -18,7 +18,7 @@ import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.Universe;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import fr.bgoodes.uhc.service.config.impl.game.KitSlot;
+import fr.bgoodes.uhc.service.config.impl.option.KitSlot;
 import org.jetbrains.annotations.NotNull;
 import org.joml.Vector3d;
 
