@@ -34,6 +34,10 @@ $C.@DecoratedContainer {
       ScrollbarStyle: $C.@DefaultScrollbarStyle;
       Padding: (Horizontal: 15);
     }
+
+    Group #Footer {
+      LayoutMode: Top;
+    }
   }
 }
 

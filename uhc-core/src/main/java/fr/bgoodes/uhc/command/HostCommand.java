@@ -16,11 +16,12 @@ import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.hypixel.hytale.server.core.entity.entities.Player;
 import fr.bgoodes.uhc.UHC;
+import fr.bgoodes.uhc.event.game.GameStartEvent;
 import fr.bgoodes.uhc.page.host.HostPage;
 import fr.bgoodes.uhc.service.PermissionService;
 import fr.bgoodes.uhc.service.PlayerService;
 import fr.bgoodes.uhc.service.flag.impl.UHCFlag;
-import fr.bgoodes.uhc.service.state.impl.StartingState;
+import fr.bgoodes.uhc.util.UHCGameUtil;
 import fr.bgoodes.uhc.util.UHCInventoryUtil;
 import fr.bgoodes.uhc.util.UHCMessageUtil;
 import fr.bgoodes.uhc.util.UHCPlayerUtil;
@@ -104,24 +105,18 @@ public class HostCommand extends AbstractCommandCollection {
 
     private static class StartCommand extends AbstractAsyncCommand {
 
-        private boolean started = false;
-
         public StartCommand(String name, String description) {
             super(name, description);
 
-            this.requirePermission("uhc.host.start");
+            this.requirePermission(PermissionService.START_PERMISSION);
         }
 
         @Override
         protected @NotNull CompletableFuture<Void> executeAsync(@NotNull CommandContext context) {
+            GameStartEvent event = UHCGameUtil.start(context.sender() instanceof PlayerRef playerRef ? playerRef : null);
 
-            if (!UHC.get().getWorldService().hasGameWorld()) {
-                UHCMessageUtil.reply(context, UHCMessageUtil.tr("uhc.command.host.start.world").color(UHCMessageUtil.ERROR_COLOR));
-            } else if (!started) {
-                started = true;
-                UHC.get().getStateService().changeGameState(StartingState.STATE_ID);
-            } else {
-                UHCMessageUtil.reply(context, UHCMessageUtil.tr("uhc.command.host.start.failure").color(UHCMessageUtil.ERROR_COLOR));
+            if (event.isCancelled()) {
+                UHCMessageUtil.reply(context, event.getReason().color(UHCMessageUtil.ERROR_COLOR));
             }
 
             return CompletableFuture.completedFuture(null);

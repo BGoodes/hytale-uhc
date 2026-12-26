@@ -15,6 +15,7 @@ public class EndingState implements IGameState {
     public void start() {
         UHC.get().getFlagService().setEnabled(UHCFlag.PVP, true);
         UHC.get().getFlagService().setEnabled(UHCFlag.BUILD, true);
+        UHC.get().getFlagService().setEnabled(UHCFlag.CHECK_VICTORY, false);
         UHC.get().getFlagService().setEnabled(UHCFlag.GAME_ENDED, true);
 
         this.time = 60;

@@ -2,8 +2,6 @@
 
 command.host.claim.success = Vous êtes désormais l'hôte de la partie.
 command.host.claim.failure = Il y a déjà un host dans la partie.
-command.host.start.failure = La partie est déjà lancée.
-command.host.start.world = Le monde de jeu n'est pas encore prêt.
 command.host.spectate.enabled = Vous serez spectateur de la partie.
 command.host.spectate.disabled = Vous jouerez la partie.
 command.host.spectate.failure = La partie est déjà lancée.
@@ -25,6 +23,9 @@ connection.host.missing = Cette partie n'a pas encore d'host. Faites /uhc host c
 # === game ===
 
 game.start.title = UHC
+game.start.running = La partie est déjà lancée.
+game.start.world = Le monde de jeu n'est pas encore prêt.
+game.start.refused = La partie ne peut pas être lancée.
 
 game.end.title = Fin de la partie !
 game.end.winner = {name} remporte la partie !
@@ -65,6 +66,7 @@ hud.lobby.team = Équipe {team} ({count}/{size})
 
 page.host.title = Configuration de la partie
 page.host.edit = Modifier
+page.host.start = Lancer la partie
 
 page.host.tab.game = Partie
 page.host.tab.mode = Mode de jeu

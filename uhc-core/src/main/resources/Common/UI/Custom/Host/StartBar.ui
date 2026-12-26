@@ -1,0 +1,25 @@
+$C = "../Common.ui";
+
+Group #StartBar {
+  LayoutMode: Top;
+
+  $C.@ContentSeparator {
+    @Anchor = (Top: 12, Bottom: 12);
+  }
+
+  Group {
+    LayoutMode: Left;
+    Anchor: (Height: 44);
+
+    Label #StartStatus {
+      FlexWeight: 1;
+      Padding: (Left: 6, Right: 16);
+      Style: (...$C.@DefaultLabelStyle, VerticalAlignment: Center);
+    }
+
+    $C.@TextButton #StartButton {
+      @Anchor = (Width: 260);
+      Text: "";
+    }
+  }
+}

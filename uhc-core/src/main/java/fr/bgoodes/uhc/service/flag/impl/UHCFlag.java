@@ -6,10 +6,11 @@ public enum UHCFlag implements IFlag {
     NEW_PLAYERS,
     CONFIG,
     TEAM_CHOICE,
+    START,
     BUILD,
     DAMAGE,
     PVP,
-    GAME_STARTED,
+    CHECK_VICTORY,
     GAME_ENDED,
     FREEZE
 }

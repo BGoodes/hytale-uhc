@@ -15,7 +15,6 @@ import fr.bgoodes.uhc.event.game.GameEndEvent;
 import fr.bgoodes.uhc.event.team.TeamChangeEvent;
 import fr.bgoodes.uhc.service.PlayerService;
 import fr.bgoodes.uhc.service.config.impl.game.GameConfig;
-import fr.bgoodes.uhc.service.flag.FlagService;
 import fr.bgoodes.uhc.service.flag.impl.UHCFlag;
 import fr.bgoodes.uhc.service.team.Team;
 import fr.bgoodes.uhc.service.team.TeamColor;
@@ -69,9 +68,7 @@ public class UHCTeamUtil {
     }
 
     public static void checkVictory() {
-        FlagService flagService = UHC.get().getFlagService();
-
-        if (!flagService.isEnabled(UHCFlag.GAME_STARTED) || flagService.isEnabled(UHCFlag.GAME_ENDED)) {
+        if (!UHC.get().getFlagService().isEnabled(UHCFlag.CHECK_VICTORY)) {
             return;
         }
 

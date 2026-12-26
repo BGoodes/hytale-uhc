@@ -68,6 +68,7 @@ public abstract class OptionPage extends InteractiveCustomUIPage<OptionPage.Data
         ui.set("#PageTitle.TextSpans", UHCMessageUtil.tr("uhc.page.host.title"));
 
         HostTab.append(tab, playerRef, ui, events);
+        StartBar.append(playerRef, ui, events);
 
         for (int i = 0; i < categories.size(); i++) {
             String button = "#CategoryList[" + i + "]";
@@ -87,6 +88,16 @@ public abstract class OptionPage extends InteractiveCustomUIPage<OptionPage.Data
     public void handleDataEvent(@NotNull Ref<EntityStore> ref, @NotNull Store<EntityStore> store, @NotNull Data data) {
         if ("Tab".equals(data.action) && data.id != null) {
             HostTab.valueOf(data.id).open(playerRef, ref, store);
+            return;
+        }
+
+        if ("Start".equals(data.action)) {
+            UICommandBuilder refusal = StartBar.start(playerRef);
+
+            if (refusal != null) {
+                sendUpdate(refusal, false);
+            }
+
             return;
         }
 

@@ -21,6 +21,7 @@ public class PermissionService {
     public static final String SPECTATOR_GROUP = "uhc:Spectator";
     public static final String HOST_PERMISSION = "uhc.game.host";
     public static final String CO_HOST_PERMISSION = "uhc.host.cohost";
+    public static final String START_PERMISSION = "uhc.host.start";
 
     public synchronized void initialize(@NotNull ServerConfig serverConfig) {
         applyGroup(HOST_GROUP, serverConfig.getHost().getPermissions());

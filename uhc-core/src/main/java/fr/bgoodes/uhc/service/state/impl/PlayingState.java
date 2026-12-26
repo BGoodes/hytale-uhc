@@ -85,7 +85,7 @@ public class PlayingState implements IGameState {
         worldTimeResource.setDayTime(UHCTimeUtil.SUNRISE, world, world.getEntityStore().getStore());
 
         UHC.get().getFlagService().setEnabled(UHCFlag.BUILD, true);
-        UHC.get().getFlagService().setEnabled(UHCFlag.GAME_STARTED, true);
+        UHC.get().getFlagService().setEnabled(UHCFlag.CHECK_VICTORY, true);
 
         HytaleServer.get().getEventBus()
                 .dispatchFor(GameStartedEvent.class)

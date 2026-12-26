@@ -52,6 +52,7 @@ public class CoHostPage extends InteractiveCustomUIPage<CoHostPage.Data> {
         ui.set("#PageTitle.TextSpans", UHCMessageUtil.tr("uhc.page.cohost.title"));
 
         HostTab.append(HostTab.CO_HOSTS, playerRef, ui, events);
+        StartBar.append(playerRef, ui, events);
 
         buildList(ui, events);
     }
@@ -60,6 +61,16 @@ public class CoHostPage extends InteractiveCustomUIPage<CoHostPage.Data> {
     public void handleDataEvent(@NotNull Ref<EntityStore> ref, @NotNull Store<EntityStore> store, @NotNull Data data) {
         if ("Tab".equals(data.action) && data.id != null) {
             HostTab.valueOf(data.id).open(playerRef, ref, store);
+            return;
+        }
+
+        if ("Start".equals(data.action)) {
+            UICommandBuilder refusal = StartBar.start(playerRef);
+
+            if (refusal != null) {
+                sendUpdate(refusal, false);
+            }
+
             return;
         }
 
