@@ -5,12 +5,10 @@ import com.hypixel.hytale.codec.KeyedCodec;
 import com.hypixel.hytale.codec.builder.BuilderCodec;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
-import com.hypixel.hytale.protocol.packets.interface_.CustomPageLifetime;
 import com.hypixel.hytale.protocol.packets.interface_.CustomUIEventBindingType;
 import com.hypixel.hytale.server.core.HytaleServer;
 import com.hypixel.hytale.server.core.Message;
 import com.hypixel.hytale.server.core.entity.entities.Player;
-import com.hypixel.hytale.server.core.entity.entities.player.pages.InteractiveCustomUIPage;
 import com.hypixel.hytale.server.core.ui.builder.EventData;
 import com.hypixel.hytale.server.core.ui.builder.UICommandBuilder;
 import com.hypixel.hytale.server.core.ui.builder.UIEventBuilder;
@@ -31,15 +29,13 @@ import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 import java.util.function.Consumer;
 
-public class PresetPage extends InteractiveCustomUIPage<PresetPage.Data> {
+public class PresetPage extends AbstractHostPage<PresetPage.Data> {
 
     private static final String DOCUMENT = "Host/Preset/PresetPage.ui";
     private static final String ROW = "Host/Preset/Row.ui";
 
-    private static final String REFUSED_SOUND = "SFX_Bow_No_Ammo";
-
     public PresetPage(@NotNull PlayerRef playerRef) {
-        super(playerRef, CustomPageLifetime.CanDismiss, Data.CODEC);
+        super(playerRef, Data.CODEC);
     }
 
     @Override
@@ -55,8 +51,7 @@ public class PresetPage extends InteractiveCustomUIPage<PresetPage.Data> {
         ui.set("#SaveButton.TextSpans", UHCMessageUtil.tr("uhc.page.preset.save"));
         ui.set("#Empty.TextSpans", UHCMessageUtil.tr("uhc.page.preset.empty"));
 
-        HostTab.append(HostTab.PRESETS, playerRef, ui, events);
-        StartBar.append(playerRef, ui, events);
+        buildFrame(HostTab.PRESETS, ui, events);
 
         events.addEventBinding(CustomUIEventBindingType.Activating, "#SaveButton",
                 new EventData().append("Action", "Save").append("@Text", "#NameInput.Value"), false);
@@ -66,18 +61,7 @@ public class PresetPage extends InteractiveCustomUIPage<PresetPage.Data> {
 
     @Override
     public void handleDataEvent(@NotNull Ref<EntityStore> ref, @NotNull Store<EntityStore> store, @NotNull Data data) {
-        if ("Tab".equals(data.action) && data.id != null) {
-            HostTab.valueOf(data.id).open(playerRef, ref, store);
-            return;
-        }
-
-        if ("Start".equals(data.action)) {
-            UICommandBuilder refusal = StartBar.start(playerRef);
-
-            if (refusal != null) {
-                sendUpdate(refusal, false);
-            }
-
+        if (handleFrame(data.action, data.id, ref, store)) {
             return;
         }
 
@@ -162,7 +146,7 @@ public class PresetPage extends InteractiveCustomUIPage<PresetPage.Data> {
 
     private void showError(Message message) {
         showStatus(message.color(UHCMessageUtil.ERROR_COLOR));
-        UHCSoundUtil.send(playerRef, REFUSED_SOUND);
+        UHCSoundUtil.sendRefusal(playerRef);
     }
 
     private void showStatus(Message message) {

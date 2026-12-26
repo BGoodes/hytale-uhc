@@ -17,6 +17,7 @@ public class GameConfig extends UHCConfig {
 
     public final BooleanOption teamSpawnTogether = add(new BooleanOption("TeamSpawnTogether", true));
     public final IntOption spawnRadius = add(new IntOption("SpawnRadius", 500, 0, 10000));
+    public final IntOption pregenerateRadius = add(new IntOption("PregenerateRadius", 0, 0, 3000));
 
     public final KitOption startInventory = add(new KitOption("StartInventory"));
     public final KitOption deathItems = add(new KitOption("DeathItems"));

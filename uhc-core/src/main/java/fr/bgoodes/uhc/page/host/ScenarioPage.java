@@ -5,12 +5,10 @@ import com.hypixel.hytale.codec.KeyedCodec;
 import com.hypixel.hytale.codec.builder.BuilderCodec;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
-import com.hypixel.hytale.protocol.packets.interface_.CustomPageLifetime;
 import com.hypixel.hytale.protocol.packets.interface_.CustomUIEventBindingType;
 import com.hypixel.hytale.server.core.Message;
 import com.hypixel.hytale.server.core.entity.entities.Player;
 import com.hypixel.hytale.server.core.entity.entities.player.pages.CustomUIPage;
-import com.hypixel.hytale.server.core.entity.entities.player.pages.InteractiveCustomUIPage;
 import com.hypixel.hytale.server.core.ui.Value;
 import com.hypixel.hytale.server.core.ui.builder.EventData;
 import com.hypixel.hytale.server.core.ui.builder.UICommandBuilder;
@@ -40,7 +38,7 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
 
-public class ScenarioPage extends InteractiveCustomUIPage<ScenarioPage.Data> {
+public class ScenarioPage extends AbstractHostPage<ScenarioPage.Data> {
 
     private static final String DOCUMENT = "Host/Scenario/ScenarioPage.ui";
     private static final String CARD = "Host/Scenario/Card.ui";
@@ -57,15 +55,13 @@ public class ScenarioPage extends InteractiveCustomUIPage<ScenarioPage.Data> {
     private static final Value<String> OPTIONS_LOCKED_STYLE = Value.ref(CARD, "OptionsLockedStyle");
     private static final String OPTIONS_ICON = "Icons/ItemCategories/Items-Tools.png";
 
-    private static final String REFUSED_SOUND = "SFX_Bow_No_Ammo";
-
     private boolean enabledOnly = false;
     private String search = "";
     private @Nullable UHCScenario selected;
     private final Map<Option<?>, Integer> rows = new HashMap<>();
 
     public ScenarioPage(@NotNull PlayerRef playerRef) {
-        super(playerRef, CustomPageLifetime.CanDismiss, Data.CODEC);
+        super(playerRef, Data.CODEC);
     }
 
     @Override
@@ -79,8 +75,7 @@ public class ScenarioPage extends InteractiveCustomUIPage<ScenarioPage.Data> {
         ui.set("#PageTitle.TextSpans", UHCMessageUtil.tr("uhc.page.scenario.title"));
         ui.set("#BackToGrid.TextSpans", UHCMessageUtil.tr("uhc.page.scenario.back"));
 
-        HostTab.append(HostTab.SCENARIOS, playerRef, ui, events);
-        StartBar.append(playerRef, ui, events);
+        buildFrame(HostTab.SCENARIOS, ui, events);
 
         events.addEventBinding(CustomUIEventBindingType.Activating, "#FilterAll",
                 new EventData().append("Action", "Filter").append("Id", "All"));
@@ -102,18 +97,7 @@ public class ScenarioPage extends InteractiveCustomUIPage<ScenarioPage.Data> {
 
     @Override
     public void handleDataEvent(@NotNull Ref<EntityStore> ref, @NotNull Store<EntityStore> store, @NotNull Data data) {
-        if ("Tab".equals(data.action) && data.id != null) {
-            HostTab.valueOf(data.id).open(playerRef, ref, store);
-            return;
-        }
-
-        if ("Start".equals(data.action)) {
-            UICommandBuilder refusal = StartBar.start(playerRef);
-
-            if (refusal != null) {
-                sendUpdate(refusal, false);
-            }
-
+        if (handleFrame(data.action, data.id, ref, store)) {
             return;
         }
 
@@ -240,7 +224,7 @@ public class ScenarioPage extends InteractiveCustomUIPage<ScenarioPage.Data> {
         ScenarioConfig config = scenario.getConfig();
 
         if (!UHCOptionUtil.change(playerRef, config.enabled, !config.enabled.get())) {
-            UHCSoundUtil.send(playerRef, REFUSED_SOUND);
+            UHCSoundUtil.sendRefusal(playerRef);
         }
     }
 
@@ -319,7 +303,7 @@ public class ScenarioPage extends InteractiveCustomUIPage<ScenarioPage.Data> {
             }
 
             if (event == null || !UHCOptionUtil.change(event)) {
-                UHCSoundUtil.send(playerRef, REFUSED_SOUND);
+                UHCSoundUtil.sendRefusal(playerRef);
                 buildOptions(ui, events);
             } else if (option instanceof BorderPhasesOption) {
                 buildOptions(ui, events);

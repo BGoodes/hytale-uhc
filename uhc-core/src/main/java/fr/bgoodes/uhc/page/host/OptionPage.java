@@ -5,10 +5,8 @@ import com.hypixel.hytale.codec.KeyedCodec;
 import com.hypixel.hytale.codec.builder.BuilderCodec;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
-import com.hypixel.hytale.protocol.packets.interface_.CustomPageLifetime;
 import com.hypixel.hytale.protocol.packets.interface_.CustomUIEventBindingType;
 import com.hypixel.hytale.server.core.Message;
-import com.hypixel.hytale.server.core.entity.entities.player.pages.InteractiveCustomUIPage;
 import com.hypixel.hytale.server.core.ui.Value;
 import com.hypixel.hytale.server.core.ui.builder.EventData;
 import com.hypixel.hytale.server.core.ui.builder.UICommandBuilder;
@@ -32,15 +30,13 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 
-public abstract class OptionPage extends InteractiveCustomUIPage<OptionPage.Data> {
+public abstract class OptionPage extends AbstractHostPage<OptionPage.Data> {
 
     private static final String DOCUMENT = "Host/HostPage.ui";
 
     private static final String CATEGORY_BUTTON = "Host/CategoryButton.ui";
     private static final Value<String> CATEGORY_STYLE = Value.ref(CATEGORY_BUTTON, "LabelStyle");
     private static final Value<String> CATEGORY_SELECTED_STYLE = Value.ref(CATEGORY_BUTTON, "SelectedLabelStyle");
-
-    private static final String REFUSED_SOUND = "SFX_Bow_No_Ammo";
 
     public record Category(@NotNull Message name, @NotNull List<Option<?>> options) {}
 
@@ -50,7 +46,7 @@ public abstract class OptionPage extends InteractiveCustomUIPage<OptionPage.Data
     private int selectedCategory = 0;
 
     protected OptionPage(@NotNull PlayerRef playerRef, @NotNull HostTab tab, @NotNull List<Category> categories) {
-        super(playerRef, CustomPageLifetime.CanDismiss, Data.CODEC);
+        super(playerRef, Data.CODEC);
         this.tab = tab;
         this.categories = categories;
     }
@@ -67,8 +63,7 @@ public abstract class OptionPage extends InteractiveCustomUIPage<OptionPage.Data
         ui.append(DOCUMENT);
         ui.set("#PageTitle.TextSpans", UHCMessageUtil.tr("uhc.page.host.title"));
 
-        HostTab.append(tab, playerRef, ui, events);
-        StartBar.append(playerRef, ui, events);
+        buildFrame(tab, ui, events);
 
         for (int i = 0; i < categories.size(); i++) {
             String button = "#CategoryList[" + i + "]";
@@ -86,18 +81,7 @@ public abstract class OptionPage extends InteractiveCustomUIPage<OptionPage.Data
 
     @Override
     public void handleDataEvent(@NotNull Ref<EntityStore> ref, @NotNull Store<EntityStore> store, @NotNull Data data) {
-        if ("Tab".equals(data.action) && data.id != null) {
-            HostTab.valueOf(data.id).open(playerRef, ref, store);
-            return;
-        }
-
-        if ("Start".equals(data.action)) {
-            UICommandBuilder refusal = StartBar.start(playerRef);
-
-            if (refusal != null) {
-                sendUpdate(refusal, false);
-            }
-
+        if (handleFrame(data.action, data.id, ref, store)) {
             return;
         }
 
@@ -172,7 +156,7 @@ public abstract class OptionPage extends InteractiveCustomUIPage<OptionPage.Data
             }
 
             if (event == null || !UHCOptionUtil.change(event)) {
-                UHCSoundUtil.send(playerRef, REFUSED_SOUND);
+                UHCSoundUtil.sendRefusal(playerRef);
                 buildOptions(ui, events);
             } else if (option instanceof BorderPhasesOption) {
                 buildOptions(ui, events);

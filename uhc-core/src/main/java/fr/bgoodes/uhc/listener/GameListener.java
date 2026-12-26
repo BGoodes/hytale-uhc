@@ -12,6 +12,7 @@ import fr.bgoodes.uhc.service.flag.impl.UHCFlag;
 import fr.bgoodes.uhc.service.state.impl.EndingState;
 import fr.bgoodes.uhc.service.state.impl.StartingState;
 import fr.bgoodes.uhc.util.UHCMessageUtil;
+import fr.bgoodes.uhc.util.UHCWorldUtil;
 
 public class GameListener {
 
@@ -25,10 +26,10 @@ public class GameListener {
     }
 
     private void checkGameStart(GameStartEvent event) {
-        if (!UHC.get().getFlagService().isEnabled(UHCFlag.START)) {
+        if (!UHC.get().getFlagService().isEnabled(UHCFlag.CONFIG)) {
             event.cancel(UHCMessageUtil.tr("uhc.game.start.running"));
         } else if (!UHC.get().getWorldService().isReady()) {
-            event.cancel(UHCMessageUtil.tr("uhc.game.start.world"));
+            event.cancel(UHCWorldUtil.getStatus());
         }
     }
 

@@ -44,7 +44,8 @@ public class HostPage extends OptionPage {
                 )),
 
                 new Category(UHCMessageUtil.tr("uhc.page.host.category.other"), List.of(
-                        config.spawnRadius, config.disconnectTimeout, config.scenariosVisible, config.chat
+                        config.spawnRadius, config.pregenerateRadius, config.disconnectTimeout, config.scenariosVisible,
+                        config.chat
                 ))
         );
     }

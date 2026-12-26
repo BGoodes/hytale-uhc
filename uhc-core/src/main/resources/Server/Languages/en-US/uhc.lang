@@ -24,8 +24,12 @@ connection.host.missing = This game has no host yet. Use /uhc host claim to beco
 
 game.start.title = UHC
 game.start.running = The game has already started.
-game.start.world = The game world is not ready yet.
 game.start.refused = The game cannot be started.
+
+game.world.ready = The worlds are ready.
+game.world.generating = Generating the worlds: {progress}%
+game.world.missing = The worlds must be regenerated.
+game.world.refused = The worlds cannot be regenerated.
 
 game.end.title = Game over!
 game.end.winner = {name} wins the game!
@@ -67,6 +71,7 @@ hud.lobby.team = Team {team} ({count}/{size})
 page.host.title = Game configuration
 page.host.edit = Edit
 page.host.start = Start the game
+page.host.regenerate = Regenerate worlds
 
 page.host.tab.game = Game
 page.host.tab.mode = Game Mode
@@ -137,6 +142,7 @@ option.TeamChoice = Players choose team
 option.TeammatesOnMap = Teammates on map
 option.TeamSpawnTogether = Spawn by team
 option.SpawnRadius = Spawn radius
+option.PregenerateRadius = Pregeneration radius
 option.InvincibilityTime = Invincibility [s]
 option.PvpTime = PvP start [s]
 option.BorderStartRadius = Border start radius

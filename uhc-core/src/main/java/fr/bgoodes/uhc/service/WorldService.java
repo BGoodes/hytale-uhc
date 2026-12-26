@@ -18,6 +18,8 @@ public class WorldService {
     private @Nullable World lobby;
     private final Set<String> names = new LinkedHashSet<>(Set.of(GAME_WORLD));
     private final Map<String, World> gameWorlds = new HashMap<>();
+    private final Map<String, Integer> progress = new HashMap<>();
+    private boolean generating;
 
     public synchronized @NotNull World getLobby() {
         if (lobby == null) {
@@ -63,8 +65,30 @@ public class WorldService {
         gameWorlds.put(world.getName(), world);
     }
 
+    public synchronized void startGeneration() {
+        gameWorlds.clear();
+        progress.clear();
+        generating = true;
+    }
+
+    public synchronized void endGeneration() {
+        generating = false;
+    }
+
+    public synchronized boolean isGenerating() {
+        return generating;
+    }
+
+    public synchronized void setProgress(@NotNull String name, int percent) {
+        progress.put(name, percent);
+    }
+
+    public synchronized int getProgress() {
+        return names.stream().mapToInt(name -> progress.getOrDefault(name, 0)).sum() / names.size();
+    }
+
     public synchronized boolean isReady() {
-        return gameWorlds.keySet().containsAll(names);
+        return !generating && gameWorlds.keySet().containsAll(names);
     }
 
     public synchronized boolean isUHCWorld(@NotNull World world) {

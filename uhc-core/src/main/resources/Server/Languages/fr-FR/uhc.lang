@@ -24,8 +24,12 @@ connection.host.missing = Cette partie n'a pas encore d'host. Faites /uhc host c
 
 game.start.title = UHC
 game.start.running = La partie est déjà lancée.
-game.start.world = Le monde de jeu n'est pas encore prêt.
 game.start.refused = La partie ne peut pas être lancée.
+
+game.world.ready = Les mondes sont prêts.
+game.world.generating = Génération des mondes : {progress} %
+game.world.missing = Les mondes doivent être régénérés.
+game.world.refused = Les mondes ne peuvent pas être régénérés.
 
 game.end.title = Fin de la partie !
 game.end.winner = {name} remporte la partie !
@@ -67,6 +71,7 @@ hud.lobby.team = Équipe {team} ({count}/{size})
 page.host.title = Configuration de la partie
 page.host.edit = Modifier
 page.host.start = Lancer la partie
+page.host.regenerate = Régénérer les mondes
 
 page.host.tab.game = Partie
 page.host.tab.mode = Mode de jeu
@@ -137,6 +142,7 @@ option.TeamChoice = Équipes choisies par les joueurs
 option.TeammatesOnMap = Affichage alliés sur carte
 option.TeamSpawnTogether = Spawn par équipe
 option.SpawnRadius = Rayon de spawn
+option.PregenerateRadius = Rayon de prégénération
 option.InvincibilityTime = Invincibilité [s]
 option.PvpTime = Activation PvP [s]
 option.BorderStartRadius = Rayon départ bordure

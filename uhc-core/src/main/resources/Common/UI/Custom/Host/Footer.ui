@@ -1,6 +1,6 @@
 $C = "../Common.ui";
 
-Group #StartBar {
+Group #FooterBar {
   LayoutMode: Top;
 
   $C.@ContentSeparator {
@@ -11,10 +11,15 @@ Group #StartBar {
     LayoutMode: Left;
     Anchor: (Height: 44);
 
-    Label #StartStatus {
+    $C.@SecondaryTextButton #RegenerateButton {
+      @Anchor = (Width: 290);
+      Text: "";
+    }
+
+    Label #FooterStatus {
       FlexWeight: 1;
-      Padding: (Left: 6, Right: 16);
-      Style: (...$C.@DefaultLabelStyle, VerticalAlignment: Center);
+      Padding: (Horizontal: 16);
+      Style: (...$C.@DefaultLabelStyle, HorizontalAlignment: Center, VerticalAlignment: Center);
     }
 
     $C.@TextButton #StartButton {

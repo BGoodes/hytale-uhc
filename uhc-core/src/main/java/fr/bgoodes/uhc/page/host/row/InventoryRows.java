@@ -30,8 +30,6 @@ import java.util.function.Supplier;
 
 public final class InventoryRows {
 
-    private static final String REFUSED_SOUND = "SFX_Bow_No_Ammo";
-
     private InventoryRows() {}
 
     static int append(KitOption option, Message label, String list, int index, UICommandBuilder ui, UIEventBuilder events) {
@@ -52,7 +50,7 @@ public final class InventoryRows {
         Supplier<? extends Window> crafting = Window.CLIENT_REQUESTABLE_WINDOW_TYPES.get(WindowType.PocketCrafting);
 
         if (!UHC.get().getFlagService().isEnabled(UHCFlag.CONFIG) || player == null || crafting == null) {
-            UHCSoundUtil.send(playerRef, REFUSED_SOUND);
+            UHCSoundUtil.sendRefusal(playerRef);
             return false;
         }
 
@@ -78,7 +76,7 @@ public final class InventoryRows {
         UHCPlayerUtil.reset(playerRef);
 
         if (!UHCOptionUtil.change(playerRef, option, kit)) {
-            UHCSoundUtil.send(playerRef, REFUSED_SOUND);
+            UHCSoundUtil.sendRefusal(playerRef);
         }
 
         if (UHC.get().getFlagService().isEnabled(UHCFlag.CONFIG)) {

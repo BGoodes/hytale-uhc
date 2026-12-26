@@ -5,10 +5,8 @@ import com.hypixel.hytale.codec.KeyedCodec;
 import com.hypixel.hytale.codec.builder.BuilderCodec;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
-import com.hypixel.hytale.protocol.packets.interface_.CustomPageLifetime;
 import com.hypixel.hytale.protocol.packets.interface_.CustomUIEventBindingType;
 import com.hypixel.hytale.server.core.Message;
-import com.hypixel.hytale.server.core.entity.entities.player.pages.InteractiveCustomUIPage;
 import com.hypixel.hytale.server.core.ui.builder.EventData;
 import com.hypixel.hytale.server.core.ui.builder.UICommandBuilder;
 import com.hypixel.hytale.server.core.ui.builder.UIEventBuilder;
@@ -28,17 +26,15 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
-public class CoHostPage extends InteractiveCustomUIPage<CoHostPage.Data> {
+public class CoHostPage extends AbstractHostPage<CoHostPage.Data> {
 
     private static final String DOCUMENT = "Host/CoHost/CoHostPage.ui";
     private static final String ROW = "Host/CheckboxRow.ui";
 
-    private static final String REFUSED_SOUND = "SFX_Bow_No_Ammo";
-
     private record Entry(UUID uuid, String username, boolean online) {}
 
     public CoHostPage(@NotNull PlayerRef playerRef) {
-        super(playerRef, CustomPageLifetime.CanDismiss, Data.CODEC);
+        super(playerRef, Data.CODEC);
     }
 
     @Override
@@ -51,26 +47,14 @@ public class CoHostPage extends InteractiveCustomUIPage<CoHostPage.Data> {
         ui.append(DOCUMENT);
         ui.set("#PageTitle.TextSpans", UHCMessageUtil.tr("uhc.page.cohost.title"));
 
-        HostTab.append(HostTab.CO_HOSTS, playerRef, ui, events);
-        StartBar.append(playerRef, ui, events);
+        buildFrame(HostTab.CO_HOSTS, ui, events);
 
         buildList(ui, events);
     }
 
     @Override
     public void handleDataEvent(@NotNull Ref<EntityStore> ref, @NotNull Store<EntityStore> store, @NotNull Data data) {
-        if ("Tab".equals(data.action) && data.id != null) {
-            HostTab.valueOf(data.id).open(playerRef, ref, store);
-            return;
-        }
-
-        if ("Start".equals(data.action)) {
-            UICommandBuilder refusal = StartBar.start(playerRef);
-
-            if (refusal != null) {
-                sendUpdate(refusal, false);
-            }
-
+        if (handleFrame(data.action, data.id, ref, store)) {
             return;
         }
 
@@ -81,7 +65,7 @@ public class CoHostPage extends InteractiveCustomUIPage<CoHostPage.Data> {
         }
 
         if (!toggle(uuid, data.bool)) {
-            UHCSoundUtil.send(playerRef, REFUSED_SOUND);
+            UHCSoundUtil.sendRefusal(playerRef);
         }
 
         UICommandBuilder ui = new UICommandBuilder();

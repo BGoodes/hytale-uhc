@@ -26,9 +26,6 @@ public class ServerConfig {
             .append(new KeyedCodec<>("LobbyInstance", Codec.STRING),
                     (config, value) -> config.lobbyInstance = value,
                     (config) -> config.lobbyInstance).add()
-            .append(new KeyedCodec<>("PregenerateRadius", Codec.INTEGER),
-                    (config, value) -> config.pregenerateRadius = value,
-                    (config) -> config.pregenerateRadius).add()
             .append(new KeyedCodec<>("SpawnMaxAttempts", Codec.INTEGER),
                     (config, value) -> config.spawnMaxAttempts = value,
                     (config) -> config.spawnMaxAttempts).add()
@@ -40,7 +37,6 @@ public class ServerConfig {
     private boolean hostRequired = false;
     private String lobbyInstance = "UHC_Lobby";
     private int spawnMaxAttempts = 20;
-    private int pregenerateRadius = 0;
 
     public Host getHost() {
         return host;
@@ -64,10 +60,6 @@ public class ServerConfig {
 
     public int getSpawnMaxAttempts() {
         return spawnMaxAttempts;
-    }
-
-    public int getPregenerateRadius() {
-        return pregenerateRadius;
     }
 
     public static class Host {

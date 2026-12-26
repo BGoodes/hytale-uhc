@@ -39,8 +39,6 @@ public class TeamPage extends InteractiveCustomUIPage<TeamPage.Data> {
     private static final String SLOT = "Team/TeamSlot.ui";
     private static final Color NO_COLOR = new Color(0xC8D2DC);
 
-    private static final String REFUSED_SOUND = "SFX_Bow_No_Ammo";
-
     private static final Set<TeamPage> OPEN_PAGES = ConcurrentHashMap.newKeySet();
 
     public TeamPage(@NotNull PlayerRef playerRef) {
@@ -82,7 +80,7 @@ public class TeamPage extends InteractiveCustomUIPage<TeamPage.Data> {
         TeamChangeEvent event = UHCTeamUtil.changeTeam(playerRef.getUuid(), teamId);
 
         if (event.isCancelled()) {
-            UHCSoundUtil.send(playerRef, REFUSED_SOUND);
+            UHCSoundUtil.sendRefusal(playerRef);
             refresh();
         }
     }
