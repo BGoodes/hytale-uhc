@@ -1,11 +1,13 @@
 package fr.bgoodes.uhc.service.state.impl;
 
+import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.event.IEventBus;
 import com.hypixel.hytale.server.core.HytaleServer;
 import com.hypixel.hytale.server.core.modules.time.WorldTimeResource;
 import com.hypixel.hytale.server.core.ui.Value;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.World;
+import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import fr.bgoodes.uhc.UHC;
 import fr.bgoodes.uhc.event.game.BorderShrinkEvent;
 import fr.bgoodes.uhc.event.game.GameStartedEvent;
@@ -81,8 +83,12 @@ public class PlayingState implements IGameState {
     }
 
     protected void onStarted(@NotNull World world) {
-        WorldTimeResource worldTimeResource = world.getEntityStore().getStore().getResource(WorldTimeResource.getResourceType());
-        worldTimeResource.setDayTime(UHCTimeUtil.SUNRISE, world, world.getEntityStore().getStore());
+        for (World gameWorld : UHC.get().getWorldService().getGameWorlds()) {
+            gameWorld.execute(() -> {
+                Store<EntityStore> store = gameWorld.getEntityStore().getStore();
+                store.getResource(WorldTimeResource.getResourceType()).setDayTime(UHCTimeUtil.SUNRISE, gameWorld, store);
+            });
+        }
 
         UHC.get().getFlagService().setEnabled(UHCFlag.BUILD, true);
         UHC.get().getFlagService().setEnabled(UHCFlag.CHECK_VICTORY, true);

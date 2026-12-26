@@ -34,8 +34,7 @@ public class WorldListener {
 
     private void onAllWorldsLoaded(AllWorldsLoadedEvent event) {
         WorldService worldService = UHC.get().getWorldService();
-        Universe universe = Universe.get();
-        World lobby = universe.getDefaultWorld();
+        World lobby = Universe.get().getDefaultWorld();
 
         if (lobby == null) {
             String reason = "Lobby world could not be loaded";
@@ -47,15 +46,19 @@ public class WorldListener {
 
         worldService.setLobby(lobby);
 
-        String name = WorldService.GAME_WORLD;
+        worldService.getGameWorldNames().forEach(this::createGameWorld);
+    }
+
+    private void createGameWorld(String name) {
+        Universe universe = Universe.get();
 
         universe.makeWorld(name, universe.validateWorldPath(name), createConfig())
                 .thenAccept(world -> {
                     world.getWorldMapManager().getMarkerProviders().remove("blockMapMarkers");
-                    worldService.setGameWorld(world);
+                    UHC.get().getWorldService().addGameWorld(world);
                 })
                 .exceptionally(error -> {
-                    UHC.LOGGER.atSevere().withCause(error).log("Failed to create the game world");
+                    UHC.LOGGER.atSevere().withCause(error).log("Failed to create the game world %s", name);
                     return null;
                 });
     }

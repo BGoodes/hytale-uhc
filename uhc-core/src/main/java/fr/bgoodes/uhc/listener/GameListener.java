@@ -27,7 +27,7 @@ public class GameListener {
     private void checkGameStart(GameStartEvent event) {
         if (!UHC.get().getFlagService().isEnabled(UHCFlag.START)) {
             event.cancel(UHCMessageUtil.tr("uhc.game.start.running"));
-        } else if (!UHC.get().getWorldService().hasGameWorld()) {
+        } else if (!UHC.get().getWorldService().isReady()) {
             event.cancel(UHCMessageUtil.tr("uhc.game.start.world"));
         }
     }

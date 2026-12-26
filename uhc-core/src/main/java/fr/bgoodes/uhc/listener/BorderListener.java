@@ -83,8 +83,9 @@ public class BorderListener {
                     .dispatch(new BorderShrunkEvent(border.getRadius()));
         }
 
-        World world = UHC.get().getWorldService().getGameWorld();
-        world.execute(() -> border.getDisplay().display(world, border.getRadius(), border.isMoving()));
+        for (World world : UHC.get().getWorldService().getGameWorlds()) {
+            world.execute(() -> border.getDisplay().display(world, border.getRadius(), border.isMoving()));
+        }
     }
 
     private void onClock() {
@@ -94,8 +95,9 @@ public class BorderListener {
             return;
         }
 
-        World world = UHC.get().getWorldService().getGameWorld();
-        world.execute(() -> damagePlayers(world, border));
+        for (World world : UHC.get().getWorldService().getGameWorlds()) {
+            world.execute(() -> damagePlayers(world, border));
+        }
     }
 
     private void damagePlayers(World world, WorldBorderService border) {
