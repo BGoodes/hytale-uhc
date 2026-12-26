@@ -1,0 +1,10 @@
+{
+  "Spawners": [
+    {
+      "SpawnerId": "UHC_Border_Still"
+    }
+  ],
+  "CullDistance": 128,
+  "BoundingRadius": 12,
+  "IsImportant": true
+}

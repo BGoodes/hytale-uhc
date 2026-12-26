@@ -45,4 +45,10 @@ public class ConfigService {
     public synchronized @NotNull Map<String, UHCConfig> getConfigs() {
         return Collections.unmodifiableMap(new LinkedHashMap<>(configs)); // keep map order
     }
+
+    public synchronized @NotNull BsonDocument encode() {
+        BsonDocument encoded = new BsonDocument();
+        configs.forEach((key, config) -> encoded.put(key, config.encode()));
+        return encoded;
+    }
 }

@@ -1,4 +1,4 @@
-package fr.bgoodes.uhc.service.config.impl.game;
+package fr.bgoodes.uhc.service.config.impl.option;
 
 import com.hypixel.hytale.codec.codecs.array.ArrayCodec;
 import fr.bgoodes.uhc.service.config.model.Option;

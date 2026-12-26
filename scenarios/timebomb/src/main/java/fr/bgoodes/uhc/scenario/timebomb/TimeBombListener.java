@@ -3,6 +3,7 @@ package fr.bgoodes.uhc.scenario.timebomb;
 import com.hypixel.hytale.component.AddReason;
 import com.hypixel.hytale.component.ComponentType;
 import com.hypixel.hytale.component.Holder;
+import com.hypixel.hytale.event.EventPriority;
 import com.hypixel.hytale.event.EventRegistry;
 import com.hypixel.hytale.math.util.MathUtil;
 import com.hypixel.hytale.math.vector.Rotation3f;
@@ -18,7 +19,7 @@ import com.hypixel.hytale.server.core.modules.entity.component.TransformComponen
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import fr.bgoodes.uhc.event.participant.ParticipantDeathEvent;
-import fr.bgoodes.uhc.util.UHCPlayerUtil;
+import fr.bgoodes.uhc.util.UHCInventoryUtil;
 import org.joml.Vector3d;
 import org.joml.Vector3i;
 
@@ -38,7 +39,7 @@ class TimeBombListener {
     }
 
     void register(EventRegistry eventRegistry) {
-        eventRegistry.register(ParticipantDeathEvent.class, this::onDeath);
+        eventRegistry.register(EventPriority.LATE, ParticipantDeathEvent.class, this::onDeath);
     }
 
     private void onDeath(ParticipantDeathEvent event) {
@@ -65,11 +66,11 @@ class TimeBombListener {
         Vector3i chest = TimeBombChestUtil.place(world, position);
 
         if (chest == null) {
-            UHCPlayerUtil.dropItems(world, items, position);
+            UHCInventoryUtil.dropItems(world, items, position);
             return;
         }
 
-        UHCPlayerUtil.dropItems(world, TimeBombChestUtil.fill(world, chest, items), position);
+        UHCInventoryUtil.dropItems(world, TimeBombChestUtil.fill(world, chest, items), position);
         world.getEntityStore().getStore().addEntity(createBomb(chest), AddReason.SPAWN);
     }
 

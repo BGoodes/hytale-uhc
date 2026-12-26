@@ -3,6 +3,9 @@ package fr.bgoodes.uhc.system;
 import com.hypixel.hytale.component.CommandBuffer;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
+import com.hypixel.hytale.component.dependency.Dependency;
+import com.hypixel.hytale.component.dependency.Order;
+import com.hypixel.hytale.component.dependency.SystemDependency;
 import com.hypixel.hytale.component.query.Query;
 import com.hypixel.hytale.server.core.HytaleServer;
 import com.hypixel.hytale.server.core.modules.entity.component.TransformComponent;
@@ -13,9 +16,12 @@ import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import fr.bgoodes.uhc.UHC;
 import fr.bgoodes.uhc.event.participant.ParticipantDeathEvent;
+import fr.bgoodes.uhc.util.UHCInventoryUtil;
 import fr.bgoodes.uhc.util.UHCPlayerUtil;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
+
+import java.util.Set;
 
 public class DeathSystem extends DeathSystems.OnDeathSystem {
 
@@ -29,11 +35,23 @@ public class DeathSystem extends DeathSystems.OnDeathSystem {
         PlayerRef playerRef = commandBuffer.getComponent(ref, PlayerRef.getComponentType());
         TransformComponent transform = commandBuffer.getComponent(ref, TransformComponent.getComponentType());
 
-        if (playerRef == null || transform == null || !UHC.get().getPlayerService().isParticipant(playerRef.getUuid())) {
+        if (playerRef == null || transform == null) {
             return;
         }
 
-        HytaleServer.get().getEventBus()
+        if (UHCPlayerUtil.isSpectator(playerRef)) {
+            death.setShowDeathMenu(false);
+            UHCPlayerUtil.enterSpectatorMode(playerRef);
+            return;
+        }
+
+        if (!UHC.get().getPlayerService().isParticipant(playerRef.getUuid())) {
+            return;
+        }
+
+        death.setShowDeathMenu(false);
+
+        ParticipantDeathEvent event = HytaleServer.get().getEventBus()
                 .dispatchFor(ParticipantDeathEvent.class)
                 .dispatch(new ParticipantDeathEvent(
                         playerRef.getUuid(),
@@ -43,8 +61,17 @@ public class DeathSystem extends DeathSystems.OnDeathSystem {
                         transform.getPosition(),
                         death.getDeathCause(),
                         findKiller(death, store, playerRef),
-                        UHCPlayerUtil.getInventory(ref, commandBuffer)
+                        UHCInventoryUtil.getInventory(ref, commandBuffer)
                 ));
+
+        if (event.isCancelled()) {
+            commandBuffer.tryRemoveComponent(ref, DeathComponent.getComponentType());
+        }
+    }
+
+    @Override
+    public @NotNull Set<Dependency<EntityStore>> getDependencies() {
+        return Set.of(new SystemDependency<>(Order.BEFORE, DeathSystems.PlayerDeathScreen.class));
     }
 
     @Override

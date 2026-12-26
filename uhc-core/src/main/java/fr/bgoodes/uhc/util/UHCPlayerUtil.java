@@ -1,38 +1,30 @@
 package fr.bgoodes.uhc.util;
 
-import com.hypixel.hytale.component.AddReason;
-import com.hypixel.hytale.component.ComponentAccessor;
-import com.hypixel.hytale.component.Holder;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
-import com.hypixel.hytale.math.util.ChunkUtil;
-import com.hypixel.hytale.math.util.MathUtil;
-import com.hypixel.hytale.math.vector.Rotation3f;
+import com.hypixel.hytale.math.vector.Transform;
 import com.hypixel.hytale.protocol.GameMode;
+import com.hypixel.hytale.server.core.HytaleServer;
 import com.hypixel.hytale.server.core.entity.entities.Player;
-import com.hypixel.hytale.server.core.inventory.InventoryComponent;
 import com.hypixel.hytale.server.core.inventory.InventoryUtils;
-import com.hypixel.hytale.server.core.inventory.ItemStack;
+import com.hypixel.hytale.server.core.modules.entity.damage.Damage;
+import com.hypixel.hytale.server.core.modules.entity.damage.DamageCause;
+import com.hypixel.hytale.server.core.modules.entity.damage.DeathComponent;
 import com.hypixel.hytale.server.core.modules.entity.gamemode.GameModeTypes;
-import com.hypixel.hytale.server.core.modules.entity.item.ItemComponent;
+import com.hypixel.hytale.server.core.modules.entity.teleport.Teleport;
 import com.hypixel.hytale.server.core.modules.entitystats.EntityStatMap;
 import com.hypixel.hytale.server.core.modules.entitystats.asset.DefaultEntityStatTypes;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
-import com.hypixel.hytale.server.core.universe.Universe;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import fr.bgoodes.uhc.UHC;
+import fr.bgoodes.uhc.event.participant.ParticipantReviveEvent;
+import fr.bgoodes.uhc.service.flag.impl.UHCFlag;
 import org.jetbrains.annotations.NotNull;
-import org.joml.Vector3d;
-
-import java.util.ArrayList;
-import java.util.List;
-import java.util.UUID;
-import java.util.concurrent.CompletableFuture;
 
 public class UHCPlayerUtil {
 
-    public static final String SPECTATOR_GAME_MODE_TYPE_ID = "Spectator";
+    public static final String SPECTATOR_GAME_MODE_TYPE_ID = "UHC_Spectator";
 
     private UHCPlayerUtil() {}
 
@@ -53,11 +45,39 @@ public class UHCPlayerUtil {
             GameModeTypes.exit(ref, store);
             Player.setGameMode(ref, GameMode.Adventure, store);
             InventoryUtils.clear(ref, store);
+        });
 
-            EntityStatMap statMap = store.getComponent(ref, EntityStatMap.getComponentType());
+        heal(playerRef);
+    }
+
+    public static void heal(@NotNull PlayerRef playerRef) {
+        Ref<EntityStore> ref = playerRef.getReference();
+
+        if (ref == null || !ref.isValid()) {
+            return;
+        }
+
+        Store<EntityStore> store = ref.getStore();
+
+        store.getExternalData().getWorld().execute(() -> {
+            EntityStatMap statMap = ref.isValid() ? store.getComponent(ref, EntityStatMap.getComponentType()) : null;
 
             if (statMap != null) {
                 statMap.maximizeStatValue(DefaultEntityStatTypes.getHealth());
+            }
+        });
+    }
+
+    public static void teleport(@NotNull PlayerRef playerRef, @NotNull World world, @NotNull Transform destination) {
+        Ref<EntityStore> ref = playerRef.getReference();
+
+        if (ref == null || !ref.isValid()) {
+            return;
+        }
+
+        ref.getStore().getExternalData().getWorld().execute(() -> {
+            if (ref.isValid()) {
+                ref.getStore().addComponent(ref, Teleport.getComponentType(), Teleport.createForPlayer(world, destination));
             }
         });
     }
@@ -79,6 +99,27 @@ public class UHCPlayerUtil {
                 player.getPageManager().closePage(ref, store);
             }
         });
+    }
+
+    public static void kill(@NotNull PlayerRef playerRef) {
+        Ref<EntityStore> ref = playerRef.getReference();
+
+        if (ref == null || !ref.isValid() || !UHC.get().getPlayerService().isParticipant(playerRef.getUuid())) {
+            return;
+        }
+
+        Store<EntityStore> store = ref.getStore();
+
+        store.getExternalData().getWorld().execute(() -> {
+            if (ref.isValid()) {
+                DeathComponent.tryAddComponent(store, ref, new Damage(Damage.NULL_SOURCE, DamageCause.getAssetMap().getIndex("Command"), Integer.MAX_VALUE));
+            }
+        });
+    }
+
+    public static boolean isSpectator(@NotNull PlayerRef playerRef) {
+        return !UHC.get().getFlagService().isEnabled(UHCFlag.NEW_PLAYERS) &&
+                !UHC.get().getPlayerService().isParticipant(playerRef.getUuid());
     }
 
     public static void setSpectator(@NotNull PlayerRef playerRef) {
@@ -103,75 +144,30 @@ public class UHCPlayerUtil {
 
         World world = UHC.get().getWorldService().getGameWorld();
 
-        UHCTeleportUtil.findSurface(world, playerRef, 0, 0)
-                .thenAccept(location -> UHCTeleportUtil.teleport(playerRef, world, location));
+        UHCLocationUtil.findSurface(world, 0, 0)
+                .thenAccept(location -> teleport(playerRef, world, location));
     }
 
-    public static @NotNull List<ItemStack> getInventory(
-            @NotNull Ref<EntityStore> ref,
-            @NotNull ComponentAccessor<EntityStore> accessor
-    ) {
-        List<ItemStack> items = new ArrayList<>();
-        InventoryComponent.getCombined(accessor, ref, InventoryComponent.EVERYTHING)
-                .forEach((_, item) -> items.add(item));
-
-        return items;
-    }
-
-    public static @NotNull List<ItemStack> getStoredInventory(@NotNull Holder<EntityStore> holder) {
-        List<ItemStack> items = new ArrayList<>();
-
-        for (var inventoryType : InventoryComponent.EVERYTHING) {
-            InventoryComponent inventory = holder.getComponent(inventoryType);
-
-            if (inventory != null) {
-                inventory.getInventory().forEach((_, item) -> items.add(item));
-            }
-        }
-
-        return items;
-    }
-
-    public static void clearInventory(@NotNull PlayerRef playerRef) {
+    public static void enterSpectatorMode(@NotNull PlayerRef playerRef) {
         Ref<EntityStore> ref = playerRef.getReference();
 
-        if (ref != null && ref.isValid()) {
-            InventoryUtils.clear(ref, ref.getStore());
+        if (ref == null || !ref.isValid()) {
+            return;
         }
-    }
 
-    public static void clearStoredInventory(@NotNull UUID uuid) {
-        Universe.get().getPlayerStorage().update(uuid, holder -> {
-            for (var inventoryType : InventoryComponent.EVERYTHING) {
-                InventoryComponent inventory = holder.getComponent(inventoryType);
+        Store<EntityStore> store = ref.getStore();
 
-                if (inventory != null) {
-                    inventory.getInventory().clear();
-                }
+        store.getExternalData().getWorld().execute(() -> {
+            if (ref.isValid()) {
+                GameModeTypes.enterOnDeath(ref, store, SPECTATOR_GAME_MODE_TYPE_ID);
             }
         });
     }
 
-    public static void dropItems(@NotNull World world, @NotNull List<ItemStack> items, @NotNull Vector3d position) {
-        if (items.isEmpty()) {
-            return;
-        }
-
-        int x = MathUtil.floor(position.x);
-        int y = MathUtil.floor(position.y);
-        int z = MathUtil.floor(position.z);
-
-        CompletableFuture.allOf(
-                world.getChunkStore().getChunkSectionReferenceAtBlockAsync(x, y, z),
-                world.getChunkStore().getChunkSectionReferenceAtBlockAsync(x, y - ChunkUtil.SIZE, z)
-        ).thenRunAsync(() -> spawnDrops(world.getEntityStore().getStore(), items, position), world);
-    }
-
-    private static void spawnDrops(Store<EntityStore> store, List<ItemStack> items, Vector3d position) {
-        Holder<EntityStore>[] drops = ItemComponent.generateItemDrops(
-                store, items, new Vector3d(position).add(0, 1, 0), new Rotation3f()
-        );
-
-        store.addEntities(drops, AddReason.SPAWN);
+    public static boolean revive(@NotNull PlayerRef playerRef) {
+        return !HytaleServer.get().getEventBus()
+                .dispatchFor(ParticipantReviveEvent.class)
+                .dispatch(new ParticipantReviveEvent(playerRef, null))
+                .isCancelled();
     }
 }

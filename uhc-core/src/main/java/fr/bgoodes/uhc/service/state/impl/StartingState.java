@@ -5,14 +5,14 @@ import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.Universe;
 import com.hypixel.hytale.server.core.universe.world.World;
 import fr.bgoodes.uhc.UHC;
-import fr.bgoodes.uhc.service.SpawnService;
 import fr.bgoodes.uhc.service.flag.FlagService;
 import fr.bgoodes.uhc.service.flag.impl.UHCFlag;
 import fr.bgoodes.uhc.service.state.model.IGameState;
-import fr.bgoodes.uhc.util.UHCKitUtil;
+import fr.bgoodes.uhc.util.UHCInventoryUtil;
 import fr.bgoodes.uhc.util.UHCModifierUtil;
 import fr.bgoodes.uhc.util.UHCPlayerUtil;
 import fr.bgoodes.uhc.util.UHCSoundUtil;
+import fr.bgoodes.uhc.util.UHCSpawnUtil;
 import fr.bgoodes.uhc.util.UHCTeamUtil;
 import fr.bgoodes.uhc.util.UHCTitleUtil;
 import org.jetbrains.annotations.NotNull;
@@ -71,6 +71,7 @@ public class StartingState implements IGameState {
     public void end() {
         UHC.get().getFlagService().setEnabled(UHCFlag.FREEZE, false);
         Universe.get().getPlayers().forEach(UHCModifierUtil::apply);
+        Universe.get().getPlayers().forEach(UHCPlayerUtil::heal);
     }
 
     protected void prepareGame() {
@@ -103,14 +104,13 @@ public class StartingState implements IGameState {
 
             UHC.get().getPlayerService().addParticipant(playerRef.getUuid());
             UHCPlayerUtil.reset(playerRef);
-            UHCKitUtil.give(playerRef, UHC.get().getGameConfig().startInventory.get());
+            UHCInventoryUtil.give(playerRef, UHC.get().getGameConfig().startInventory.get());
         }
     }
 
     protected @NotNull CompletableFuture<Void> spawnParticipants(@NotNull World world) {
-        SpawnService spawnService = UHC.get().getSpawnService();
         boolean together = UHC.get().getGameConfig().teamSpawnTogether.get();
 
-        return spawnService.spawnTeams(world, UHC.get().getTeamService().getTeams(), spawnService.getRadius(), together);
+        return UHCSpawnUtil.spawnTeams(world, UHC.get().getTeamService().getTeams(), UHCSpawnUtil.getRadius(), together);
     }
 }

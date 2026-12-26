@@ -5,7 +5,7 @@ import com.hypixel.hytale.server.core.ui.builder.UICommandBuilder;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import fr.bgoodes.uhc.UHC;
 import fr.bgoodes.uhc.service.PlayerService;
-import fr.bgoodes.uhc.service.WorldBorderService;
+import fr.bgoodes.uhc.service.border.WorldBorderService;
 import fr.bgoodes.uhc.service.hud.model.UHCHud;
 import fr.bgoodes.uhc.service.state.model.IGameState;
 import fr.bgoodes.uhc.service.state.impl.PlayingState;

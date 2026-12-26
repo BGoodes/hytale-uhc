@@ -9,8 +9,10 @@ import com.hypixel.hytale.server.core.universe.PlayerRef;
 import fr.bgoodes.uhc.UHC;
 import fr.bgoodes.uhc.event.option.OptionChangedEvent;
 import fr.bgoodes.uhc.service.config.impl.game.GameConfig;
+import fr.bgoodes.uhc.service.flag.impl.UHCFlag;
 import fr.bgoodes.uhc.service.team.Team;
 import fr.bgoodes.uhc.util.UHCMessageUtil;
+import fr.bgoodes.uhc.util.UHCPlayerUtil;
 
 import java.awt.Color;
 
@@ -31,7 +33,17 @@ public class ChatListener {
         }
 
         event.setFormatter(this::format);
+
+        if (UHCPlayerUtil.isSpectator(sender) && !UHC.get().getFlagService().isEnabled(UHCFlag.GAME_ENDED)) {
+            event.setTargets(event.getTargets().stream().filter(UHCPlayerUtil::isSpectator).toList());
+            event.setFormatter(this::formatSpectator);
+        }
+
         return event;
+    }
+
+    private Message formatSpectator(PlayerRef sender, String content) {
+        return Message.join(UHCMessageUtil.tag("Spec", Color.GRAY), format(sender, content));
     }
 
     private Message format(PlayerRef sender, String content) {

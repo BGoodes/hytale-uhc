@@ -1,44 +1,46 @@
 package fr.bgoodes.uhc;
 
+import com.hypixel.hytale.builtin.instances.InstancesPlugin;
 import com.hypixel.hytale.event.EventPriority;
 import com.hypixel.hytale.logger.HytaleLogger;
 import com.hypixel.hytale.server.core.HytaleServer;
 import com.hypixel.hytale.server.core.modules.voice.VoiceModule;
 import com.hypixel.hytale.server.core.plugin.JavaPlugin;
 import com.hypixel.hytale.server.core.plugin.JavaPluginInit;
+import com.hypixel.hytale.server.core.universe.Universe;
 import com.hypixel.hytale.server.core.util.Config;
+import com.hypixel.hytale.server.core.util.io.FileUtil;
 import fr.bgoodes.uhc.command.UHCCommand;
 import fr.bgoodes.uhc.event.ClockEvent;
-import fr.bgoodes.uhc.listener.BorderListener;
-import fr.bgoodes.uhc.listener.ChatListener;
-import fr.bgoodes.uhc.listener.ConnectionListener;
-import fr.bgoodes.uhc.listener.GameListener;
-import fr.bgoodes.uhc.listener.HudListener;
-import fr.bgoodes.uhc.listener.ModifierListener;
-import fr.bgoodes.uhc.listener.OptionListener;
-import fr.bgoodes.uhc.listener.ParticipantListener;
-import fr.bgoodes.uhc.listener.ScenarioListener;
-import fr.bgoodes.uhc.listener.TeamListener;
-import fr.bgoodes.uhc.listener.WorldListener;
+import fr.bgoodes.uhc.listener.*;
 import fr.bgoodes.uhc.service.*;
+import fr.bgoodes.uhc.service.border.WorldBorderService;
 import fr.bgoodes.uhc.service.config.ConfigService;
 import fr.bgoodes.uhc.service.config.impl.game.GameConfig;
 import fr.bgoodes.uhc.service.flag.FlagService;
 import fr.bgoodes.uhc.service.hud.HudService;
 import fr.bgoodes.uhc.service.modifier.ModifierService;
+import fr.bgoodes.uhc.service.preset.PresetService;
+import fr.bgoodes.uhc.service.preset.impl.FilePresetStorage;
+import fr.bgoodes.uhc.service.scenario.ScenarioService;
 import fr.bgoodes.uhc.service.state.StateService;
 import fr.bgoodes.uhc.service.state.impl.EndingState;
 import fr.bgoodes.uhc.service.state.impl.LobbyState;
 import fr.bgoodes.uhc.service.state.impl.PlayingState;
 import fr.bgoodes.uhc.service.state.impl.StartingState;
-import fr.bgoodes.uhc.service.scenario.ScenarioService;
 import fr.bgoodes.uhc.service.team.TeamService;
-import fr.bgoodes.uhc.system.*;
-import fr.bgoodes.uhc.util.UHCLobbyUtil;
+import fr.bgoodes.uhc.system.BlockSystems;
+import fr.bgoodes.uhc.system.DamageSystem;
+import fr.bgoodes.uhc.system.DeathSystem;
+import fr.bgoodes.uhc.system.ModifierDamageSystem;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
+import java.io.IOException;
 import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
+import java.util.stream.Stream;
 
 public class UHC extends JavaPlugin {
 
@@ -46,6 +48,8 @@ public class UHC extends JavaPlugin {
 
     private final Config<ServerConfig> serverConfig = withConfig(ServerConfig.CODEC);
     private final GameConfig gameConfig = new GameConfig();
+
+    private static final String LOBBY_CONFIG = "config.json";
 
     public static final HytaleLogger LOGGER = HytaleLogger.forEnclosingClass();
 
@@ -68,10 +72,11 @@ public class UHC extends JavaPlugin {
 
         // change default world name
         HytaleServer.get().getConfig().getDefaults().setWorld(WorldService.LOBBY_WORLD);
-        UHCLobbyUtil.install(getServerConfig().getLobbyInstance());
+        installLobby(getServerConfig().getLobbyInstance());
 
         // services
         services.register(ConfigService.class, new ConfigService(getDataDirectory()));
+        services.register(PresetService.class, new PresetService(new FilePresetStorage(getDataDirectory().resolve("presets"))));
         services.register(StateService.class, new StateService());
         services.register(ClockService.class, new ClockService());
         services.register(ScenarioService.class, new ScenarioService());
@@ -82,7 +87,6 @@ public class UHC extends JavaPlugin {
         services.register(WorldService.class, new WorldService());
         services.register(WorldBorderService.class, new WorldBorderService());
         services.register(HudService.class, new HudService());
-        services.register(SpawnService.class, new SpawnService());
         services.register(ModifierService.class, new ModifierService());
 
         // game config
@@ -93,8 +97,6 @@ public class UHC extends JavaPlugin {
         getStateService().registerGameState(StartingState.STATE_ID, new StartingState());
         getStateService().registerGameState(PlayingState.STATE_ID, new PlayingState());
         getStateService().registerGameState(EndingState.STATE_ID, new EndingState());
-
-        getStateService().changeGameState(LobbyState.STATE_ID);
 
         // commands
         this.getCommandRegistry().registerCommand(new UHCCommand());
@@ -107,8 +109,6 @@ public class UHC extends JavaPlugin {
         getEntityStoreRegistry().registerSystem(new DamageSystem());
         getEntityStoreRegistry().registerSystem(new ModifierDamageSystem());
         getEntityStoreRegistry().registerSystem(new DeathSystem());
-        getChunkStoreRegistry().registerSystem(new BenchSystem());
-        getChunkStoreRegistry().registerSystem(new HiddenMapMarkerSystem());
 
         // listeners
         getEventRegistry().register(EventPriority.FIRST, ClockEvent.class, _ -> getStateService().onClock());
@@ -117,6 +117,7 @@ public class UHC extends JavaPlugin {
         new WorldListener().register(getEventRegistry());
         new OptionListener().register(getEventRegistry());
         new ScenarioListener().register(getEventRegistry());
+        new PresetListener().register(getEventRegistry());
         new GameListener().register(getEventRegistry());
         new BorderListener().register(getEventRegistry());
         new HudListener().register(getEventRegistry());
@@ -131,6 +132,7 @@ public class UHC extends JavaPlugin {
     protected void start() {
         getPermissionService().initialize(getServerConfig());
         getScenarioService().disableConflicts();
+        getStateService().changeGameState(LobbyState.STATE_ID);
 
         VoiceModule.get().setVoiceEnabled(gameConfig.proximityChat.get());
         VoiceModule.get().setMaxHearingDistance(gameConfig.proximityChatDistance.get());
@@ -140,6 +142,41 @@ public class UHC extends JavaPlugin {
 
     @Override
     protected void shutdown() {}
+
+    private void installLobby(String instanceName) {
+        if (!InstancesPlugin.doesInstanceAssetExist(instanceName)) {
+            LOGGER.atSevere().log("Lobby instance %s not found", instanceName);
+            return;
+        }
+
+        Path source = InstancesPlugin.getInstanceAssetPath(instanceName);
+        Path target = Universe.get().validateWorldPath(WorldService.LOBBY_WORLD);
+
+        try {
+            if (Files.exists(target)) {
+                FileUtil.deleteDirectory(target);
+            }
+
+            copy(source, target);
+            Files.move(target.resolve(InstancesPlugin.CONFIG_FILENAME), target.resolve(LOBBY_CONFIG), StandardCopyOption.REPLACE_EXISTING);
+        } catch (IOException e) {
+            LOGGER.atSevere().withCause(e).log("Failed to install the lobby instance %s", instanceName);
+        }
+    }
+
+    private void copy(Path source, Path target) throws IOException {
+        try (Stream<Path> paths = Files.walk(source)) {
+            for (Path path : paths.toList()) {
+                Path destination = target.resolve(source.relativize(path).toString());
+
+                if (Files.isDirectory(path)) {
+                    Files.createDirectories(destination);
+                } else {
+                    Files.copy(path, destination);
+                }
+            }
+        }
+    }
 
     public static @NotNull UHC get() {
         return instance;
@@ -173,6 +210,10 @@ public class UHC extends JavaPlugin {
 
     public @NotNull ConfigService getConfigService() {
         return services.get(ConfigService.class);
+    }
+
+    public @NotNull PresetService getPresetService() {
+        return services.get(PresetService.class);
     }
 
     public @NotNull StateService getStateService() {
@@ -209,10 +250,6 @@ public class UHC extends JavaPlugin {
 
     public @NotNull HudService getHudService() {
         return services.get(HudService.class);
-    }
-
-    public @NotNull SpawnService getSpawnService() {
-        return services.get(SpawnService.class);
     }
 
     public @NotNull ScenarioService getScenarioService() {

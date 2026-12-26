@@ -2,8 +2,9 @@
 
 command.host.claim.success = You are now the host of the game.
 command.host.claim.failure = This game already has a host.
-command.host.start.failure = The game has already started.
-command.host.start.world = The game world is not ready yet.
+command.host.spectate.enabled = You will spectate the game.
+command.host.spectate.disabled = You will play the game.
+command.host.spectate.failure = The game has already started.
 command.host.revive.success = You revived {player}.
 command.host.revive.failure = {player} cannot be revived.
 command.host.kit.all = Starting inventory given to {count} player(s).
@@ -22,6 +23,14 @@ connection.host.missing = This game has no host yet. Use /uhc host claim to beco
 # === game ===
 
 game.start.title = UHC
+game.start.running = The game has already started.
+game.start.refused = The game cannot be started.
+
+game.world.ready = The worlds are ready.
+game.world.generating = Generating the worlds: {progress}%
+game.world.outdated = Regenerating the worlds is recommended.
+game.world.missing = The worlds must be regenerated.
+game.world.refused = The worlds cannot be regenerated.
 
 game.end.title = Game over!
 game.end.winner = {name} wins the game!
@@ -34,6 +43,7 @@ game.pvp.denied = PVP is not enabled yet.
 
 game.border.title = The border is shrinking!
 game.border.subtitle = Down to {radius} blocks
+game.border.death = You died outside the border.
 
 game.death.player = {player} died.
 game.death.killed = {player} was killed by {killer}.
@@ -62,10 +72,13 @@ hud.lobby.team = Team {team} ({count}/{size})
 
 page.host.title = Game configuration
 page.host.edit = Edit
+page.host.start = Start the game
+page.host.regenerate = Regenerate worlds
 
 page.host.tab.game = Game
 page.host.tab.mode = Game Mode
 page.host.tab.scenarios = Scenarios
+page.host.tab.presets = Presets
 page.host.tab.cohosts = Co-hosts
 
 page.host.category.teams = Teams
@@ -82,6 +95,23 @@ page.host.phase.radius = Radius
 page.host.phase.speed = Speed [b/s]
 page.host.phase.remove = Remove
 page.host.phase.add = Add a phase
+
+# === preset page ===
+
+page.preset.title = Presets
+page.preset.name = Preset name
+page.preset.save = Save
+page.preset.load = Load
+page.preset.delete = Delete
+page.preset.empty = No preset
+page.preset.saved = Preset "{preset}" saved.
+page.preset.loaded = Preset "{preset}" loaded.
+page.preset.partial = Preset "{preset}" loaded, {count} setting(s) refused.
+page.preset.refused = Preset "{preset}" cannot be loaded.
+page.preset.deleted = Preset "{preset}" deleted.
+page.preset.invalid = Invalid name: letters, digits, spaces, - and _ only (32 characters max).
+page.preset.full = Limit reached ({max}): delete or replace a preset.
+page.preset.error = The preset could not be read or saved.
 
 # === co-host page ===
 
@@ -115,6 +145,7 @@ option.TeamChoice = Players choose team
 option.TeammatesOnMap = Teammates on map
 option.TeamSpawnTogether = Spawn by team
 option.SpawnRadius = Spawn radius
+option.PregenerateRadius = Pregeneration radius
 option.InvincibilityTime = Invincibility [s]
 option.PvpTime = PvP start [s]
 option.BorderStartRadius = Border start radius

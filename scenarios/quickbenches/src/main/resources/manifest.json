@@ -11,7 +11,7 @@
   ],
   "ServerVersion": ">=${hytaleVersion}",
   "Dependencies": {
-    "fr.bgoodes:UHC": "*"
+    "fr.bgoodes:UHC": ">=0.8.0 <0.9.0"
   },
   "DisabledByDefault": false,
   "IncludesAssetPack": true,

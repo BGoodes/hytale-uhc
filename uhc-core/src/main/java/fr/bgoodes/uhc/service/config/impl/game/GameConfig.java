@@ -1,5 +1,6 @@
 package fr.bgoodes.uhc.service.config.impl.game;
 
+import fr.bgoodes.uhc.service.config.impl.option.KitOption;
 import fr.bgoodes.uhc.service.config.model.UHCConfig;
 import fr.bgoodes.uhc.service.team.TeamColor;
 import fr.bgoodes.uhc.service.config.impl.option.BooleanOption;
@@ -17,6 +18,7 @@ public class GameConfig extends UHCConfig {
 
     public final BooleanOption teamSpawnTogether = add(new BooleanOption("TeamSpawnTogether", true));
     public final IntOption spawnRadius = add(new IntOption("SpawnRadius", 500, 0, 10000));
+    public final IntOption pregenerateRadius = add(new IntOption("PregenerateRadius", 0, 0, 3000));
 
     public final KitOption startInventory = add(new KitOption("StartInventory"));
     public final KitOption deathItems = add(new KitOption("DeathItems"));

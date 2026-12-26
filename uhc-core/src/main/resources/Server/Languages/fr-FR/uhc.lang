@@ -2,8 +2,9 @@
 
 command.host.claim.success = Vous êtes désormais l'hôte de la partie.
 command.host.claim.failure = Il y a déjà un host dans la partie.
-command.host.start.failure = La partie est déjà lancée.
-command.host.start.world = Le monde de jeu n'est pas encore prêt.
+command.host.spectate.enabled = Vous serez spectateur de la partie.
+command.host.spectate.disabled = Vous jouerez la partie.
+command.host.spectate.failure = La partie est déjà lancée.
 command.host.revive.success = Vous avez ressuscité {player}.
 command.host.revive.failure = {player} ne peut pas être ressuscité.
 command.host.kit.all = Inventaire de départ donné à {count} joueur(s).
@@ -22,6 +23,14 @@ connection.host.missing = Cette partie n'a pas encore d'host. Faites /uhc host c
 # === game ===
 
 game.start.title = UHC
+game.start.running = La partie est déjà lancée.
+game.start.refused = La partie ne peut pas être lancée.
+
+game.world.ready = Les mondes sont prêts.
+game.world.generating = Génération des mondes : {progress} %
+game.world.outdated = Régénération des mondes conseillée.
+game.world.missing = Les mondes doivent être régénérés.
+game.world.refused = Les mondes ne peuvent pas être régénérés.
 
 game.end.title = Fin de la partie !
 game.end.winner = {name} remporte la partie !
@@ -34,6 +43,7 @@ game.pvp.denied = Le PVP n'est pas encore activé.
 
 game.border.title = La bordure rétrécit !
 game.border.subtitle = Jusqu'à {radius} blocs
+game.border.death = Vous êtes mort hors de la bordure.
 
 game.death.player = {player} est mort.
 game.death.killed = {player} a été tué par {killer}.
@@ -62,10 +72,13 @@ hud.lobby.team = Équipe {team} ({count}/{size})
 
 page.host.title = Configuration de la partie
 page.host.edit = Modifier
+page.host.start = Lancer la partie
+page.host.regenerate = Régénérer les mondes
 
 page.host.tab.game = Partie
 page.host.tab.mode = Mode de jeu
 page.host.tab.scenarios = Scénarios
+page.host.tab.presets = Presets
 page.host.tab.cohosts = Adjoints
 
 page.host.category.teams = Équipes
@@ -82,6 +95,23 @@ page.host.phase.radius = Rayon
 page.host.phase.speed = Vitesse [b/s]
 page.host.phase.remove = Retirer
 page.host.phase.add = Ajouter une phase
+
+# === preset page ===
+
+page.preset.title = Presets
+page.preset.name = Nom du preset
+page.preset.save = Enregistrer
+page.preset.load = Charger
+page.preset.delete = Supprimer
+page.preset.empty = Aucun preset
+page.preset.saved = Preset « {preset} » enregistré.
+page.preset.loaded = Preset « {preset} » chargé.
+page.preset.partial = Preset « {preset} » chargé, {count} réglage(s) refusé(s).
+page.preset.refused = Le preset « {preset} » ne peut pas être chargé.
+page.preset.deleted = Preset « {preset} » supprimé.
+page.preset.invalid = Nom invalide : lettres, chiffres, espaces, - et _ uniquement (32 caractères max).
+page.preset.full = Limite atteinte ({max}) : supprimez ou remplacez un preset.
+page.preset.error = Le preset n'a pas pu être lu ou enregistré.
 
 # === co-host page ===
 
@@ -115,6 +145,7 @@ option.TeamChoice = Équipes choisies par les joueurs
 option.TeammatesOnMap = Affichage alliés sur carte
 option.TeamSpawnTogether = Spawn par équipe
 option.SpawnRadius = Rayon de spawn
+option.PregenerateRadius = Rayon de prégénération
 option.InvincibilityTime = Invincibilité [s]
 option.PvpTime = Activation PvP [s]
 option.BorderStartRadius = Rayon départ bordure

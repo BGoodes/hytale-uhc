@@ -10,11 +10,11 @@ import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.Universe;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import fr.bgoodes.uhc.UHC;
+import fr.bgoodes.uhc.event.MapVisibilityEvent;
 import fr.bgoodes.uhc.event.game.GameEndEvent;
 import fr.bgoodes.uhc.event.team.TeamChangeEvent;
 import fr.bgoodes.uhc.service.PlayerService;
 import fr.bgoodes.uhc.service.config.impl.game.GameConfig;
-import fr.bgoodes.uhc.service.flag.FlagService;
 import fr.bgoodes.uhc.service.flag.impl.UHCFlag;
 import fr.bgoodes.uhc.service.team.Team;
 import fr.bgoodes.uhc.service.team.TeamColor;
@@ -68,9 +68,7 @@ public class UHCTeamUtil {
     }
 
     public static void checkVictory() {
-        FlagService flagService = UHC.get().getFlagService();
-
-        if (!flagService.isEnabled(UHCFlag.GAME_STARTED) || flagService.isEnabled(UHCFlag.GAME_ENDED)) {
+        if (!UHC.get().getFlagService().isEnabled(UHCFlag.CHECK_VICTORY)) {
             return;
         }
 
@@ -86,6 +84,13 @@ public class UHCTeamUtil {
     }
 
     public static boolean isVisibleOnMap(@NotNull UUID viewer, @NotNull UUID other) {
+        return HytaleServer.get().getEventBus()
+                .dispatchFor(MapVisibilityEvent.class)
+                .dispatch(new MapVisibilityEvent(viewer, other, canSeeOnMap(viewer, other)))
+                .isVisible();
+    }
+
+    private static boolean canSeeOnMap(UUID viewer, UUID other) {
         PlayerService playerService = UHC.get().getPlayerService();
 
         if (!playerService.isParticipant(other)) {
@@ -130,7 +135,7 @@ public class UHCTeamUtil {
         TeamService teamService = UHC.get().getTeamService();
         String teamId = playerRef.getUuid().toString();
 
-        if (teamService.getPlayerTeam(playerRef.getUuid()) != null) {
+        if (teamService.getPlayerTeam(playerRef.getUuid()) != null || UHC.get().getPlayerService().isObserver(playerRef.getUuid())) {
             return;
         }
 
@@ -145,7 +150,7 @@ public class UHCTeamUtil {
         Collections.shuffle(players);
 
         for (PlayerRef playerRef : players) {
-            if (teamService.getPlayerTeam(playerRef.getUuid()) != null) {
+            if (teamService.getPlayerTeam(playerRef.getUuid()) != null || UHC.get().getPlayerService().isObserver(playerRef.getUuid())) {
                 continue;
             }
 

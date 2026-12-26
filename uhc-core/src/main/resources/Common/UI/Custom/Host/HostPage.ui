@@ -51,6 +51,10 @@ $C.@DecoratedContainer {
         }
       }
     }
+
+    Group #Footer {
+      LayoutMode: Top;
+    }
   }
 }
 

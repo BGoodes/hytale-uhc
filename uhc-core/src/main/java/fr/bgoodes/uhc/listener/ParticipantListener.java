@@ -5,6 +5,7 @@ import com.hypixel.hytale.event.EventRegistry;
 import com.hypixel.hytale.math.vector.Transform;
 import com.hypixel.hytale.server.core.HytaleServer;
 import com.hypixel.hytale.server.core.Message;
+import com.hypixel.hytale.server.core.entity.entities.Player;
 import com.hypixel.hytale.server.core.event.events.player.PlayerDisconnectEvent;
 import com.hypixel.hytale.server.core.event.events.player.PlayerSetupConnectEvent;
 import com.hypixel.hytale.server.core.event.events.player.PlayerSetupDisconnectEvent;
@@ -21,16 +22,17 @@ import fr.bgoodes.uhc.event.participant.ParticipantReviveEvent;
 import fr.bgoodes.uhc.event.participant.ParticipantSpawnEvent;
 import fr.bgoodes.uhc.event.team.TeamEliminatedEvent;
 import fr.bgoodes.uhc.service.PlayerService;
-import fr.bgoodes.uhc.service.SpawnService;
-import fr.bgoodes.uhc.service.config.impl.game.KitSlot;
+import fr.bgoodes.uhc.service.WorldService;
+import fr.bgoodes.uhc.service.config.impl.option.KitSlot;
 import fr.bgoodes.uhc.service.flag.FlagService;
 import fr.bgoodes.uhc.service.flag.impl.UHCFlag;
 import fr.bgoodes.uhc.service.team.Team;
+import fr.bgoodes.uhc.util.UHCInventoryUtil;
 import fr.bgoodes.uhc.util.UHCMessageUtil;
 import fr.bgoodes.uhc.util.UHCPlayerUtil;
 import fr.bgoodes.uhc.util.UHCSoundUtil;
+import fr.bgoodes.uhc.util.UHCSpawnUtil;
 import fr.bgoodes.uhc.util.UHCTeamUtil;
-import fr.bgoodes.uhc.util.UHCTeleportUtil;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Vector3d;
 
@@ -46,12 +48,12 @@ public class ParticipantListener {
         eventRegistry.register(EventPriority.LAST, PlayerSetupConnectEvent.class, this::applyPlayerSetupConnect);
         eventRegistry.register(PlayerSetupDisconnectEvent.class, event -> markDisconnected(event.getUuid()));
         eventRegistry.register(PlayerDisconnectEvent.class, event -> markDisconnected(event.getPlayerRef().getUuid()));
+        eventRegistry.register(EventPriority.LAST, ParticipantSpawnEvent.class, this::applySpawn);
         eventRegistry.register(EventPriority.FIRST, ParticipantDeathEvent.class, this::checkDeath);
         eventRegistry.register(EventPriority.LAST, ParticipantDeathEvent.class, this::applyDeath);
         eventRegistry.register(ParticipantEliminatedEvent.class, this::onParticipantEliminated);
         eventRegistry.register(EventPriority.FIRST, ParticipantReviveEvent.class, this::checkRevive);
         eventRegistry.register(EventPriority.LAST, ParticipantReviveEvent.class, this::applyRevive);
-        eventRegistry.register(EventPriority.LAST, ParticipantSpawnEvent.class, this::applySpawn);
         eventRegistry.register(ClockEvent.class, _ -> onClock());
     }
 
@@ -70,6 +72,10 @@ public class ParticipantListener {
         }
     }
 
+    private void applySpawn(ParticipantSpawnEvent event) {
+        UHCPlayerUtil.teleport(event.getPlayerRef(), event.getWorld(), event.getSpawnPoint());
+    }
+
     private void checkDeath(ParticipantDeathEvent event) {
         for (KitSlot slot : UHC.get().getGameConfig().deathItems.get()) {
             event.getItems().add(slot.item());
@@ -85,12 +91,13 @@ public class ParticipantListener {
         PlayerRef playerRef = event.getPlayerRef();
 
         if (playerRef != null) {
-            UHCPlayerUtil.clearInventory(playerRef);
+            UHCInventoryUtil.clearInventory(playerRef);
+            UHCPlayerUtil.enterSpectatorMode(playerRef);
         } else {
-            UHCPlayerUtil.clearStoredInventory(uuid);
+            UHCInventoryUtil.clearStoredInventory(uuid);
         }
 
-        UHCPlayerUtil.dropItems(event.getWorld(), List.copyOf(event.getItems()), event.getPosition());
+        UHCInventoryUtil.dropItems(event.getWorld(), List.copyOf(event.getItems()), event.getPosition());
 
         PlayerRef killer = event.getKiller();
 
@@ -160,10 +167,6 @@ public class ParticipantListener {
         }
     }
 
-    private void applySpawn(ParticipantSpawnEvent event) {
-        UHCTeleportUtil.teleport(event.getPlayerRef(), event.getWorld(), event.getSpawnPoint());
-    }
-
     private void onClock() {
         int timeout = UHC.get().getGameConfig().disconnectTimeout.get();
 
@@ -191,14 +194,13 @@ public class ParticipantListener {
 
     private void spawnRevived(PlayerRef playerRef, @Nullable Transform spawnPoint) {
         World world = UHC.get().getWorldService().getGameWorld();
-        SpawnService spawnService = UHC.get().getSpawnService();
 
         if (spawnPoint != null) {
-            spawnService.spawn(playerRef, world, spawnPoint);
+            UHCSpawnUtil.spawn(playerRef, world, spawnPoint);
             return;
         }
 
-        spawnService.spawnRandom(playerRef, world, spawnService.getRadius()).whenComplete((_, error) -> {
+        UHCSpawnUtil.spawnRandom(playerRef, world, UHCSpawnUtil.getRadius()).whenComplete((_, error) -> {
             if (error != null) {
                 UHC.LOGGER.atSevere().withCause(error).log("Failed to spawn revived participant %s", playerRef.getUsername());
             }
@@ -206,33 +208,43 @@ public class ParticipantListener {
     }
 
     private void kill(UUID uuid) {
-        World world = UHC.get().getWorldService().getGameWorld();
+        Universe.get().getPlayerStorage().load(uuid).thenAccept(holder -> {
+            WorldService worldService = UHC.get().getWorldService();
+            Player player = holder.getComponent(Player.getComponentType());
+            String lastWorld = player != null ? player.getPlayerConfigData().getWorld() : null;
+            World playerWorld = lastWorld != null ? worldService.getGameWorld(lastWorld) : null;
+            World world = playerWorld != null ? playerWorld : worldService.getGameWorld();
 
-        Universe.get().getPlayerStorage().load(uuid).thenAccept(holder -> world.execute(() -> {
-            if (Universe.get().getPlayer(uuid) != null || !UHC.get().getPlayerService().isParticipant(uuid)) {
-                return;
-            }
+            world.execute(() -> {
+                if (Universe.get().getPlayer(uuid) != null || !UHC.get().getPlayerService().isParticipant(uuid)) {
+                    return;
+                }
 
-            TransformComponent transform = holder.getComponent(TransformComponent.getComponentType());
+                TransformComponent transform = holder.getComponent(TransformComponent.getComponentType());
 
-            String username = Objects.requireNonNullElse(UHC.get().getPlayerService().getUsername(uuid), uuid.toString());
-            Vector3d position = transform != null ? transform.getPosition() : new Vector3d();
+                String username = Objects.requireNonNullElse(UHC.get().getPlayerService().getUsername(uuid), uuid.toString());
+                Vector3d position = transform != null ? transform.getPosition() : new Vector3d();
 
-            ParticipantDeathEvent event = new ParticipantDeathEvent(
-                    uuid, username, null, world, position, null, null, UHCPlayerUtil.getStoredInventory(holder)
-            );
+                ParticipantDeathEvent event = new ParticipantDeathEvent(
+                        uuid, username, null, world, position, null, null, UHCInventoryUtil.getStoredInventory(holder)
+                );
 
-            event.setMessage(Message.join(
-                    UHCMessageUtil.tag("×", UHCMessageUtil.ERROR_COLOR),
-                    UHCMessageUtil.tr("uhc.game.death.disconnected")
-                            .param("player", username)
-                            .color(Color.GRAY)
-                            .bold(true)
-            ));
+                event.setMessage(Message.join(
+                        UHCMessageUtil.tag("×", UHCMessageUtil.ERROR_COLOR),
+                        UHCMessageUtil.tr("uhc.game.death.disconnected")
+                                .param("player", username)
+                                .color(Color.GRAY)
+                                .bold(true)
+                ));
 
-            HytaleServer.get().getEventBus()
-                    .dispatchFor(ParticipantDeathEvent.class)
-                    .dispatch(event);
-        }));
+                HytaleServer.get().getEventBus()
+                        .dispatchFor(ParticipantDeathEvent.class)
+                        .dispatch(event);
+
+                if (event.isCancelled()) {
+                    UHC.get().getPlayerService().setDisconnected(uuid);
+                }
+            });
+        });
     }
 }

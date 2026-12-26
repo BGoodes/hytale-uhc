@@ -19,7 +19,6 @@ import fr.bgoodes.uhc.UHC;
 import fr.bgoodes.uhc.service.flag.impl.UHCFlag;
 import fr.bgoodes.uhc.service.PermissionService;
 import fr.bgoodes.uhc.service.WorldService;
-import fr.bgoodes.uhc.util.UHCTeleportUtil;
 import fr.bgoodes.uhc.util.UHCMessageUtil;
 import fr.bgoodes.uhc.util.UHCModifierUtil;
 import fr.bgoodes.uhc.util.UHCPlayerUtil;
@@ -99,7 +98,7 @@ public class ConnectionListener {
         UHCPlayerUtil.reset(playerRef);
         UHCModifierUtil.clear(playerRef);
         World lobby = UHC.get().getWorldService().getLobby();
-        SpawnUtil.resolveSpawnPoint(lobby, playerRef.getUuid()).thenAccept(spawn -> UHCTeleportUtil.teleport(playerRef, lobby, spawn));
+        SpawnUtil.resolveSpawnPoint(lobby, playerRef.getUuid()).thenAccept(spawn -> UHCPlayerUtil.teleport(playerRef, lobby, spawn));
 
         PermissionService permissionService = UHC.get().getPermissionService();
 

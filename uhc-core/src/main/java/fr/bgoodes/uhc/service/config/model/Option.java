@@ -5,6 +5,7 @@ import com.hypixel.hytale.codec.ExtraInfo;
 import fr.bgoodes.uhc.UHC;
 import org.bson.BsonValue;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.Objects;
 
@@ -43,13 +44,27 @@ public class Option<T> {
     }
 
     public final void decode(@NotNull BsonValue bson) {
+        T decoded = read(bson);
+
+        if (decoded != null) {
+            set(decoded);
+        }
+    }
+
+    public final @Nullable T read(@NotNull BsonValue bson) {
         try {
-            if (!set(Objects.requireNonNull(codec.decode(bson, new ExtraInfo())))) {
-                UHC.LOGGER.atWarning().log("Option %s has an invalid value, current value kept.", key);
+            T decoded = Objects.requireNonNull(codec.decode(bson, new ExtraInfo()));
+
+            if (isValid(decoded)) {
+                return decoded;
             }
+
+            UHC.LOGGER.atWarning().log("Option %s has an invalid value, current value kept.", key);
         } catch (Exception e) {
             UHC.LOGGER.atWarning().log("Option %s could not be read, current value kept.", key);
         }
+
+        return null;
     }
 
     public boolean isValid(@NotNull T value) {

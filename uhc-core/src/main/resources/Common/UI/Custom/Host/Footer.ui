@@ -1,0 +1,30 @@
+$C = "../Common.ui";
+
+Group #FooterBar {
+  LayoutMode: Top;
+
+  $C.@ContentSeparator {
+    @Anchor = (Top: 12, Bottom: 12);
+  }
+
+  Group {
+    LayoutMode: Left;
+    Anchor: (Height: 44);
+
+    $C.@SecondaryTextButton #RegenerateButton {
+      @Anchor = (Width: 290);
+      Text: "";
+    }
+
+    Label #FooterStatus {
+      FlexWeight: 1;
+      Padding: (Horizontal: 16);
+      Style: (...$C.@DefaultLabelStyle, HorizontalAlignment: Center, VerticalAlignment: Center);
+    }
+
+    $C.@TextButton #StartButton {
+      @Anchor = (Width: 260);
+      Text: "";
+    }
+  }
+}

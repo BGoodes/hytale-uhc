@@ -2,7 +2,6 @@ package fr.bgoodes.uhc.command;
 
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
-import com.hypixel.hytale.server.core.HytaleServer;
 import com.hypixel.hytale.server.core.Message;
 import com.hypixel.hytale.server.core.command.system.CommandContext;
 import com.hypixel.hytale.server.core.command.system.arguments.system.RequiredArg;
@@ -17,18 +16,23 @@ import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.hypixel.hytale.server.core.entity.entities.Player;
 import fr.bgoodes.uhc.UHC;
-import fr.bgoodes.uhc.event.participant.ParticipantReviveEvent;
+import fr.bgoodes.uhc.event.game.GameStartEvent;
 import fr.bgoodes.uhc.page.host.HostPage;
 import fr.bgoodes.uhc.service.PermissionService;
-import fr.bgoodes.uhc.service.state.impl.StartingState;
-import fr.bgoodes.uhc.util.UHCKitUtil;
+import fr.bgoodes.uhc.service.PlayerService;
+import fr.bgoodes.uhc.service.flag.impl.UHCFlag;
+import fr.bgoodes.uhc.util.UHCGameUtil;
+import fr.bgoodes.uhc.util.UHCInventoryUtil;
 import fr.bgoodes.uhc.util.UHCMessageUtil;
+import fr.bgoodes.uhc.util.UHCPlayerUtil;
 import fr.bgoodes.uhc.util.UHCSoundUtil;
+import fr.bgoodes.uhc.util.UHCTeamUtil;
 import org.jetbrains.annotations.NotNull;
 
 import java.awt.Color;
 import java.util.List;
 import java.util.Objects;
+import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 
 public class HostCommand extends AbstractCommandCollection {
@@ -41,6 +45,7 @@ public class HostCommand extends AbstractCommandCollection {
         this.addSubCommand(new ClaimCommand("claim", "Claim the UHC as host"));
         this.addSubCommand(new ConfigCommand("config", "Configure the UHC"));
         this.addSubCommand(new StartCommand("start", "Start the UHC"));
+        this.addSubCommand(new SpectateCommand("spectate", "Choose to play or to spectate the next game"));
         this.addSubCommand(new ReviveCommand("revive", "Revive a dead player"));
         this.addSubCommand(new KitCommand("kit", "Give the starting inventory to every player"));
         this.addSubCommand(new BroadcastCommand("info", "Send an information to every player", "uhc.broadcast.info", Color.GREEN, Color.WHITE));
@@ -100,27 +105,53 @@ public class HostCommand extends AbstractCommandCollection {
 
     private static class StartCommand extends AbstractAsyncCommand {
 
-        private boolean started = false;
-
         public StartCommand(String name, String description) {
             super(name, description);
 
-            this.requirePermission("uhc.host.start");
+            this.requirePermission(PermissionService.START_PERMISSION);
         }
 
         @Override
         protected @NotNull CompletableFuture<Void> executeAsync(@NotNull CommandContext context) {
+            GameStartEvent event = UHCGameUtil.start(context.sender() instanceof PlayerRef playerRef ? playerRef : null);
 
-            if (!UHC.get().getWorldService().hasGameWorld()) {
-                UHCMessageUtil.reply(context, UHCMessageUtil.tr("uhc.command.host.start.world").color(UHCMessageUtil.ERROR_COLOR));
-            } else if (!started) {
-                started = true;
-                UHC.get().getStateService().changeGameState(StartingState.STATE_ID);
-            } else {
-                UHCMessageUtil.reply(context, UHCMessageUtil.tr("uhc.command.host.start.failure").color(UHCMessageUtil.ERROR_COLOR));
+            if (event.isCancelled()) {
+                UHCMessageUtil.reply(context, event.getReason().color(UHCMessageUtil.ERROR_COLOR));
             }
 
             return CompletableFuture.completedFuture(null);
+        }
+    }
+
+    private static class SpectateCommand extends AbstractPlayerCommand {
+
+        public SpectateCommand(@NotNull String name, @NotNull String description) {
+            super(name, description);
+
+            this.requirePermission("uhc.host.spectate");
+        }
+
+        @Override
+        protected void execute(
+                @NotNull CommandContext commandContext,
+                @NotNull Store<EntityStore> store,
+                @NotNull Ref<EntityStore> ref,
+                @NotNull PlayerRef playerRef,
+                @NotNull World world
+        ) {
+            PlayerService playerService = UHC.get().getPlayerService();
+            UUID uuid = playerRef.getUuid();
+
+            if (!UHC.get().getFlagService().isEnabled(UHCFlag.NEW_PLAYERS)) {
+                UHCMessageUtil.send(playerRef, UHCMessageUtil.tr("uhc.command.host.spectate.failure").color(UHCMessageUtil.ERROR_COLOR));
+            } else if (playerService.isObserver(uuid)) {
+                playerService.removeObserver(uuid);
+                UHCMessageUtil.send(playerRef, UHCMessageUtil.tr("uhc.command.host.spectate.disabled").color(UHCMessageUtil.SUCCESS_COLOR));
+            } else {
+                playerService.addObserver(uuid);
+                UHCTeamUtil.changeTeam(uuid, null);
+                UHCMessageUtil.send(playerRef, UHCMessageUtil.tr("uhc.command.host.spectate.enabled").color(UHCMessageUtil.SUCCESS_COLOR));
+            }
         }
     }
 
@@ -138,11 +169,7 @@ public class HostCommand extends AbstractCommandCollection {
         protected void executeSync(@NotNull CommandContext context) {
             PlayerRef target = playerArg.get(context);
 
-            ParticipantReviveEvent event = HytaleServer.get().getEventBus()
-                    .dispatchFor(ParticipantReviveEvent.class)
-                    .dispatch(new ParticipantReviveEvent(target, null));
-
-            if (event.isCancelled()) {
+            if (!UHCPlayerUtil.revive(target)) {
                 UHCMessageUtil.reply(context, UHCMessageUtil.tr("uhc.command.host.revive.failure")
                         .param("player", target.getUsername())
                         .color(UHCMessageUtil.ERROR_COLOR));
@@ -171,7 +198,7 @@ public class HostCommand extends AbstractCommandCollection {
                     .filter(Objects::nonNull)
                     .toList();
 
-            players.forEach(player -> UHCKitUtil.give(player, UHC.get().getGameConfig().startInventory.get()));
+            players.forEach(player -> UHCInventoryUtil.give(player, UHC.get().getGameConfig().startInventory.get()));
 
             UHCMessageUtil.reply(context, UHCMessageUtil.tr("uhc.command.host.kit.all")
                     .param("count", players.size())
@@ -200,7 +227,7 @@ public class HostCommand extends AbstractCommandCollection {
                 return;
             }
 
-            UHCKitUtil.give(target, UHC.get().getGameConfig().startInventory.get());
+            UHCInventoryUtil.give(target, UHC.get().getGameConfig().startInventory.get());
 
             UHCMessageUtil.reply(context, UHCMessageUtil.tr("uhc.command.host.kit.player")
                     .param("player", target.getUsername())

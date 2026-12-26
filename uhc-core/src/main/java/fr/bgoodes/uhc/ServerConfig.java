@@ -26,21 +26,21 @@ public class ServerConfig {
             .append(new KeyedCodec<>("LobbyInstance", Codec.STRING),
                     (config, value) -> config.lobbyInstance = value,
                     (config) -> config.lobbyInstance).add()
-            .append(new KeyedCodec<>("PregenerateRadius", Codec.INTEGER),
-                    (config, value) -> config.pregenerateRadius = value,
-                    (config) -> config.pregenerateRadius).add()
             .append(new KeyedCodec<>("SpawnMaxAttempts", Codec.INTEGER),
                     (config, value) -> config.spawnMaxAttempts = value,
                     (config) -> config.spawnMaxAttempts).add()
+            .append(new KeyedCodec<>("MaxPresets", Codec.INTEGER),
+                    (config, value) -> config.maxPresets = value,
+                    (config) -> config.maxPresets).add()
             .build();
 
     private Host host = new Host();
     private CoHost coHost = new CoHost();
     private Spectator spectator = new Spectator();
-    private boolean hostRequired = true;
+    private boolean hostRequired = false;
     private String lobbyInstance = "UHC_Lobby";
     private int spawnMaxAttempts = 20;
-    private int pregenerateRadius = 0;
+    private int maxPresets = 20;
 
     public Host getHost() {
         return host;
@@ -66,8 +66,8 @@ public class ServerConfig {
         return spawnMaxAttempts;
     }
 
-    public int getPregenerateRadius() {
-        return pregenerateRadius;
+    public int getMaxPresets() {
+        return maxPresets;
     }
 
     public static class Host {
@@ -112,7 +112,8 @@ public class ServerConfig {
 
         private Set<String> permissions = Set.of(
                 "uhc.host.config",
-                "uhc.host.broadcast"
+                "uhc.host.broadcast",
+                "uhc.host.spectate"
         );
 
         public Set<String> getPermissions() {

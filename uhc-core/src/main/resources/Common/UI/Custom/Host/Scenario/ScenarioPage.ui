@@ -99,6 +99,10 @@ $C.@DecoratedContainer {
         ScrollbarStyle: $C.@DefaultScrollbarStyle;
       }
     }
+
+    Group #Footer {
+      LayoutMode: Top;
+    }
   }
 }
 
