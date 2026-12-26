@@ -14,6 +14,7 @@ import fr.bgoodes.uhc.command.UHCCommand;
 import fr.bgoodes.uhc.event.ClockEvent;
 import fr.bgoodes.uhc.listener.*;
 import fr.bgoodes.uhc.service.*;
+import fr.bgoodes.uhc.service.border.WorldBorderService;
 import fr.bgoodes.uhc.service.config.ConfigService;
 import fr.bgoodes.uhc.service.config.impl.game.GameConfig;
 import fr.bgoodes.uhc.service.flag.FlagService;
