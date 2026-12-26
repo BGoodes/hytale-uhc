@@ -34,7 +34,6 @@ public class PresetListener {
             return;
         }
 
-        // TODO: fix when scenario is always true?
         for (UHCScenario scenario : UHC.get().getScenarioService().getScenarios()) {
             UHCOptionUtil.change(event.getSource(), scenario.getConfig().enabled, false);
         }

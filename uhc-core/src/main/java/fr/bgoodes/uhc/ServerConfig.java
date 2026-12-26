@@ -29,6 +29,9 @@ public class ServerConfig {
             .append(new KeyedCodec<>("SpawnMaxAttempts", Codec.INTEGER),
                     (config, value) -> config.spawnMaxAttempts = value,
                     (config) -> config.spawnMaxAttempts).add()
+            .append(new KeyedCodec<>("MaxPresets", Codec.INTEGER),
+                    (config, value) -> config.maxPresets = value,
+                    (config) -> config.maxPresets).add()
             .build();
 
     private Host host = new Host();
@@ -37,6 +40,7 @@ public class ServerConfig {
     private boolean hostRequired = false;
     private String lobbyInstance = "UHC_Lobby";
     private int spawnMaxAttempts = 20;
+    private int maxPresets = 20;
 
     public Host getHost() {
         return host;
@@ -60,6 +64,10 @@ public class ServerConfig {
 
     public int getSpawnMaxAttempts() {
         return spawnMaxAttempts;
+    }
+
+    public int getMaxPresets() {
+        return maxPresets;
     }
 
     public static class Host {

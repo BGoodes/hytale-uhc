@@ -78,10 +78,7 @@ public class PresetPage extends AbstractHostPage<PresetPage.Data> {
         String preset = name.trim();
 
         switch (data.action) {
-            case "Save" -> await(storage.save(owner, preset, UHC.get().getConfigService().encode()), ref, store, _ -> {
-                showSuccess(UHCMessageUtil.tr("uhc.page.preset.saved").param("preset", preset));
-                refresh(ref, store);
-            });
+            case "Save" -> await(storage.list(owner), ref, store, names -> save(preset, names, ref, store));
             case "Load" -> await(storage.load(owner, preset), ref, store, document -> load(preset, document));
             case "Delete" -> await(storage.delete(owner, preset), ref, store, _ -> {
                 showSuccess(UHCMessageUtil.tr("uhc.page.preset.deleted").param("preset", preset));
@@ -89,6 +86,22 @@ public class PresetPage extends AbstractHostPage<PresetPage.Data> {
             });
             case null, default -> {}
         }
+    }
+
+    private void save(String name, List<String> names, Ref<EntityStore> ref, Store<EntityStore> store) {
+        int max = UHC.get().getServerConfig().getMaxPresets();
+
+        if (!names.contains(name) && names.size() >= max) {
+            showError(UHCMessageUtil.tr("uhc.page.preset.full").param("max", max));
+            return;
+        }
+
+        IPresetStorage storage = UHC.get().getPresetService().getStorage();
+
+        await(storage.save(playerRef.getUuid(), name, UHC.get().getConfigService().encode()), ref, store, _ -> {
+            showSuccess(UHCMessageUtil.tr("uhc.page.preset.saved").param("preset", name));
+            refresh(ref, store);
+        });
     }
 
     private void load(String name, @Nullable BsonDocument document) {

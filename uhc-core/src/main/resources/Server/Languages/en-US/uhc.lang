@@ -109,6 +109,7 @@ page.preset.partial = Preset "{preset}" loaded, {count} setting(s) refused.
 page.preset.refused = Preset "{preset}" cannot be loaded.
 page.preset.deleted = Preset "{preset}" deleted.
 page.preset.invalid = Invalid name: letters, digits, spaces, - and _ only (32 characters max).
+page.preset.full = Limit reached ({max}): delete or replace a preset.
 page.preset.error = The preset could not be read or saved.
 
 # === co-host page ===
