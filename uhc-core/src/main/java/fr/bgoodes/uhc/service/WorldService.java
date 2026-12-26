@@ -20,6 +20,7 @@ public class WorldService {
     private final Map<String, World> gameWorlds = new HashMap<>();
     private final Map<String, Integer> progress = new HashMap<>();
     private boolean generating;
+    private boolean outdated;
 
     public synchronized @NotNull World getLobby() {
         if (lobby == null) {
@@ -69,6 +70,7 @@ public class WorldService {
         gameWorlds.clear();
         progress.clear();
         generating = true;
+        outdated = false;
     }
 
     public synchronized void endGeneration() {
@@ -77,6 +79,14 @@ public class WorldService {
 
     public synchronized boolean isGenerating() {
         return generating;
+    }
+
+    public synchronized void setOutdated(boolean outdated) {
+        this.outdated = outdated;
+    }
+
+    public synchronized boolean isOutdated() {
+        return outdated;
     }
 
     public synchronized void setProgress(@NotNull String name, int percent) {

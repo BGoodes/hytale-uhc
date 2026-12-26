@@ -17,6 +17,7 @@ import com.hypixel.hytale.server.core.universe.world.events.AllWorldsLoadedEvent
 import com.hypixel.hytale.server.core.universe.world.events.RemoveWorldEvent;
 import fr.bgoodes.uhc.UHC;
 import fr.bgoodes.uhc.event.ClockEvent;
+import fr.bgoodes.uhc.event.option.OptionChangedEvent;
 import fr.bgoodes.uhc.event.world.WorldRegenerateEvent;
 import fr.bgoodes.uhc.page.host.AbstractHostPage;
 import fr.bgoodes.uhc.service.WorldService;
@@ -39,6 +40,7 @@ public class WorldListener {
         eventRegistry.register(AllWorldsLoadedEvent.class, this::onAllWorldsLoaded);
         eventRegistry.register(EventPriority.FIRST, WorldRegenerateEvent.class, this::checkWorldRegenerate);
         eventRegistry.register(EventPriority.LAST, WorldRegenerateEvent.class, this::applyWorldRegenerate);
+        eventRegistry.register(OptionChangedEvent.class, this::onOptionChanged);
         eventRegistry.register(ClockEvent.class, _ -> onClock());
     }
 
@@ -85,6 +87,12 @@ public class WorldListener {
     private void applyWorldRegenerate(WorldRegenerateEvent event) {
         if (!event.isCancelled()) {
             generateWorlds();
+        }
+    }
+
+    private void onOptionChanged(OptionChangedEvent event) {
+        if (event.getOption() == UHC.get().getGameConfig().pregenerateRadius) {
+            UHCWorldUtil.suggestRegeneration();
         }
     }
 

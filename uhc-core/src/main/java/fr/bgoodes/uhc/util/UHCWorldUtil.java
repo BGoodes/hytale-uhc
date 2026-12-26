@@ -7,6 +7,7 @@ import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.World;
 import fr.bgoodes.uhc.UHC;
 import fr.bgoodes.uhc.event.world.WorldRegenerateEvent;
+import fr.bgoodes.uhc.page.host.AbstractHostPage;
 import fr.bgoodes.uhc.service.WorldService;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -15,6 +16,7 @@ import java.awt.Color;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ForkJoinPool;
 import java.util.concurrent.Semaphore;
+import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.IntConsumer;
 
@@ -30,6 +32,11 @@ public class UHCWorldUtil {
                 .dispatch(new WorldRegenerateEvent(source));
     }
 
+    public static void suggestRegeneration() {
+        UHC.get().getWorldService().setOutdated(true);
+        AbstractHostPage.refreshFooters();
+    }
+
     public static @NotNull Message getStatus() {
         WorldService worldService = UHC.get().getWorldService();
 
@@ -41,6 +48,10 @@ public class UHCWorldUtil {
 
         if (!worldService.isReady()) {
             return UHCMessageUtil.tr("uhc.game.world.missing").color(UHCMessageUtil.ERROR_COLOR);
+        }
+
+        if (worldService.isOutdated()) {
+            return UHCMessageUtil.tr("uhc.game.world.outdated").color(Color.ORANGE);
         }
 
         return UHCMessageUtil.tr("uhc.game.world.ready").color(UHCMessageUtil.SUCCESS_COLOR);
@@ -64,6 +75,9 @@ public class UHCWorldUtil {
         Semaphore loading = new Semaphore(MAX_LOADING);
         AtomicInteger done = new AtomicInteger();
         AtomicInteger failed = new AtomicInteger();
+        long start = System.nanoTime();
+
+        UHC.LOGGER.atInfo().log("Pregenerating world %s: radius %d, %d sections", world.getName(), radius, total);
 
         for (int x = min; x <= max; x++) {
             for (int z = min; z <= max; z++) {
@@ -79,7 +93,14 @@ public class UHCWorldUtil {
                             failed.incrementAndGet();
                         }
 
-                        onProgress.accept(done.incrementAndGet() * 100 / total);
+                        int count = done.incrementAndGet();
+                        int percent = count * 100 / total;
+
+                        if (percent / 10 > (count - 1) * 100 / total / 10) {
+                            UHC.LOGGER.atInfo().log("Pregenerating world %s: %d%%", world.getName(), percent);
+                        }
+
+                        onProgress.accept(percent);
                         loading.release();
                     });
                 }
@@ -87,6 +108,7 @@ public class UHCWorldUtil {
         }
 
         loading.acquireUninterruptibly(MAX_LOADING);
-        UHC.LOGGER.atInfo().log("World %s pregenerated: %d sections, %d failed", world.getName(), total, failed.get());
+        UHC.LOGGER.atInfo().log("World %s pregenerated in %d s, %d sections failed",
+                world.getName(), TimeUnit.NANOSECONDS.toSeconds(System.nanoTime() - start), failed.get());
     }
 }

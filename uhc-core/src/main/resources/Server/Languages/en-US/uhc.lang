@@ -28,6 +28,7 @@ game.start.refused = The game cannot be started.
 
 game.world.ready = The worlds are ready.
 game.world.generating = Generating the worlds: {progress}%
+game.world.outdated = Regenerating the worlds is recommended.
 game.world.missing = The worlds must be regenerated.
 game.world.refused = The worlds cannot be regenerated.
 

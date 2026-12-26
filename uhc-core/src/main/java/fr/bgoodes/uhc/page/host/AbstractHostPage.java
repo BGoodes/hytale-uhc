@@ -15,9 +15,11 @@ import com.hypixel.hytale.server.core.ui.builder.UIEventBuilder;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.Universe;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
+import fr.bgoodes.uhc.UHC;
 import fr.bgoodes.uhc.event.game.GameStartEvent;
 import fr.bgoodes.uhc.event.world.WorldRegenerateEvent;
 import fr.bgoodes.uhc.service.PermissionService;
+import fr.bgoodes.uhc.service.flag.impl.UHCFlag;
 import fr.bgoodes.uhc.util.UHCGameUtil;
 import fr.bgoodes.uhc.util.UHCMessageUtil;
 import fr.bgoodes.uhc.util.UHCSoundUtil;
@@ -28,6 +30,8 @@ import org.jetbrains.annotations.Nullable;
 public abstract class AbstractHostPage<T> extends InteractiveCustomUIPage<T> {
 
     private static final String FOOTER = "Host/Footer.ui";
+
+    private boolean footerVisible;
 
     protected AbstractHostPage(@NotNull PlayerRef playerRef, @NotNull BuilderCodec<T> codec) {
         super(playerRef, CustomPageLifetime.CanDismiss, codec);
@@ -55,6 +59,12 @@ public abstract class AbstractHostPage<T> extends InteractiveCustomUIPage<T> {
 
     protected void buildFrame(@NotNull HostTab tab, @NotNull UICommandBuilder ui, @NotNull UIEventBuilder events) {
         HostTab.append(tab, playerRef, ui, events);
+
+        footerVisible = UHC.get().getFlagService().isEnabled(UHCFlag.CONFIG);
+
+        if (!footerVisible) {
+            return;
+        }
 
         ui.append("#Footer", FOOTER);
         ui.set("#FooterStatus.TextSpans", UHCWorldUtil.getStatus());
@@ -118,6 +128,10 @@ public abstract class AbstractHostPage<T> extends InteractiveCustomUIPage<T> {
     }
 
     private void showStatus(Message message) {
+        if (!footerVisible) {
+            return;
+        }
+
         UICommandBuilder ui = new UICommandBuilder();
         ui.set("#FooterStatus.TextSpans", message);
         sendUpdate(ui, false);
