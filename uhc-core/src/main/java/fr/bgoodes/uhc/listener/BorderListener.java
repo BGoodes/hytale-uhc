@@ -14,30 +14,29 @@ import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import fr.bgoodes.uhc.UHC;
 import fr.bgoodes.uhc.event.ClockEvent;
+import fr.bgoodes.uhc.event.TickEvent;
 import fr.bgoodes.uhc.event.game.BorderShrinkEvent;
 import fr.bgoodes.uhc.event.game.BorderShrunkEvent;
 import fr.bgoodes.uhc.event.option.OptionChangeEvent;
+import fr.bgoodes.uhc.service.ClockService;
 import fr.bgoodes.uhc.service.border.WorldBorderService;
 import fr.bgoodes.uhc.service.config.impl.game.BorderPhase;
 import fr.bgoodes.uhc.service.config.impl.game.GameConfig;
 import fr.bgoodes.uhc.util.UHCMessageUtil;
-
-import java.util.concurrent.TimeUnit;
 
 public class BorderListener {
 
     private static final String DAMAGE_SOURCE = "World Border";
     private static final String DAMAGE_CAUSE = "OutOfWorld"; // TODO: create a custom damage cause
 
-    private static final int UPDATE_INTERVAL = 200;
+    private static final int MOVE_INTERVAL = 2;
 
     public void register(EventRegistry eventRegistry) {
         eventRegistry.register(EventPriority.FIRST, OptionChangeEvent.class, this::checkOptionChange);
         eventRegistry.register(EventPriority.LAST, BorderShrinkEvent.class, this::applyBorderShrink);
         eventRegistry.register(EventPriority.LAST, BorderShrunkEvent.class, this::applyBorderShrunk);
+        eventRegistry.register(TickEvent.class, this::onTick);
         eventRegistry.register(ClockEvent.class, _ -> onClock());
-
-        UHC.get().getTaskRegistry().scheduleAtFixedRate(this::update, UPDATE_INTERVAL, UPDATE_INTERVAL, TimeUnit.MILLISECONDS);
     }
 
     private void checkOptionChange(OptionChangeEvent event) {
@@ -71,6 +70,23 @@ public class BorderListener {
         UHCMessageUtil.announce(event);
     }
 
+    private void onTick(TickEvent event) {
+        WorldBorderService border = UHC.get().getWorldBorderService();
+
+        if (event.getTick() % MOVE_INTERVAL != 0 || Double.isInfinite(border.getRadius())) {
+            return;
+        }
+
+        if (border.update((double) MOVE_INTERVAL / ClockService.TICKS_PER_SECOND)) {
+            HytaleServer.get().getEventBus()
+                    .dispatchFor(BorderShrunkEvent.class)
+                    .dispatch(new BorderShrunkEvent(border.getRadius()));
+        }
+
+        World world = UHC.get().getWorldService().getGameWorld();
+        world.execute(() -> border.getDisplay().display(world, border.getRadius(), border.isMoving()));
+    }
+
     private void onClock() {
         WorldBorderService border = UHC.get().getWorldBorderService();
 
@@ -80,27 +96,6 @@ public class BorderListener {
 
         World world = UHC.get().getWorldService().getGameWorld();
         world.execute(() -> damagePlayers(world, border));
-    }
-
-    private void update() {
-        try {
-            WorldBorderService border = UHC.get().getWorldBorderService();
-
-            if (Double.isInfinite(border.getRadius())) {
-                return;
-            }
-
-            if (border.update(UPDATE_INTERVAL / 1000.0)) {
-                HytaleServer.get().getEventBus()
-                        .dispatchFor(BorderShrunkEvent.class)
-                        .dispatch(new BorderShrunkEvent(border.getRadius()));
-            }
-
-            World world = UHC.get().getWorldService().getGameWorld();
-            world.execute(() -> border.getDisplay().display(world, border.getRadius(), border.isMoving()));
-        } catch (Exception e) {
-            UHC.LOGGER.atSevere().withCause(e).log("Failed to update the world border.");
-        }
     }
 
     private void damagePlayers(World world, WorldBorderService border) {
