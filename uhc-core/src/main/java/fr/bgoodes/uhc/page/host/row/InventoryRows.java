@@ -20,7 +20,7 @@ import fr.bgoodes.uhc.UHC;
 import fr.bgoodes.uhc.service.flag.impl.UHCFlag;
 import fr.bgoodes.uhc.service.config.impl.game.KitOption;
 import fr.bgoodes.uhc.service.config.impl.game.KitSlot;
-import fr.bgoodes.uhc.util.UHCKitUtil;
+import fr.bgoodes.uhc.util.UHCInventoryUtil;
 import fr.bgoodes.uhc.util.UHCMessageUtil;
 import fr.bgoodes.uhc.util.UHCOptionUtil;
 import fr.bgoodes.uhc.util.UHCPlayerUtil;
@@ -61,7 +61,7 @@ public final class InventoryRows {
 
         InventoryUtils.clear(ref, store);
         Player.setGameMode(ref, GameMode.Creative, store);
-        UHCKitUtil.put(ref, store, option.get());
+        UHCInventoryUtil.give(playerRef, option.get());
 
         player.getPageManager().setPageWithWindows(ref, store, Page.Inventory, true, window);
         return true;
@@ -74,7 +74,7 @@ public final class InventoryRows {
             return;
         }
 
-        KitSlot[] kit = UHCKitUtil.read(ref, ref.getStore());
+        KitSlot[] kit = UHCInventoryUtil.read(ref, ref.getStore());
         UHCPlayerUtil.reset(playerRef);
 
         if (!UHCOptionUtil.change(playerRef, option, kit)) {

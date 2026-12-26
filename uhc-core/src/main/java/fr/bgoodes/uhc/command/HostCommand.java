@@ -2,7 +2,6 @@ package fr.bgoodes.uhc.command;
 
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
-import com.hypixel.hytale.server.core.HytaleServer;
 import com.hypixel.hytale.server.core.Message;
 import com.hypixel.hytale.server.core.command.system.CommandContext;
 import com.hypixel.hytale.server.core.command.system.arguments.system.RequiredArg;
@@ -17,14 +16,14 @@ import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.hypixel.hytale.server.core.entity.entities.Player;
 import fr.bgoodes.uhc.UHC;
-import fr.bgoodes.uhc.event.participant.ParticipantReviveEvent;
 import fr.bgoodes.uhc.page.host.HostPage;
 import fr.bgoodes.uhc.service.PermissionService;
 import fr.bgoodes.uhc.service.PlayerService;
 import fr.bgoodes.uhc.service.flag.impl.UHCFlag;
 import fr.bgoodes.uhc.service.state.impl.StartingState;
-import fr.bgoodes.uhc.util.UHCKitUtil;
+import fr.bgoodes.uhc.util.UHCInventoryUtil;
 import fr.bgoodes.uhc.util.UHCMessageUtil;
+import fr.bgoodes.uhc.util.UHCPlayerUtil;
 import fr.bgoodes.uhc.util.UHCSoundUtil;
 import fr.bgoodes.uhc.util.UHCTeamUtil;
 import org.jetbrains.annotations.NotNull;
@@ -175,11 +174,7 @@ public class HostCommand extends AbstractCommandCollection {
         protected void executeSync(@NotNull CommandContext context) {
             PlayerRef target = playerArg.get(context);
 
-            ParticipantReviveEvent event = HytaleServer.get().getEventBus()
-                    .dispatchFor(ParticipantReviveEvent.class)
-                    .dispatch(new ParticipantReviveEvent(target, null));
-
-            if (event.isCancelled()) {
+            if (!UHCPlayerUtil.revive(target)) {
                 UHCMessageUtil.reply(context, UHCMessageUtil.tr("uhc.command.host.revive.failure")
                         .param("player", target.getUsername())
                         .color(UHCMessageUtil.ERROR_COLOR));
@@ -208,7 +203,7 @@ public class HostCommand extends AbstractCommandCollection {
                     .filter(Objects::nonNull)
                     .toList();
 
-            players.forEach(player -> UHCKitUtil.give(player, UHC.get().getGameConfig().startInventory.get()));
+            players.forEach(player -> UHCInventoryUtil.give(player, UHC.get().getGameConfig().startInventory.get()));
 
             UHCMessageUtil.reply(context, UHCMessageUtil.tr("uhc.command.host.kit.all")
                     .param("count", players.size())
@@ -237,7 +232,7 @@ public class HostCommand extends AbstractCommandCollection {
                 return;
             }
 
-            UHCKitUtil.give(target, UHC.get().getGameConfig().startInventory.get());
+            UHCInventoryUtil.give(target, UHC.get().getGameConfig().startInventory.get());
 
             UHCMessageUtil.reply(context, UHCMessageUtil.tr("uhc.command.host.kit.player")
                     .param("player", target.getUsername())

@@ -15,7 +15,7 @@ import com.hypixel.hytale.server.core.universe.world.events.AllWorldsLoadedEvent
 import com.hypixel.hytale.server.core.universe.world.events.RemoveWorldEvent;
 import fr.bgoodes.uhc.UHC;
 import fr.bgoodes.uhc.service.WorldService;
-import fr.bgoodes.uhc.util.UHCTeleportUtil;
+import fr.bgoodes.uhc.util.UHCLocationUtil;
 
 public class WorldListener {
 
@@ -75,7 +75,7 @@ public class WorldListener {
         config.setDeathConfigOverride(deathConfig);
 
         if (radius > 0) {
-            config.getChunkConfig().setPregenerateRegion(new Box(-radius, 0, -radius, radius, UHCTeleportUtil.WORLD_MAX_Y, radius));
+            config.getChunkConfig().setPregenerateRegion(new Box(-radius, 0, -radius, radius, UHCLocationUtil.WORLD_MAX_Y, radius));
         }
 
         return config;

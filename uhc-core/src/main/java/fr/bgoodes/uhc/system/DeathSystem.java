@@ -16,6 +16,7 @@ import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import fr.bgoodes.uhc.UHC;
 import fr.bgoodes.uhc.event.participant.ParticipantDeathEvent;
+import fr.bgoodes.uhc.util.UHCInventoryUtil;
 import fr.bgoodes.uhc.util.UHCPlayerUtil;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -60,7 +61,7 @@ public class DeathSystem extends DeathSystems.OnDeathSystem {
                         transform.getPosition(),
                         death.getDeathCause(),
                         findKiller(death, store, playerRef),
-                        UHCPlayerUtil.getInventory(ref, commandBuffer)
+                        UHCInventoryUtil.getInventory(ref, commandBuffer)
                 ));
 
         if (event.isCancelled()) {
