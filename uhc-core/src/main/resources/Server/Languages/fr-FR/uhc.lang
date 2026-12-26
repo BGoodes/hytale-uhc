@@ -43,6 +43,7 @@ game.pvp.denied = Le PVP n'est pas encore activé.
 
 game.border.title = La bordure rétrécit !
 game.border.subtitle = Jusqu'à {radius} blocs
+game.border.death = Vous êtes mort hors de la bordure.
 
 game.death.player = {player} est mort.
 game.death.killed = {player} a été tué par {killer}.

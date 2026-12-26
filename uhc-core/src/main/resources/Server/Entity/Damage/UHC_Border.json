@@ -1,0 +1,8 @@
+{
+  "Parent": "Environment",
+  "Inherits": "Environment",
+  "DurabilityLoss": false,
+  "StaminaLoss": false,
+  "BypassResistances": true,
+  "DeathMessageKey": "uhc.game.border.death"
+}

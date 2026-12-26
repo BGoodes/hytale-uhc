@@ -7,6 +7,8 @@ import org.joml.Vector3dc;
 
 public class WorldBorderService {
 
+    public static final String DAMAGE_CAUSE = "UHC_Border";
+
     private double radius = Double.POSITIVE_INFINITY;
     private double targetRadius = Double.POSITIVE_INFINITY;
     private double speed;

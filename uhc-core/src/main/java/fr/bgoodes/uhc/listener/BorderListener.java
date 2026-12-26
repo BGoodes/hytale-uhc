@@ -26,9 +26,6 @@ import fr.bgoodes.uhc.util.UHCMessageUtil;
 
 public class BorderListener {
 
-    private static final String DAMAGE_SOURCE = "World Border";
-    private static final String DAMAGE_CAUSE = "OutOfWorld"; // TODO: create a custom damage cause
-
     private static final int MOVE_INTERVAL = 2;
 
     public void register(EventRegistry eventRegistry) {
@@ -116,8 +113,8 @@ public class BorderListener {
             }
 
             Damage damage = new Damage(
-                    new Damage.EnvironmentSource(DAMAGE_SOURCE),
-                    DamageCause.getAssetMap().getIndex(DAMAGE_CAUSE),
+                    Damage.NULL_SOURCE,
+                    DamageCause.getAssetMap().getIndex(WorldBorderService.DAMAGE_CAUSE),
                     UHC.get().getGameConfig().borderDamage.get()
             );
 
