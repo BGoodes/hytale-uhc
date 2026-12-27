@@ -169,6 +169,8 @@ public class ParticipantListener {
         if (message != null) {
             UHCMessageUtil.broadcast(message, false);
         }
+
+        UHC.LOGGER.atInfo().log("%s was revived", playerRef.getUsername());
     }
 
     private void onClock() {

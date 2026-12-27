@@ -47,8 +47,6 @@ game.border.death = Vous êtes mort hors de la bordure.
 
 game.chat.disabled = Le chat est désactivé par l'host.
 
-game.revive = {player} a été ressuscité.
-
 # === broadcast ===
 
 broadcast.info = Info

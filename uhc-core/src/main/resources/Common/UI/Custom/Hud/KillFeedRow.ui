@@ -1,15 +1,17 @@
 $P = "Panel.ui";
 
 @KillColor = #ff5555;
-@Icon = PatchStyle(TexturePath: "Icons/crossed-swords.png", Color: @KillColor);
+@ReviveColor = #55ff55;
+
+@DeathIcon = PatchStyle(TexturePath: "Icons/crossed-swords.png", Color: @KillColor);
+@ReviveIcon = PatchStyle(TexturePath: "Icons/Items-Shields.png", Color: @ReviveColor);
 
 Group {
     Anchor: (Height: $P.@IconSize);
     LayoutMode: Left;
 
-    Group {
+    Group #Icon {
         Anchor: (Width: $P.@EventIconSize, Height: $P.@EventIconSize);
-        Background: @Icon;
     }
 
     Group #Killer {
@@ -28,7 +30,7 @@ Group {
         }
     }
 
-    Label #Victim {
+    Label #PlayerName {
         Anchor: (Left: $P.@IconTextSpacing);
         Style: $P.@TextStyle;
         Text: "";

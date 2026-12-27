@@ -14,12 +14,14 @@ import fr.bgoodes.uhc.UHC;
 import fr.bgoodes.uhc.event.ClockEvent;
 import fr.bgoodes.uhc.event.game.GameStateChangedEvent;
 import fr.bgoodes.uhc.event.participant.ParticipantDeathEvent;
+import fr.bgoodes.uhc.event.participant.ParticipantReviveEvent;
 import fr.bgoodes.uhc.service.hud.HudService;
 import fr.bgoodes.uhc.service.hud.impl.KillFeedHud;
 import fr.bgoodes.uhc.service.hud.impl.TitleHud;
 import fr.bgoodes.uhc.service.hud.model.UHCHud;
 import fr.bgoodes.uhc.service.state.model.IGameState;
 import fr.bgoodes.uhc.service.team.Team;
+import fr.bgoodes.uhc.util.UHCKillFeedUtil;
 
 import java.util.UUID;
 
@@ -30,6 +32,7 @@ public class HudListener {
         eventRegistry.register(PlayerDisconnectEvent.class, this::onPlayerDisconnect);
         eventRegistry.register(GameStateChangedEvent.class, this::onGameStateChanged);
         eventRegistry.register(EventPriority.LAST, ParticipantDeathEvent.class, this::showDeath);
+        eventRegistry.register(EventPriority.LAST, ParticipantReviveEvent.class, this::showRevive);
         eventRegistry.register(EventPriority.LAST, ClockEvent.class, _ -> UHC.get().getHudService().refreshAll());
     }
 
@@ -67,13 +70,17 @@ public class HudListener {
 
         PlayerRef killer = event.getKiller();
         Message killerName = killer != null ? formatName(killer.getUuid(), killer.getUsername()) : null;
-        Message victimName = formatName(event.getUuid(), event.getUsername());
 
-        for (PlayerRef playerRef : Universe.get().getPlayers()) {
-            if (UHC.get().getHudService().get(playerRef.getUuid(), KillFeedHud.HUD_ID) instanceof KillFeedHud hud) {
-                hud.add(killerName, victimName);
-            }
+        UHCKillFeedUtil.broadcast(killerName, formatName(event.getUuid(), event.getUsername()));
+    }
+
+    private void showRevive(ParticipantReviveEvent event) {
+        if (event.isCancelled() || !event.isKillFeed()) {
+            return;
         }
+
+        PlayerRef playerRef = event.getPlayerRef();
+        UHCKillFeedUtil.broadcast(KillFeedHud.REVIVE_ICON, null, formatName(playerRef.getUuid(), playerRef.getUsername()));
     }
 
     private Message formatName(UUID uuid, String username) {
