@@ -45,10 +45,6 @@ game.border.title = The border is shrinking!
 game.border.subtitle = Down to {radius} blocks
 game.border.death = You died outside the border.
 
-game.death.player = {player} died.
-game.death.killed = {player} was killed by {killer}.
-game.death.disconnected = {player} died (disconnected).
-
 game.chat.disabled = Chat is disabled by the host.
 
 game.revive = {player} has been revived.

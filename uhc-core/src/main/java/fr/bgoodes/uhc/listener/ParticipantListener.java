@@ -36,7 +36,6 @@ import fr.bgoodes.uhc.util.UHCTeamUtil;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Vector3d;
 
-import java.awt.Color;
 import java.time.Instant;
 import java.util.List;
 import java.util.Objects;
@@ -109,8 +108,13 @@ public class ParticipantListener {
 
         if (message != null) {
             UHCMessageUtil.broadcast(message, false);
+        }
+
+        if (message != null || event.isKillFeed()) {
             UHCSoundUtil.broadcast("SFX_Taiko");
         }
+
+        UHC.LOGGER.atInfo().log("%s died (killer: %s)", event.getUsername(), killer != null ? killer.getUsername() : "none");
 
         if (UHC.get().getPlayerService().removeParticipant(uuid)) {
             HytaleServer.get().getEventBus()
@@ -225,21 +229,11 @@ public class ParticipantListener {
                 String username = Objects.requireNonNullElse(UHC.get().getPlayerService().getUsername(uuid), uuid.toString());
                 Vector3d position = transform != null ? transform.getPosition() : new Vector3d();
 
-                ParticipantDeathEvent event = new ParticipantDeathEvent(
-                        uuid, username, null, world, position, null, null, UHCInventoryUtil.getStoredInventory(holder)
-                );
-
-                event.setMessage(Message.join(
-                        UHCMessageUtil.tag("×", UHCMessageUtil.ERROR_COLOR),
-                        UHCMessageUtil.tr("uhc.game.death.disconnected")
-                                .param("player", username)
-                                .color(Color.GRAY)
-                                .bold(true)
-                ));
-
-                HytaleServer.get().getEventBus()
+                ParticipantDeathEvent event = HytaleServer.get().getEventBus()
                         .dispatchFor(ParticipantDeathEvent.class)
-                        .dispatch(event);
+                        .dispatch(new ParticipantDeathEvent(
+                                uuid, username, null, world, position, null, null, UHCInventoryUtil.getStoredInventory(holder)
+                        ));
 
                 if (event.isCancelled()) {
                     UHC.get().getPlayerService().setDisconnected(uuid);

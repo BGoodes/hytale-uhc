@@ -7,12 +7,10 @@ import com.hypixel.hytale.server.core.inventory.ItemStack;
 import com.hypixel.hytale.server.core.modules.entity.damage.DamageCause;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.World;
-import fr.bgoodes.uhc.util.UHCMessageUtil;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Vector3d;
 
-import java.awt.Color;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
@@ -28,6 +26,7 @@ public class ParticipantDeathEvent implements IEvent<Void>, ICancellable {
     private @Nullable PlayerRef killer;
     private final List<ItemStack> items;
 
+    private boolean killFeed;
     private @Nullable Message message;
     private boolean cancelled;
 
@@ -50,7 +49,8 @@ public class ParticipantDeathEvent implements IEvent<Void>, ICancellable {
         this.killer = killer;
         this.items = new ArrayList<>(items);
 
-        this.message = defaultMessage(username, killer);
+        this.killFeed = true;
+        this.message = null;
         this.cancelled = false;
     }
 
@@ -90,6 +90,14 @@ public class ParticipantDeathEvent implements IEvent<Void>, ICancellable {
         return items;
     }
 
+    public boolean isKillFeed() {
+        return killFeed;
+    }
+
+    public void setKillFeed(boolean killFeed) {
+        this.killFeed = killFeed;
+    }
+
     public @Nullable Message getMessage() {
         return message;
     }
@@ -106,22 +114,5 @@ public class ParticipantDeathEvent implements IEvent<Void>, ICancellable {
     @Override
     public void setCancelled(boolean cancelled) {
         this.cancelled = cancelled;
-    }
-
-    private static Message defaultMessage(String username, @Nullable PlayerRef killer) {
-        Message tag = UHCMessageUtil.tag("×", UHCMessageUtil.ERROR_COLOR);
-
-        if (killer == null) {
-            return Message.join(tag, UHCMessageUtil.tr("uhc.game.death.player")
-                    .param("player", username)
-                    .color(Color.GRAY)
-                    .bold(true));
-        }
-
-        return Message.join(tag, UHCMessageUtil.tr("uhc.game.death.killed")
-                .param("player", username)
-                .param("killer", killer.getUsername())
-                .color(Color.GRAY)
-                .bold(true));
     }
 }

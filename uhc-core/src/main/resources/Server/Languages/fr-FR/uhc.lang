@@ -45,10 +45,6 @@ game.border.title = La bordure rétrécit !
 game.border.subtitle = Jusqu'à {radius} blocs
 game.border.death = Vous êtes mort hors de la bordure.
 
-game.death.player = {player} est mort.
-game.death.killed = {player} a été tué par {killer}.
-game.death.disconnected = {player} est mort (déconnexion).
-
 game.chat.disabled = Le chat est désactivé par l'host.
 
 game.revive = {player} a été ressuscité.

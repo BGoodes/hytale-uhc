@@ -32,6 +32,7 @@ import fr.bgoodes.uhc.service.team.TeamService;
 import fr.bgoodes.uhc.system.BlockSystems;
 import fr.bgoodes.uhc.system.DamageSystem;
 import fr.bgoodes.uhc.system.DeathSystem;
+import fr.bgoodes.uhc.system.KillFeedSystem;
 import fr.bgoodes.uhc.system.ModifierDamageSystem;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -109,6 +110,7 @@ public class UHC extends JavaPlugin {
         getEntityStoreRegistry().registerSystem(new DamageSystem());
         getEntityStoreRegistry().registerSystem(new ModifierDamageSystem());
         getEntityStoreRegistry().registerSystem(new DeathSystem());
+        getEntityStoreRegistry().registerSystem(new KillFeedSystem());
 
         // listeners
         getEventRegistry().register(EventPriority.FIRST, ClockEvent.class, _ -> getStateService().onClock());

@@ -1,0 +1,8 @@
+@Top = 60;
+@Left = 48;
+@Width = 400;
+
+Group #KillFeed {
+    Anchor: (Top: @Top, Left: @Left, Width: @Width);
+    LayoutMode: Top;
+}

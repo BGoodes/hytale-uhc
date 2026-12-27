@@ -1,0 +1,36 @@
+$P = "Panel.ui";
+
+@KillColor = #ff5555;
+@Icon = PatchStyle(TexturePath: "Icons/crossed-swords.png", Color: @KillColor);
+
+Group {
+    Anchor: (Height: $P.@IconSize);
+    LayoutMode: Left;
+
+    Group {
+        Anchor: (Width: $P.@EventIconSize, Height: $P.@EventIconSize);
+        Background: @Icon;
+    }
+
+    Group #Killer {
+        LayoutMode: Left;
+
+        Label #KillerName {
+            Anchor: (Left: $P.@IconTextSpacing);
+            Style: $P.@TextStyle;
+            Text: "";
+        }
+
+        Label {
+            Anchor: (Left: $P.@IconTextSpacing);
+            Style: (...$P.@TextStyle, TextColor: @KillColor);
+            Text: ">";
+        }
+    }
+
+    Label #Victim {
+        Anchor: (Left: $P.@IconTextSpacing);
+        Style: $P.@TextStyle;
+        Text: "";
+    }
+}
