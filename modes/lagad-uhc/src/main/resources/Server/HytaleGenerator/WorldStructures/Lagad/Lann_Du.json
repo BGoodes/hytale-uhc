@@ -2,13 +2,8 @@
   "Type": "NoiseRange",
   "Biomes": [
     {
-      "Biome": "Drifting_Plains_Trork",
-      "Min": -1,
-      "Max": -0.875
-    },
-    {
       "Biome": "Drifting_Plains_Oak",
-      "Min": -0.875,
+      "Min": -1,
       "Max": -0.75
     },
     {
@@ -31,8 +26,33 @@
   "DefaultTransitionDistance": 32,
   "MaxBiomeEdgeDistance": 32,
   "Density": {
-    "Type": "Imported",
-    "Name": "Biome-Map-Tiles-Rivers"
+    "Type": "Selector",
+    "Inputs": [
+      {
+        "Type": "Constant",
+        "Value": -0.5625
+      },
+      {
+        "Type": "Imported",
+        "Name": "Biome-Map-Tiles-Rivers"
+      },
+      {
+        "Type": "YOverride",
+        "Value": 0,
+        "Inputs": [
+          {
+            "Type": "Distance",
+            "Curve": {
+              "Type": "Manual",
+              "Points": [
+                { "In": 170, "Out": 1 },
+                { "In": 171, "Out": 0 }
+              ]
+            }
+          }
+        ]
+      }
+    ]
   },
   "SpawnPositions": {
     "Type": "Offset",

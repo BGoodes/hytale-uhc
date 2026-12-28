@@ -232,7 +232,7 @@
 																																													"$NodeId":	"Constant.Density-ed021f28-1b88-4fd4-9e32-ce13a9e1afce",
 																																													"Type":	"Constant",
 																																													"Skip":	false,
-																																													"Value":	0.85
+																																													"Value":	1
 																																												},
 																																												"Positions":	{
 																																													"$NodeId":	"Scaler.Positions-3290c146-c74c-4ceb-bed1-3219e119fee3",
@@ -246,9 +246,20 @@
 																																														"Z":	48
 																																													},
 																																													"Positions":	{
-																																														"$NodeId":	"TriangularGrid2d.Positions-b56fe2af-aac1-4e21-9712-882c7759e3c7",
-																																														"Type":	"TriangularGrid2d",
-																																														"Skip":	false
+																																														"$NodeId":	"Offset.Positions-98be7dde-bff8-45b0-9d01-7b0d8eb83894",
+																																														"Type":	"Offset",
+																																														"Skip":	false,
+																																														"Offset":	{
+																																															"$NodeId":	"Decimal.Vector3d-06f57e14-5836-480e-9318-beedf5153ab5",
+																																															"X":	0,
+																																															"Y":	0,
+																																															"Z":	0.5
+																																														},
+																																														"Positions":	{
+																																															"$NodeId":	"TriangularGrid2d.Positions-b56fe2af-aac1-4e21-9712-882c7759e3c7",
+																																															"Type":	"TriangularGrid2d",
+																																															"Skip":	false
+																																														}
 																																													}
 																																												}
 																																											}
@@ -273,64 +284,16 @@
 																																													"Skip":	false,
 																																													"MaxDistance":	2,
 																																													"Positions":	{
-																																														"$NodeId":	"FieldFunction.Positions-be5b5658-6cce-433f-8745-84f86df33704",
-																																														"Type":	"FieldFunction",
+																																														"$NodeId":	"List.Positions-b0779a44-fb2a-4b60-b045-daee560a5780",
+																																														"Type":	"List",
 																																														"ExportAs":	"Drifting_Plains_Hills_Village-POS_Origin",
 																																														"Skip":	false,
-																																														"FieldFunction":	{
-																																															"$NodeId":	"PositionsCellNoise.Density-9feb97f3-8ce5-431d-80c0-cb9249f3c285",
-																																															"Type":	"PositionsCellNoise",
-																																															"Skip":	false,
-																																															"MaxDistance":	23,
-																																															"Positions":	{
-																																																"$NodeId":	"Occurrence.Positions-da3b0e3c-1e30-4c50-a5ae-7c802b934c70",
-																																																"Type":	"Occurrence",
-																																																"Skip":	false,
-																																																"FieldFunction":	{
-																																																	"$NodeId":	"Constant.Density-0d8c1b08-c9fe-4330-aec0-ae00af354dc7",
-																																																	"Type":	"Constant",
-																																																	"Skip":	false,
-																																																	"Value":	1
-																																																},
-																																																"Positions":	{
-																																																	"$NodeId":	"Framework.Positions-a81ea216-2e85-4f2c-99ba-2c129ebe216f",
-																																																	"Type":	"Framework",
-																																																	"Name":	"World-Biome-Cells",
-																																																	"Skip":	false
-																																																}
-																																															},
-																																															"ReturnType":	{
-																																																"$NodeId":	"Density.ReturnType.PositionsCellNoise.Density-c8af8654-e38b-433f-9797-64aa279c9097",
-																																																"Type":	"Density",
-																																																"Delimiters":	[{
-																																																		"$NodeId":	"Delimiter.Density.ReturnType.PositionsCellNoise.Density-593b0aa8-5a1d-462b-9363-5ebfa53287a5",
-																																																		"From":	-1,
-																																																		"To":	1,
-																																																		"Density":	{
-																																																			"$NodeId":	"Constant.Density-8b8332f2-9aaf-4eda-af8b-eb3d619eb962",
-																																																			"Type":	"Constant",
-																																																			"Skip":	false,
-																																																			"Value":	0.5
-																																																		}
-																																																	}],
-																																																"DefaultValue":	-1
-																																															},
-																																															"DistanceFunction":	{
-																																																"$NodeId":	"DistanceFunction.PositionsCellNoise.Density-c60c0dba-2f5a-4521-b7b6-637dbb61dd88",
-																																																"Type":	"Euclidean"
-																																															}
-																																														},
-																																														"Delimiters":	[{
-																																																"$NodeId":	"Delimiter.Positions-136195e0-31c1-483e-b35b-8c651f3af43f",
-																																																"Min":	0,
-																																																"Max":	1
-																																															}],
-																																														"Positions":	{
-																																															"$NodeId":	"Imported.Positions-7563f624-284d-4d52-99dc-4a9088e4d8c9",
-																																															"Type":	"Imported",
-																																															"Name":	"Drifting_Plains_Hills_Village-POS_Road_Nodes_All",
-																																															"Skip":	false
-																																														}
+																																														"Positions":	[{
+																																																"$NodeId":	"Position.List.Positions-ab1f49cf-fb7e-4ae8-bb39-9f50b2ba67b0",
+																																																"X":	0,
+																																																"Y":	0,
+																																																"Z":	0
+																																															}]
 																																													},
 																																													"ReturnType":	{
 																																														"$NodeId":	"Density.ReturnType.PositionsCellNoise.Density-1ce47121-34a7-4888-b899-b22c4cd0bf6c",
@@ -6009,6 +5972,30 @@
 	},
 	"$NodeEditorMetadata":	{
 		"$Nodes":	{
+			"Decimal.Vector3d-06f57e14-5836-480e-9318-beedf5153ab5":	{
+				"$Position":	{
+					"$x":	16821,
+					"$y":	-23110
+				}
+			},
+			"Offset.Positions-98be7dde-bff8-45b0-9d01-7b0d8eb83894":	{
+				"$Position":	{
+					"$x":	16471,
+					"$y":	-23110
+				}
+			},
+			"Position.List.Positions-ab1f49cf-fb7e-4ae8-bb39-9f50b2ba67b0":	{
+				"$Position":	{
+					"$x":	17300,
+					"$y":	-22463
+				}
+			},
+			"List.Positions-b0779a44-fb2a-4b60-b045-daee560a5780":	{
+				"$Position":	{
+					"$x":	16900,
+					"$y":	-22463
+				}
+			},
 			"Biome-fb9c6a20-0178-4045-86db-b9c078e694bc":	{
 				"$Position":	{
 					"$x":	-5307,
@@ -6320,72 +6307,6 @@
 				"$Position":	{
 					"$x":	16216,
 					"$y":	-22346
-				}
-			},
-			"FieldFunction.Positions-be5b5658-6cce-433f-8745-84f86df33704":	{
-				"$Position":	{
-					"$x":	16900,
-					"$y":	-22463
-				}
-			},
-			"PositionsCellNoise.Density-9feb97f3-8ce5-431d-80c0-cb9249f3c285":	{
-				"$Position":	{
-					"$x":	18055,
-					"$y":	-22468
-				}
-			},
-			"Occurrence.Positions-da3b0e3c-1e30-4c50-a5ae-7c802b934c70":	{
-				"$Position":	{
-					"$x":	18753,
-					"$y":	-22614
-				}
-			},
-			"Constant.Density-0d8c1b08-c9fe-4330-aec0-ae00af354dc7":	{
-				"$Position":	{
-					"$x":	19527,
-					"$y":	-22541
-				}
-			},
-			"Framework.Positions-a81ea216-2e85-4f2c-99ba-2c129ebe216f":	{
-				"$Position":	{
-					"$x":	19525,
-					"$y":	-22687
-				}
-			},
-			"Density.ReturnType.PositionsCellNoise.Density-c8af8654-e38b-433f-9797-64aa279c9097":	{
-				"$Position":	{
-					"$x":	18744,
-					"$y":	-22269
-				}
-			},
-			"Delimiter.Density.ReturnType.PositionsCellNoise.Density-593b0aa8-5a1d-462b-9363-5ebfa53287a5":	{
-				"$Position":	{
-					"$x":	19252,
-					"$y":	-22270
-				}
-			},
-			"Constant.Density-8b8332f2-9aaf-4eda-af8b-eb3d619eb962":	{
-				"$Position":	{
-					"$x":	19677,
-					"$y":	-22299
-				}
-			},
-			"DistanceFunction.PositionsCellNoise.Density-c60c0dba-2f5a-4521-b7b6-637dbb61dd88":	{
-				"$Position":	{
-					"$x":	18748,
-					"$y":	-22420
-				}
-			},
-			"Delimiter.Positions-136195e0-31c1-483e-b35b-8c651f3af43f":	{
-				"$Position":	{
-					"$x":	17524,
-					"$y":	-22465
-				}
-			},
-			"Imported.Positions-7563f624-284d-4d52-99dc-4a9088e4d8c9":	{
-				"$Position":	{
-					"$x":	17524,
-					"$y":	-22608
 				}
 			},
 			"Density.ReturnType.PositionsCellNoise.Density-1ce47121-34a7-4888-b899-b22c4cd0bf6c":	{

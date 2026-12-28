@@ -1,0 +1,127 @@
+{
+	"$NodeId":	"Constant.Assignments-27de3e4e-9820-4fb4-be81-8b126ef91c02",
+	"Type":	"Constant",
+	"ExportAs":	"Drifting_Plains_Hills_Village_Center",
+	"Skip":	false,
+	"Prop":	{
+		"$NodeId":	"Union.Prop-d83c968d-140d-4b07-89f4-6d56c7e7d7cf",
+		"Type":	"Union",
+		"Skip":	false,
+		"Props":	[{
+			"$NodeId":	"RandomRotator.Prop-a8b3fe8e-cda2-49f1-884d-57a1c7abaabf",
+			"Type":	"RandomRotator",
+			"Skip":	false,
+			"HorizontalRotations":	true,
+			"Prop":	{
+				"$NodeId":	"Prefab.Prop-61ae8f5f-2721-4f3f-b5fe-85ce0c8a2c2d",
+				"Type":	"Prefab",
+				"ExportAs":	"",
+				"Skip":	false,
+				"WeightedPrefabPaths":	[{
+					"$NodeId":	"WeightedPath.Prefab.Prop-1c784633-f948-46cb-961e-20f58d40b092",
+					"Path":	"Orbis/NPC/Enkindled/Deco_Flowerbeds/",
+					"Weight":	1
+				}]
+			}
+		}, {
+			"$NodeId":	"Offset.Prop-83b53607-72dc-423e-afcf-6363c7ec239a",
+			"Type":	"Offset",
+			"Skip":	false,
+			"Offset":	{
+				"$NodeId":	"Decimal.Vector3d-936bc8fa-748d-48fc-a287-4cdc3fceeab4",
+				"X":	0,
+				"Y":	3,
+				"Z":	0
+			},
+			"Prop":	{
+				"$NodeId":	"RandomRotator.Prop-2065617f-2ad3-4beb-b93f-624496f601af",
+				"Type":	"RandomRotator",
+				"Skip":	false,
+				"HorizontalRotations":	true,
+				"Prop":	{
+					"$NodeId":	"Prefab.Prop-a42d2360-f815-41ef-915f-dd2375b25e70",
+					"Type":	"Prefab",
+					"ExportAs":	"",
+					"Skip":	false,
+					"WeightedPrefabPaths":	[{
+						"$NodeId":	"WeightedPath.Prefab.Prop-0760b61f-a86d-4b4f-adca-e514c5f20306",
+						"Path":	"Orbis/Trees/Oak/Stage_5",
+						"Weight":	1
+					}]
+				},
+				"Rotations":	[]
+			}
+		}]
+	},
+	"$NodeEditorMetadata":	{
+		"$Nodes":	{
+			"Constant.Assignments-27de3e4e-9820-4fb4-be81-8b126ef91c02":	{
+				"$Position":	{
+					"$x":	8123,
+					"$y":	211
+				},
+				"$Title":	"[ROOT] Constant PropDistribution"
+			},
+			"Prefab.Prop-61ae8f5f-2721-4f3f-b5fe-85ce0c8a2c2d":	{
+				"$Position":	{
+					"$x":	10029,
+					"$y":	211
+				}
+			},
+			"WeightedPath.Prefab.Prop-1c784633-f948-46cb-961e-20f58d40b092":	{
+				"$Position":	{
+					"$x":	10798,
+					"$y":	212
+				}
+			},
+			"Union.Prop-d83c968d-140d-4b07-89f4-6d56c7e7d7cf":	{
+				"$Position":	{
+					"$x":	8709,
+					"$y":	211
+				}
+			},
+			"RandomRotator.Prop-a8b3fe8e-cda2-49f1-884d-57a1c7abaabf":	{
+				"$Position":	{
+					"$x":	9306,
+					"$y":	212
+				}
+			},
+			"RandomRotator.Prop-2065617f-2ad3-4beb-b93f-624496f601af":	{
+				"$Position":	{
+					"$x":	9310,
+					"$y":	549
+				}
+			},
+			"Prefab.Prop-a42d2360-f815-41ef-915f-dd2375b25e70":	{
+				"$Position":	{
+					"$x":	10033,
+					"$y":	548
+				}
+			},
+			"WeightedPath.Prefab.Prop-0760b61f-a86d-4b4f-adca-e514c5f20306":	{
+				"$Position":	{
+					"$x":	10802,
+					"$y":	549
+				}
+			},
+			"Offset.Prop-83b53607-72dc-423e-afcf-6363c7ec239a":	{
+				"$Position":	{
+					"$x":	8709,
+					"$y":	548
+				}
+			},
+			"Decimal.Vector3d-936bc8fa-748d-48fc-a287-4cdc3fceeab4":	{
+				"$Position":	{
+					"$x":	8926,
+					"$y":	683
+				}
+			}
+		},
+		"$FloatingNodes":	[],
+		"$Links":	{
+		},
+		"$Groups":	[],
+		"$Comments":	[],
+		"$WorkspaceID":	"HytaleGenerator - Assignments"
+	}
+}
