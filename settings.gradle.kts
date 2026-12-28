@@ -30,3 +30,6 @@ project(":superheroes").projectDir = file("scenarios/superheroes")
 // modes
 include("lck-uhc")
 project(":lck-uhc").projectDir = file("modes/lck-uhc")
+
+include("lagad-uhc")
+project(":lagad-uhc").projectDir = file("modes/lagad-uhc")

@@ -1,0 +1,53 @@
+{
+  "Parent": "Zone1_Foggy_Light",
+  "FogDistance": [-128, 1024],
+  "FogOptions": {
+    "FogHeightCameraFixed": 0.3
+  },
+  "Clouds": [
+    {
+      "Texture": "Sky/Clouds/Light_Base.png",
+      "Colors": [
+        { "Hour": 3, "Color": "#00000000" },
+        { "Hour": 5, "Color": "#3d444cff" },
+        { "Hour": 7, "Color": "#c4c8ccff" },
+        { "Hour": 17, "Color": "#c4c8ccff" },
+        { "Hour": 19, "Color": "#3d444cff" },
+        { "Hour": 21, "Color": "#00000000" }
+      ],
+      "Speeds": [
+        { "Hour": 0, "Value": 1 }
+      ]
+    }
+  ],
+  "SkyTopColors": [
+    { "Hour": 3, "Color": "#00000000" },
+    { "Hour": 5, "Color": "#363d45ff" },
+    { "Hour": 7, "Color": "#7f8c99ff" },
+    { "Hour": 17, "Color": "#7f8c99ff" },
+    { "Hour": 19, "Color": "#363d45ff" },
+    { "Hour": 21, "Color": "#00000000" }
+  ],
+  "SkySunsetColors": [
+    { "Hour": 3, "Color": "#050e2300" },
+    { "Hour": 5, "Color": "#3d444cff" },
+    { "Hour": 7, "Color": "#a7afb7ff" },
+    { "Hour": 17, "Color": "#a7afb7ff" },
+    { "Hour": 19, "Color": "#3d444cff" },
+    { "Hour": 21, "Color": "#050e2300" }
+  ],
+  "FogColors": [
+    { "Hour": 3, "Color": "#050e23" },
+    { "Hour": 5, "Color": "#3d444c" },
+    { "Hour": 7, "Color": "#a7afb7" },
+    { "Hour": 17, "Color": "#a7afb7" },
+    { "Hour": 19, "Color": "#3d444c" },
+    { "Hour": 21, "Color": "#050e23" }
+  ],
+  "FogDensities": [
+    { "Hour": 0, "Value": 0.85 }
+  ],
+  "FogHeightFalloffs": [
+    { "Hour": 0, "Value": 1.7 }
+  ]
+}

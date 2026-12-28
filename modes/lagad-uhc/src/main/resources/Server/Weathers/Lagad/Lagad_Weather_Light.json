@@ -1,0 +1,6 @@
+{
+  "Parent": "Lagad_Weather",
+  "FogOptions": {
+    "FogHeightCameraFixed": 0.11
+  }
+}
