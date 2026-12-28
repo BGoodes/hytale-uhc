@@ -1,6 +1,6 @@
 {
   "Group": "fr.bgoodes",
-  "Name": "UHC-LagadUHC",
+  "Name": "UHC-Lagad",
   "Version": "${version}",
   "Description": "Lagad UHC game mode",
   "Authors": [
@@ -11,7 +11,8 @@
   ],
   "ServerVersion": ">=${hytaleVersion}",
   "Dependencies": {
-    "fr.bgoodes:UHC": ">=0.8.0 <0.9.0"
+    "fr.bgoodes:UHC": ">=0.8.0 <0.9.0",
+    "Hytale:HytaleGenerator": "*"
   },
   "DisabledByDefault": false,
   "IncludesAssetPack": true,

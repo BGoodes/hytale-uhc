@@ -1,0 +1,125 @@
+{
+  "Type": "NoiseRange",
+  "Biomes": [
+    {
+      "Biome": "Drifting_Plains_Trork",
+      "Min": -1,
+      "Max": -0.875
+    },
+    {
+      "Biome": "Drifting_Plains_Oak",
+      "Min": -0.875,
+      "Max": -0.75
+    },
+    {
+      "Biome": "Drifting_Plains_Gorges",
+      "Min": -0.75,
+      "Max": -0.625
+    },
+    {
+      "Biome": "Drifting_Plains_Hills",
+      "Min": -0.625,
+      "Max": -0.5
+    },
+    {
+      "Biome": "Drifting_Plains_River",
+      "Min": -0.5,
+      "Max": 0
+    }
+  ],
+  "DefaultBiome": "Basic",
+  "DefaultTransitionDistance": 32,
+  "MaxBiomeEdgeDistance": 32,
+  "Density": {
+    "Type": "Imported",
+    "Name": "Biome-Map-Tiles-Rivers"
+  },
+  "SpawnPositions": {
+    "Type": "Offset",
+    "Offset": {
+      "X": 0,
+      "Y": -2147483648,
+      "Z": 0
+    },
+    "Positions": {
+      "Type": "Imported",
+      "Name": "Spawns-Default"
+    }
+  },
+  "Framework": [
+    {
+      "Type": "Positions",
+      "Entries": [
+        {
+          "Name": "Spawns",
+          "Positions": {
+            "Type": "Imported",
+            "Name": "Spawns-Default"
+          }
+        },
+        {
+          "Name": "World-Biome-Cells",
+          "Positions": {
+            "Type": "Jitter2d",
+            "Skip": false,
+            "Magnitude": 0,
+            "Seed": "World-Biome-Cells",
+            "Positions": {
+              "Type": "Scaler",
+              "Skip": false,
+              "Scale": {
+                "X": 300,
+                "Y": 300,
+                "Z": 300
+              },
+              "Positions": {
+                "Type": "Offset",
+                "Skip": false,
+                "Offset": {
+                  "X": 0,
+                  "Y": 0,
+                  "Z": 0.5
+                },
+                "Positions": {
+                  "Type": "TriangularGrid2d",
+                  "Skip": false
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "Type": "DecimalConstants",
+      "Entries": [
+        {
+          "Name": "Base",
+          "Value": 100
+        },
+        {
+          "Name": "Water",
+          "Value": 100
+        },
+        {
+          "Name": "Lava",
+          "Value": 20
+        },
+        {
+          "Name": "Bedrock",
+          "Value": 0
+        },
+        {
+          "Name": "Copper_Count",
+          "$Comment": "Percent",
+          "Value": 30
+        },
+        {
+          "Name": "Iron_Count",
+          "$Comment": "Percent",
+          "Value": 5
+        }
+      ]
+    }
+  ]
+}
