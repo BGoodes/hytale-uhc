@@ -23,34 +23,6 @@
 					"Weight":	1
 				}]
 			}
-		}, {
-			"$NodeId":	"Offset.Prop-83b53607-72dc-423e-afcf-6363c7ec239a",
-			"Type":	"Offset",
-			"Skip":	false,
-			"Offset":	{
-				"$NodeId":	"Decimal.Vector3d-936bc8fa-748d-48fc-a287-4cdc3fceeab4",
-				"X":	0,
-				"Y":	3,
-				"Z":	0
-			},
-			"Prop":	{
-				"$NodeId":	"RandomRotator.Prop-2065617f-2ad3-4beb-b93f-624496f601af",
-				"Type":	"RandomRotator",
-				"Skip":	false,
-				"HorizontalRotations":	true,
-				"Prop":	{
-					"$NodeId":	"Prefab.Prop-a42d2360-f815-41ef-915f-dd2375b25e70",
-					"Type":	"Prefab",
-					"ExportAs":	"",
-					"Skip":	false,
-					"WeightedPrefabPaths":	[{
-						"$NodeId":	"WeightedPath.Prefab.Prop-0760b61f-a86d-4b4f-adca-e514c5f20306",
-						"Path":	"Orbis/Trees/Oak/Stage_5",
-						"Weight":	1
-					}]
-				},
-				"Rotations":	[]
-			}
 		}]
 	},
 	"$NodeEditorMetadata":	{
@@ -84,36 +56,6 @@
 				"$Position":	{
 					"$x":	9306,
 					"$y":	212
-				}
-			},
-			"RandomRotator.Prop-2065617f-2ad3-4beb-b93f-624496f601af":	{
-				"$Position":	{
-					"$x":	9310,
-					"$y":	549
-				}
-			},
-			"Prefab.Prop-a42d2360-f815-41ef-915f-dd2375b25e70":	{
-				"$Position":	{
-					"$x":	10033,
-					"$y":	548
-				}
-			},
-			"WeightedPath.Prefab.Prop-0760b61f-a86d-4b4f-adca-e514c5f20306":	{
-				"$Position":	{
-					"$x":	10802,
-					"$y":	549
-				}
-			},
-			"Offset.Prop-83b53607-72dc-423e-afcf-6363c7ec239a":	{
-				"$Position":	{
-					"$x":	8709,
-					"$y":	548
-				}
-			},
-			"Decimal.Vector3d-936bc8fa-748d-48fc-a287-4cdc3fceeab4":	{
-				"$Position":	{
-					"$x":	8926,
-					"$y":	683
 				}
 			}
 		},

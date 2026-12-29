@@ -47,36 +47,64 @@
 										"Passes":	[]
 									}
 								}, {
-									"$NodeId":	"CurveMapper.Density-4ed695c7-4200-4228-a8e6-8683059f667f",
-									"Type":	"CurveMapper",
+									"$NodeId":	"Multiplier.Density-3e7e7191-2780-4f38-b3eb-82db8ce208de",
+									"Type":	"Multiplier",
 									"Skip":	false,
-									"Curve":	{
-										"$NodeId":	"Manual.Curve-6607729a-3930-4335-870b-9fbcf796ebc2",
-										"Type":	"Manual",
-										"Points":	[{
-												"$NodeId":	"CurvePoint.Curve-22deb745-d992-47b3-86bc-c25483b13610",
-												"In":	-90,
-												"Out":	0
-											}, {
-												"$NodeId":	"CurvePoint.Curve-4745c44e-0963-4673-b1d4-db9549b1aeff",
-												"In":	-80,
-												"Out":	1
-											}, {
-												"$NodeId":	"CurvePoint.Curve-4bea6120-e2a5-4a85-b0d9-9aa1fede3e85",
-												"In":	20,
-												"Out":	1
-											}, {
-												"$NodeId":	"CurvePoint.Curve-89aa1b96-d300-409a-970b-d319589810a8",
-												"In":	30,
-												"Out":	0
-											}]
-									},
 									"Inputs":	[{
-											"$NodeId":	"BaseHeight.Density-1cd24df2-c8fc-4e65-80b8-70ead27099ed",
-											"Type":	"BaseHeight",
+										"$NodeId":	"CurveMapper.Density-4ed695c7-4200-4228-a8e6-8683059f667f",
+										"Type":	"CurveMapper",
+										"Skip":	false,
+										"Curve":	{
+											"$NodeId":	"Manual.Curve-6607729a-3930-4335-870b-9fbcf796ebc2",
+											"Type":	"Manual",
+											"Points":	[{
+													"$NodeId":	"CurvePoint.Curve-22deb745-d992-47b3-86bc-c25483b13610",
+													"In":	-90,
+													"Out":	0
+												}, {
+													"$NodeId":	"CurvePoint.Curve-4745c44e-0963-4673-b1d4-db9549b1aeff",
+													"In":	-80,
+													"Out":	1
+												}, {
+													"$NodeId":	"CurvePoint.Curve-4bea6120-e2a5-4a85-b0d9-9aa1fede3e85",
+													"In":	20,
+													"Out":	1
+												}, {
+													"$NodeId":	"CurvePoint.Curve-89aa1b96-d300-409a-970b-d319589810a8",
+													"In":	30,
+													"Out":	0
+												}]
+										},
+										"Inputs":	[{
+												"$NodeId":	"BaseHeight.Density-1cd24df2-c8fc-4e65-80b8-70ead27099ed",
+												"Type":	"BaseHeight",
+												"Skip":	false,
+												"BaseHeightName":	"Base",
+												"Distance":	true
+											}]
+										}, {
+											"$NodeId":	"CurveMapper.Density-f46c3c85-4e5a-4c77-ad08-0dc001add168",
+											"Type":	"CurveMapper",
 											"Skip":	false,
-											"BaseHeightName":	"Base",
-											"Distance":	true
+											"Curve":	{
+												"$NodeId":	"Manual.Curve-91901c86-a687-4f33-a347-f7a17a86a326",
+												"Type":	"Manual",
+												"Points":	[{
+														"$NodeId":	"CurvePoint.Curve-d95308c9-6ef8-4753-a841-0980f4a70d99",
+														"In":	200,
+														"Out":	0
+													}, {
+														"$NodeId":	"CurvePoint.Curve-575f2cd7-d4a1-4070-8128-5c855f40475a",
+														"In":	220,
+														"Out":	1
+													}]
+											},
+											"Inputs":	[{
+													"$NodeId":	"Imported.Density-14a3bb85-448e-4e6c-beca-5ce5a6349353",
+													"Type":	"Imported",
+													"Skip":	false,
+													"Name":	"Drifting_Plains_Hills_Village_Center_Distance"
+												}]
 										}]
 								}]
 						}]
@@ -5972,6 +6000,42 @@
 	},
 	"$NodeEditorMetadata":	{
 		"$Nodes":	{
+			"Imported.Density-14a3bb85-448e-4e6c-beca-5ce5a6349353":	{
+				"$Position":	{
+					"$x":	-1671,
+					"$y":	-22327
+				}
+			},
+			"CurvePoint.Curve-575f2cd7-d4a1-4070-8128-5c855f40475a":	{
+				"$Position":	{
+					"$x":	-1321,
+					"$y":	-22357
+				}
+			},
+			"CurvePoint.Curve-d95308c9-6ef8-4753-a841-0980f4a70d99":	{
+				"$Position":	{
+					"$x":	-1321,
+					"$y":	-22477
+				}
+			},
+			"Manual.Curve-91901c86-a687-4f33-a347-f7a17a86a326":	{
+				"$Position":	{
+					"$x":	-1671,
+					"$y":	-22477
+				}
+			},
+			"CurveMapper.Density-f46c3c85-4e5a-4c77-ad08-0dc001add168":	{
+				"$Position":	{
+					"$x":	-2021,
+					"$y":	-22477
+				}
+			},
+			"Multiplier.Density-3e7e7191-2780-4f38-b3eb-82db8ce208de":	{
+				"$Position":	{
+					"$x":	-2221,
+					"$y":	-22627
+				}
+			},
 			"Decimal.Vector3d-06f57e14-5836-480e-9318-beedf5153ab5":	{
 				"$Position":	{
 					"$x":	16821,

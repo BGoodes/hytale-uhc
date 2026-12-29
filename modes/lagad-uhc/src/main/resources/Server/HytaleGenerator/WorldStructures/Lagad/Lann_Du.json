@@ -45,8 +45,8 @@
             "Curve": {
               "Type": "Manual",
               "Points": [
-                { "In": 170, "Out": 1 },
-                { "In": 171, "Out": 0 }
+                { "In": 220, "Out": 1 },
+                { "In": 221, "Out": 0 }
               ]
             }
           }
