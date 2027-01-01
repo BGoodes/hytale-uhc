@@ -20,6 +20,11 @@
       "Biome": "Drifting_Plains_River",
       "Min": -0.5,
       "Max": 0
+    },
+    {
+      "Biome": "Lagad_Coast",
+      "Min": 0,
+      "Max": 1
     }
   ],
   "DefaultBiome": "Basic",
@@ -33,8 +38,30 @@
         "Value": -0.5625
       },
       {
-        "Type": "Imported",
-        "Name": "Biome-Map-Tiles-Rivers"
+        "Type": "Selector",
+        "Inputs": [
+          {
+            "Type": "Imported",
+            "Name": "Biome-Map-Tiles-Rivers"
+          },
+          {
+            "Type": "Constant",
+            "Value": 0.5
+          },
+          {
+            "Type": "GreaterOrEqual",
+            "Inputs": [
+              {
+                "Type": "Imported",
+                "Name": "Lagad-Island"
+              },
+              {
+                "Type": "Constant",
+                "Value": 0
+              }
+            ]
+          }
+        ]
       },
       {
         "Type": "YOverride",

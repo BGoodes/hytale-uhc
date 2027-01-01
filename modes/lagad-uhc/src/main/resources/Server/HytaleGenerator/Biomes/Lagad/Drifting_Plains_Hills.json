@@ -3797,7 +3797,7 @@
 													"Positions":	[{
 															"$NodeId":	"Offset.Positions-d534dd23-67ff-4d7c-8b52-6016c2438619",
 															"Type":	"Offset",
-															"Skip":	false,
+															"Skip":	true,
 															"Offset":	{
 																"$NodeId":	"Decimal.Vector3d-b437843f-6da2-4bdb-a27b-a69799e67f62",
 																"X":	0,
@@ -3994,7 +3994,7 @@
 														}, {
 															"$NodeId":	"Offset.Positions-401d396a-2276-48b7-b744-0f3cce515dfd",
 															"Type":	"Offset",
-															"Skip":	false,
+															"Skip":	true,
 															"Offset":	{
 																"$NodeId":	"Decimal.Vector3d-a36a8f1a-a62f-49b1-b160-ab7817e14e82",
 																"X":	0,
@@ -4099,7 +4099,7 @@
 													"Positions":	[{
 															"$NodeId":	"Offset.Positions-701357e8-6757-45d0-a6ef-3e96c64b2467",
 															"Type":	"Offset",
-															"Skip":	false,
+															"Skip":	true,
 															"Offset":	{
 																"$NodeId":	"Decimal.Vector3d-a79735ac-7064-45f2-89d5-ea5e164d5bb3",
 																"X":	23,
@@ -4115,7 +4115,7 @@
 														}, {
 															"$NodeId":	"Offset.Positions-cd8829e8-45b4-4a5c-8397-fa67e4cbb7f5",
 															"Type":	"Offset",
-															"Skip":	false,
+															"Skip":	true,
 															"Offset":	{
 																"$NodeId":	"Decimal.Vector3d-189ce45f-c854-425b-8ff2-88ae92f52a6c",
 																"X":	23,
@@ -4236,7 +4236,7 @@
 														}, {
 															"$NodeId":	"Offset.Positions-7be3c476-5444-47ee-9f9f-0ee00caf74fc",
 															"Type":	"Offset",
-															"Skip":	false,
+															"Skip":	true,
 															"Offset":	{
 																"$NodeId":	"Decimal.Vector3d-00955039-eaa6-4bdf-b277-79328755620c",
 																"X":	-23,
@@ -4252,7 +4252,7 @@
 														}, {
 															"$NodeId":	"Offset.Positions-7587a66c-0807-4bd9-809c-8b6b277047c3",
 															"Type":	"Offset",
-															"Skip":	false,
+															"Skip":	true,
 															"Offset":	{
 																"$NodeId":	"Decimal.Vector3d-1a1fa9e5-3fc3-4407-8aeb-4186b00e63f1",
 																"X":	-23,

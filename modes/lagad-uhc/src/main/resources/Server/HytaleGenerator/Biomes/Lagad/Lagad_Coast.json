@@ -1,0 +1,190 @@
+{
+  "Name": "Lagad_Coast",
+  "Terrain": {
+    "Type": "DAOTerrain",
+    "Density": {
+      "Type": "CurveMapper",
+      "Curve": {
+        "Type": "Manual",
+        "Points": [
+          { "In": -20, "Out": -1 },
+          { "In": 20, "Out": 1 }
+        ]
+      },
+      "Inputs": [
+        {
+          "Type": "Sum",
+          "Inputs": [
+            {
+              "Type": "Inverter",
+              "Inputs": [
+                { "Type": "BaseHeight", "BaseHeightName": "Water", "Distance": true }
+              ]
+            },
+            {
+              "Type": "YOverride",
+              "Value": 0,
+              "Inputs": [
+                {
+                  "Type": "Cache",
+                  "Capacity": 1,
+                  "Inputs": [
+                    {
+                      "Type": "Sum",
+                      "Inputs": [
+                        {
+                          "Type": "CurveMapper",
+                          "Curve": {
+                            "Type": "Manual",
+                            "Points": [
+                              { "In": -0.6, "Out": -45 },
+                              { "In": -0.35, "Out": -28 },
+                              { "In": -0.12, "Out": -6 },
+                              { "In": -0.05, "Out": 0 },
+                              { "In": 0, "Out": 4 },
+                              { "In": 0.3, "Out": 6 }
+                            ]
+                          },
+                          "Inputs": [
+                            { "Type": "Imported", "Name": "Lagad-Island" }
+                          ]
+                        },
+                        {
+                          "Type": "CurveMapper",
+                          "Curve": {
+                            "Type": "Manual",
+                            "Points": [
+                              { "In": 0.8, "Out": 0 },
+                              { "In": 0.92, "Out": -9 }
+                            ]
+                          },
+                          "Inputs": [
+                            { "Type": "Imported", "Name": "World-River-Map" }
+                          ]
+                        },
+                        {
+                          "Type": "Normalizer",
+                          "FromMin": -1,
+                          "FromMax": 1,
+                          "ToMin": -1.5,
+                          "ToMax": 1.5,
+                          "Inputs": [
+                            {
+                              "Type": "SimplexNoise2D",
+                              "Lacunarity": 2,
+                              "Persistence": 0.5,
+                              "Octaves": 2,
+                              "Scale": 40,
+                              "Seed": "Lagad-Coast-Dunes"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "MaterialProvider": {
+    "Type": "Solidity",
+    "Solid": {
+      "Type": "Queue",
+      "Queue": [
+        {
+          "Type": "SimpleHorizontal",
+          "TopY": 1,
+          "TopBaseHeight": "Bedrock",
+          "BottomY": 0,
+          "BottomBaseHeight": "Bedrock",
+          "Material": {
+            "Type": "Constant",
+            "Material": { "Solid": "Rock_Bedrock" }
+          }
+        },
+        {
+          "Type": "SimpleHorizontal",
+          "TopY": 100,
+          "TopBaseHeight": "Water",
+          "BottomY": 6,
+          "BottomBaseHeight": "Water",
+          "Material": {
+            "Type": "SpaceAndDepth",
+            "LayerContext": "DEPTH_INTO_FLOOR",
+            "MaxExpectedDepth": 4,
+            "Layers": [
+              {
+                "Type": "ConstantThickness",
+                "Thickness": 1,
+                "Material": {
+                  "Type": "Constant",
+                  "Material": { "Solid": "Soil_Grass" }
+                }
+              },
+              {
+                "Type": "ConstantThickness",
+                "Thickness": 3,
+                "Material": {
+                  "Type": "Constant",
+                  "Material": { "Solid": "Soil_Dirt" }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "Type": "SimpleHorizontal",
+          "TopY": 6,
+          "TopBaseHeight": "Water",
+          "BottomY": -60,
+          "BottomBaseHeight": "Water",
+          "Material": {
+            "Type": "SpaceAndDepth",
+            "LayerContext": "DEPTH_INTO_FLOOR",
+            "MaxExpectedDepth": 4,
+            "Layers": [
+              {
+                "Type": "ConstantThickness",
+                "Thickness": 4,
+                "Material": {
+                  "Type": "Constant",
+                  "Material": { "Solid": "Soil_Sand_White" }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "Type": "Constant",
+          "Material": { "Solid": "Rock_Stone" }
+        }
+      ]
+    },
+    "Empty": {
+      "Type": "Queue",
+      "Queue": [
+        {
+          "Type": "SimpleHorizontal",
+          "TopY": 0,
+          "TopBaseHeight": "Water",
+          "BottomY": 0,
+          "BottomBaseHeight": "Bedrock",
+          "Material": {
+            "Type": "Constant",
+            "Material": { "Fluid": "Water_Source" }
+          }
+        },
+        {
+          "Type": "Constant",
+          "Material": { "Solid": "Empty" }
+        }
+      ]
+    }
+  },
+  "EnvironmentProvider": { "Type": "Constant", "Environment": "Env_Zone1_Shores" },
+  "TintProvider": { "Type": "Constant", "Color": "#68a027" }
+}

@@ -13,6 +13,7 @@ public class LGDUHC extends UHCMode {
     public static final String MODE_ID = "lagaduhc";
 
     private static final int SPAWN_RADIUS = 14;
+    private static final int BORDER_START_RADIUS = 1200;
 
     public LGDUHC(JavaPluginInit init) {
         super(init, MODE_ID);
@@ -21,6 +22,7 @@ public class LGDUHC extends UHCMode {
     @Override
     protected void setupMode() {
         UHC.get().getGameConfig().spawnRadius.set(SPAWN_RADIUS);
+        UHC.get().getGameConfig().borderStartRadius.set(BORDER_START_RADIUS);
 
         new LGDWorldListener().register(getEventRegistry());
     }
